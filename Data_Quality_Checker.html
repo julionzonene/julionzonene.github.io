@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-THvZRDgcTtEV8s+EBVOITK+iUaEA8sgO5PQolYgxn3E='; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Data Quality Checker | Julio Nzonene</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f4f5f7; --surface:#ffffff; --ink:#191919; --ink2:#5f6368; --line:#e3e5e8; --line2:#eef0f2;
+  --accent:#1757ac; --accent-ink:#ffffff; --accent-soft:#e8f1fd;
+  --good:#0aac23; --crit:#dc3c3d; --warn:#fbb315;
+  --good-bg:#e9f7ec; --crit-bg:#fdecec; --cell-bad:rgba(220,60,61,.13);
+  --c1:#257de0; --c2:#f47230; --c3:#00b894; --c5:#ee7fac; --c7:#6a4ce2;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --line:#303030; --line2:#242424;
+    --accent:#338ced; --accent-ink:#0b0b0b; --accent-soft:#16283d;
+    --good:#0aac23; --crit:#eb6263; --warn:#fbb315;
+    --good-bg:#14261a; --crit-bg:#2d1717; --cell-bad:rgba(235,98,99,.20);
+    --c1:#338ced; --c2:#e76624; --c3:#00a888; --c5:#e24d8b; --c7:#9887ef;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1320px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.back{flex-basis:100%;font-size:12.5px}.back a{color:var(--ink2);text-underline-offset:3px}.back a:hover{color:var(--accent)}
+.logo{width:36px;height:36px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.top h1{margin:0;font-size:18px;font-weight:650;letter-spacing:-.01em}
+.top p{margin:0;color:var(--ink2);font-size:12.5px}
+.badge-local{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);background:var(--surface)}
+.badge-local i{width:8px;height:8px;border-radius:50%;background:var(--good);display:inline-block}
+main{max-width:1320px;margin:0 auto;padding:20px 24px 48px;display:grid;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.card>header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.card>header h2{margin:0;font-size:15px;font-weight:650}
+.step{width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12px;display:grid;place-items:center;flex:none}
+.card>header .sub{color:var(--ink2);font-size:12.5px}
+.card>header .right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.body{padding:16px 18px}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:550;white-space:nowrap}
+.btn:hover:not(:disabled){background:var(--line2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.08);background:var(--accent)}
+.btn.sm{padding:4px 9px;font-size:12.5px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:22px;text-align:center;cursor:pointer;transition:.15s;background:var(--bg)}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop strong{display:block;font-size:14px;margin-bottom:2px}
+.drop span{color:var(--ink2);font-size:12.5px}
+.or{display:flex;flex-direction:column;gap:8px;justify-content:center}
+.or small{color:var(--ink2)}
+.msg{margin:12px 0 0;padding:9px 12px;border-radius:8px;font-size:13px;border:1px solid var(--line)}
+.msg.err{background:var(--crit-bg);border-color:var(--crit)}
+.msg.warn{background:var(--accent-soft)}
+.msg[hidden]{display:none}
+.meta{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:14px 0 8px;font-size:13px}
+.meta b{font-weight:650}
+.meta .k{color:var(--ink2)}
+label.inl{display:inline-flex;align-items:center;gap:6px}
+select,input[type=text],input[type=search]{border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:5px 8px;min-width:0}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px;max-width:100%}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap;vertical-align:top}
+thead th{position:sticky;top:0;background:var(--surface);z-index:2;font-weight:650;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--line2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.ln{color:var(--ink2);font-variant-numeric:tabular-nums;text-align:right}
+td.cell{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+td.cell.bad{background:var(--cell-bad);box-shadow:inset 3px 0 0 var(--crit)}
+td.wrap{white-space:normal;min-width:240px}
+.faint{color:var(--ink2);font-style:italic}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:0 4px 3px 0;background:var(--surface)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.rules th.c,.rules td.c{text-align:center}
+.rules td.name{font-weight:600}
+.rules input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
+.rules input.mm{width:90px}
+.incl{font-size:12px;color:var(--ink2);margin-left:8px}
+.rules input.invalid{border-color:var(--crit);background:var(--crit-bg)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 22px;margin-bottom:16px}
+.opt{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.opt>span{color:var(--ink2);font-size:12px}
+.opt .hint{font-size:11.5px;color:var(--ink2)}
+.toolrow{display:flex;gap:8px;align-items:center;margin:10px 0 0;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:12px 14px;position:relative;overflow:hidden;background:var(--surface)}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--mark,var(--line))}
+.kpi .lbl{display:flex;align-items:center;gap:6px;color:var(--ink2);font-size:12.5px;font-weight:550}
+.kpi .val{font-size:30px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:4px}
+.kpi .note{color:var(--ink2);font-size:12px;margin-top:2px}
+.bar{display:flex;gap:2px;height:14px;margin:16px 0 6px}
+.bar .seg{min-width:3px}
+.bar .seg:first-child{border-radius:7px 0 0 7px}.bar .seg:last-child{border-radius:0 7px 7px 0}
+.bar .seg:only-child{border-radius:7px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--ink2);font-size:12.5px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend b{color:var(--ink);font-variant-numeric:tabular-nums}
+.integrity{margin-left:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px;align-items:center}
+.chips .lab{color:var(--ink2);font-size:12.5px;margin-right:2px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 11px;cursor:pointer;font-size:13px}
+.chip b{font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.chip:disabled{opacity:.4;cursor:default}
+.seg-ctl{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg-ctl button{border:0;background:var(--surface);padding:6px 12px;cursor:pointer}
+.seg-ctl button+button{border-left:1px solid var(--line)}
+.seg-ctl button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.filters .grow{flex:1;min-width:180px}
+.filters input[type=search]{width:100%}
+.pager{display:flex;gap:10px;align-items:center;margin-top:10px;color:var(--ink2);font-size:12.5px;flex-wrap:wrap}
+.pager .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.empty{padding:34px 12px;text-align:center;color:var(--ink2)}
+.foot{color:var(--ink2);font-size:12px;margin-top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:6px 0 14px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:8px 14px;cursor:pointer;font-weight:550;color:var(--ink2);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.sect{margin:0 0 20px}.sect h3{margin:0 0 8px;font-size:13.5px;font-weight:650}
+.plain{margin:0}
+.linkbtn{border:0;background:none;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;color:var(--ink);text-align:left}
+.linkbtn:hover:not(:disabled){text-decoration-color:var(--accent)}.linkbtn:disabled{cursor:default;text-decoration:none;color:var(--ink2)}
+td.hm{padding:0}td.hm .hmbtn{display:block;width:100%;border:0;background:none;padding:7px 10px;cursor:pointer;font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+td.hm .hmbtn:hover{outline:2px solid var(--accent);outline-offset:-2px}td.hm .faint{display:block;padding:7px 10px;font-style:normal}
+tfoot td{font-weight:650;border-top:1px solid var(--line);border-bottom:0;background:var(--surface)}
+.recon{margin:0;padding-left:0;list-style:none}.recon li{margin:2px 0}
+.gloss{display:grid;grid-template-columns:minmax(150px,max-content) 1fr;gap:5px 16px;margin:0;font-size:13px}.gloss dt{font-weight:600}.gloss dd{margin:0;color:var(--ink2)}
+@media (max-width:700px){.gloss{grid-template-columns:1fr}}
+.bars{display:grid;gap:7px}.brow{display:grid;grid-template-columns:minmax(90px,220px) minmax(60px,1fr) minmax(130px,auto);gap:10px;align-items:center;font-size:13px}
+.blabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.btrack{background:var(--line2);border-radius:5px;height:14px;overflow:hidden;display:block}
+.bfill{display:block;height:100%;border-radius:5px;background:var(--c1)}.bval{color:var(--ink2);font-variant-numeric:tabular-nums}
+.colchart{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:1px solid var(--line);padding-top:16px}
+.cw{flex:1;min-width:6px;height:100%;display:flex;align-items:flex-end}.cw .col{width:100%;border-radius:3px 3px 0 0;background:var(--c1);position:relative;min-height:0}
+.cw .col.hot{background:var(--crit)}.cw .col.hot::after{content:"▲";position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--ink)}
+.axis{display:flex;justify-content:space-between;color:var(--ink2);font-size:12px;margin:4px 0 8px;gap:8px;flex-wrap:wrap}
+details.tv{margin-top:10px}details.tv summary{cursor:pointer;color:var(--ink2);font-size:12.5px;margin-bottom:6px}
+.msg.ok{background:var(--good-bg);border-color:var(--good)}
+.card.ai{border-color:color-mix(in srgb,var(--c7) 50%,var(--line))}
+.ai-step{background:color-mix(in srgb,var(--c7) 22%,var(--surface));color:var(--ink)}
+.aibadge{font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid var(--c7)}
+.guard{border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin:12px 0;background:var(--bg);font-size:13px}
+.guard ul{margin:4px 0 0;padding-left:20px}.guard li{margin:2px 0}
+.leg4{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0;font-size:12.5px;color:var(--ink2)}
+.leg4 span{display:inline-flex;align-items:center;gap:6px}.leg4 i{width:4px;height:14px;border-radius:2px;display:inline-block}
+.aigrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin:12px 0}@media (max-width:860px){.aigrid{grid-template-columns:1fr}}
+.aigrid label.f{display:flex;flex-direction:column;gap:4px;font-size:13px}.aigrid label.f>span{color:var(--ink2);font-size:12px}
+textarea{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 10px;width:100%;min-height:110px;resize:vertical;font:inherit}
+pre.preview{margin:6px 0 0;max-height:240px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.consent{display:flex;gap:8px;align-items:flex-start;margin:12px 0 8px;padding:10px 12px;border:1px solid var(--c7);border-radius:9px}
+.ai-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.ai-ask{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.ai-ask input{flex:1;min-width:220px}
+.turn.q{background:var(--accent-soft);border-radius:8px;padding:7px 12px;margin:14px 0 4px}
+.ai-msg{margin:4px 0 8px}
+.stale{opacity:.55}.stale .sec{border-style:dashed}
+.stalebadge{font-size:12.5px;font-weight:650;padding:6px 10px;border-radius:8px;border:1px dashed var(--warn);background:var(--accent-soft);margin:0 0 6px;color:var(--ink)}
+.confirm{border:2px solid var(--accent);border-radius:10px;padding:12px 14px;margin:12px 0;background:var(--surface)}
+.confirm h3{margin:0 0 4px;font-size:14px}.confirm .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+pre.preview.big{max-height:340px}
+.sec{border:1px solid var(--line);border-left:4px solid var(--sc,var(--ink2));border-radius:8px;padding:8px 12px;margin:8px 0;background:var(--surface)}
+.sec.obs{--sc:var(--c1)}.sec.hyp{--sc:var(--c2)}.sec.miss{--sc:var(--c7)}.sec.inv{--sc:var(--c3)}
+.sec h4{margin:0 0 4px;font-size:13px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.sec h4 small{color:var(--ink2);font-weight:400}
+.sec ul{margin:2px 0;padding-left:20px}.sec p{margin:3px 0}
+.audit{font-size:12.5px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);margin:6px 0}.audit.warn{border-color:var(--warn);background:var(--accent-soft)}
+#ai-why,#ai-note{color:var(--ink2);font-size:12.5px;margin:2px 0}
+
+[hidden]{display:none!important}
+.intro .body{padding:24px 24px 20px}
+.intro-label{font-size:11px;letter-spacing:.08em;font-weight:700;color:var(--accent);margin-bottom:8px}
+.intro h2{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.03em;margin:0 0 10px;max-width:780px}
+.intro p{max-width:850px;margin:8px 0;color:var(--ink2)}
+.intro-actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.intro-actions a{text-decoration:none}
+.intro-facts{display:flex;gap:16px;flex-wrap:wrap;color:var(--ink2);font-size:12px}
+.project{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.project summary{cursor:pointer;font-weight:600}
+#card-res,#card-rules{scroll-margin:20px}
+.or .btn{align-self:flex-start;white-space:normal}
+@media(max-width:600px){main{padding:12px;gap:12px}.top-in{padding:12px}.body,.intro .body{padding:12px}.opts{grid-template-columns:1fr}.badge-local{margin-left:0}.kpis{gap:6px}.kpi{padding:10px}.kpi .val{font-size:25px}}
+#card-res{grid-row:3}#card-rules{grid-row:4}#card-help{grid-row:5}
+
+.example-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.example[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.file-area{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.file-area small{color:var(--ink2);max-width:680px}
+#data-info{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+#data-info summary,.result-details summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.result-details{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+#auto-note{margin:0 0 12px}
+#card-res{grid-row:3}#card-rules{grid-row:4}#card-help{grid-row:5}
+@media(max-width:600px){.example-buttons .btn{flex:1;white-space:normal}.file-area{align-items:flex-start}}
+.file-requirements summary{color:var(--ink2);font-size:12px;cursor:pointer;font-weight:600}.file-requirements p{margin:4px 0 8px}</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <nav class="back" aria-label="Portfolio"><a href="index.html"><span aria-hidden="true">←</span> Zurück zum Portfolio</a></nav>
+    <div class="logo" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9"/></svg>
+    </div>
+    <div>
+      <h1>Data Quality Checker</h1>
+      <p>Julio Nzonene · Entwickelt mit Claude · Dezember 2026</p>
+    </div>
+    <span class="badge-local" title="Alle Berechnungen laufen im Browser. Es werden keine Daten übertragen."><i></i> Demo · lokale Prüfung</span>
+  </div>
+</header>
+
+<main>
+  <section class="card intro">
+    <div class="body">
+      <h2>Datenlisten automatisch prüfen</h2>
+      <p>Fehlende, doppelte und ungültige Werte in Listen und Tabellen frühzeitig erkennen.</p>
+      <p>Ein Beispiel mit frei erfundenen Daten wird automatisch geprüft. Alternativ können Sie eine eigene Datei auswählen.</p>
+      <details class="project"><summary>Über das Projekt</summary>
+        <p><b>Ziel:</b> Auffälligkeiten in Datenlisten finden, bevor diese in Berichten oder Geschäftsprozessen verwendet werden.</p>
+        <p><b>Entwicklung:</b> Julio Nzonene, entwickelt mit Claude im Rahmen einer Weiterbildung mit Claude und ChatGPT. Die öffentliche Fassung wurde mit ChatGPT aufbereitet und geprüft.</p>
+        <p><b>Meine Aufgaben:</b> Anforderungen und Prüfregeln festlegen, die Entwicklung mit KI steuern sowie Ergebnisse anhand festgelegter Sollwerte kontrollieren.</p>
+        <p><b>Umfang:</b> Das Beispiel enthält frei erfundene Daten. Die Anwendung wurde noch nicht im laufenden Betrieb eines Unternehmens eingesetzt. Der KI-Assistent der privaten Originalversion ist in der öffentlichen Fassung nicht enthalten.</p>
+      </details>
+    </div>
+  </section>
+  <section class="card source-card" aria-labelledby="h1">
+    <header><h2 id="h1">Daten auswählen</h2></header>
+    <div class="body">
+      <div class="file-area" style="border-top:0;padding-top:0;margin-top:0">
+        <button class="btn primary" id="pick-file" type="button">Eigene Datei auswählen</button><input id="csv-file" type="file" accept=".csv,text/csv" class="sr" tabindex="-1">
+        <button class="btn" id="btn-test" type="button">Beispiel wiederherstellen</button>
+      </div>
+      <p class="foot">Geeignet für Listen mit Spaltenüberschriften und einem Eintrag pro Zeile.</p>
+      <details class="file-requirements"><summary>Dateianforderungen</summary><p class="foot">CSV-Datei mit Spaltenüberschriften, möglichst ein Eintrag pro Zeile. Für diese öffentliche Demo sind maximal 1 MB, 1.000 Datenzeilen und 30 Spalten zulässig. Listen mit mehreren Zeilen pro Vorgang, etwa Rechnungspositionen oder Protokolle, sind nicht vorgesehen.</p></details>
+      <p class="foot">Die Verarbeitung erfolgt im Browser. Bitte ausschließlich frei erfundene oder ausdrücklich freigegebene, nicht vertrauliche Daten verwenden.</p>
+      <div class="msg err" id="msg-err" role="alert" hidden></div>
+      <div class="msg warn" id="msg-warn" hidden></div>
+      <details id="data-info" hidden>
+        <summary id="data-summary">Datenvorschau</summary>
+        <div class="meta"><span><span class="k">Quelle:</span> <b id="i-name"></b></span><span><span class="k">Datensätze:</span> <b id="i-rows"></b></span><span><span class="k">Spalten:</span> <b id="i-cols"></b></span><span><span class="k">Kodierung:</span> <b id="i-enc"></b></span></div>
+        <div class="tablewrap" style="max-height:230px"><table id="preview" aria-label="Vorschau der ersten Datensätze"></table></div>
+        <div class="foot">Die ersten fünf Datensätze. Die Eingabedaten bleiben unverändert.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 2 REGELN -->
+  <details class="card" aria-labelledby="h2" id="card-rules" hidden><summary style="padding:14px 18px;font-weight:650;cursor:pointer">Erweiterte Prüfung</summary>
+    <header><h2 id="h2">Prüfregeln</h2><span class="sub">Pflichtfelder, eindeutige Kennungen und zulässige Werte</span>
+      <div class="right">
+        <button class="btn sm" id="btn-recommended" type="button">Empfohlene Prüfregeln wiederherstellen</button>
+        <button class="btn sm" id="btn-allreq" type="button">Alle Spalten als Pflichtfeld</button>
+        <button class="btn sm" id="btn-reset" type="button">Regeln zurücksetzen</button>
+        <button class="btn primary" id="btn-run" type="button">Prüfung starten</button>
+      </div>
+    </header>
+    <div class="body">
+      <div class="opts">
+        <label class="opt"><span>Schlüsselprüfung</span>
+          <select id="o-keymode"><option value="single">Jede Schlüsselspalte einzeln eindeutig</option><option value="composite">Kombination aller Schlüsselspalten eindeutig</option></select></label>
+        <label class="opt"><span>Duplikate markieren</span>
+          <select id="o-scope"><option value="all">Alle Datensätze einer doppelten ID markieren</option><option value="repeat">Nur Wiederholungen (erstes Vorkommen bleibt gültig)</option></select></label>
+        <label class="opt"><span>Dezimaltrennzeichen (Zahlenprüfung)</span>
+          <select id="o-dec"><option value="auto">Automatisch</option><option value="comma">Komma (1.234,56)</option><option value="dot">Punkt (1,234.56)</option></select>
+          <span class="hint">Automatisch: Kommt nur ein „.“ oder „,“ vor, ist es das Dezimaltrennzeichen; mehrfach = Tausendertrennzeichen; bei beiden gilt das letzte.</span></label>
+        <div class="opt">
+          <label class="inl"><input type="checkbox" id="o-ph" checked> Platzhalter als fehlend werten</label>
+          <input type="text" id="o-phlist" aria-label="Liste der Platzhalter, durch Komma getrennt" placeholder="NULL, N/A, …">
+          <span class="hint">Eigene Liste, durch Komma getrennt (Groß-/Kleinschreibung egal). Leere Werte und reine Leerzeichen gelten immer als fehlend.</span>
+          <label class="inl"><input type="checkbox" id="o-rowdup"> Komplett identische Zeilen als Duplikat melden</label>
+          <label class="inl"><input type="checkbox" id="o-ci"> Schlüsselvergleich ohne Beachtung der Groß-/Kleinschreibung</label>
+        </div>
+      </div>
+      <div class="tablewrap" style="max-height:420px">
+        <table class="rules" id="rules-table" aria-label="Regeldefinition je Spalte"></table>
+      </div>
+      <div class="msg err" id="rule-err" role="alert" hidden></div>
+      <div class="foot">Schlüsselspalten gelten automatisch auch als Pflichtfeld. Leere Zahlenfelder werden nur über „Pflichtfeld“ geprüft. Minimum/Maximum sind optional; „einschl.“ legt fest, ob der Grenzwert selbst noch gültig ist (Standard: ja). Fehlende Werte zählen nie zusätzlich als Wertebereichs- oder Zahlenverletzung.</div>
+    </div>
+  </details>
+
+  <!-- 3 ERGEBNIS -->
+  <section class="card" aria-labelledby="h3" id="card-res" hidden>
+    <header><h2 id="h3">Ergebnis der Prüfung</h2><span class="sub" id="result-source"></span></header>
+    <div class="body">
+      <div id="res-empty" class="empty">Noch keine Prüfung durchgeführt. Regeln festlegen und „Prüfung starten“ wählen.</div>
+      <div id="res-body" hidden><div class="msg warn" id="auto-note" hidden>Bei eigenen Dateien sind automatisch erkannte Auffälligkeiten zunächst Hinweise. Ob ein Feld fehlen darf oder eine Kennung mehrfach vorkommen kann, hängt von den Geschäftsregeln ab.</div>
+        <p class="foot">Die Ergebnisse beziehen sich auf die festgelegten Prüfregeln. Auffälligkeiten müssen gegebenenfalls fachlich bewertet werden. Die Grenzwerte im Beispiel sind frei gewählte Geschäftsregeln.</p><div class="kpis" id="kpis" aria-live="polite"></div>
+        <div id="bar-wrap"></div>
+        <details id="result-details" class="result-details"><summary>Prüfdetails und weitere Auswertungen</summary>
+        <div class="tabs" role="tablist" aria-label="Auswertungen">
+          <button type="button" role="tab" id="t-details" aria-selected="true">Auffälligkeiten</button>
+          <button type="button" role="tab" id="t-group" aria-selected="false">Befunde nach Art und Spalte</button>
+          <button type="button" role="tab" id="t-viz" aria-selected="false">Diagramme</button>
+          <button type="button" role="tab" id="t-rules" aria-selected="false">Angewendete Prüfregeln</button>
+        </div>
+        <div id="tab-group" role="tabpanel" hidden></div>
+        <div id="tab-viz" role="tabpanel" hidden></div>
+        <div id="tab-rules" role="tabpanel" hidden></div>
+        <div id="tab-details" role="tabpanel">
+        <div class="chips" id="chips"></div>
+
+        <div class="filters">
+          <div class="seg-ctl" role="group" aria-label="Ansicht">
+            <button type="button" id="v-rec" aria-pressed="true">Auffällige Datensätze</button>
+            <button type="button" id="v-vio" aria-pressed="false">Einzelne Prüfbefunde</button>
+          </div>
+          <label class="inl"><span class="k sr">Spalte</span>
+            <select id="f-field" aria-label="Nach Spalte filtern"></select></label>
+          <div class="grow"><input type="search" id="f-q" placeholder="Suchen (Werte, Meldungen) …" aria-label="Volltextsuche"></div>
+          <button class="btn sm" id="f-reset" type="button">Filter zurücksetzen</button>
+        </div>
+
+        <div class="tablewrap" style="max-height:560px"><table id="res-table"></table></div>
+        <div class="pager">
+          <span id="pg-info"></span>
+          <div class="sp">
+            <label class="inl">Zeilen/Seite
+              <select id="pg-size"><option>25</option><option selected>50</option><option>100</option><option>250</option></select></label>
+            <button class="btn sm" id="pg-prev" type="button">‹ Zurück</button>
+            <span id="pg-num"></span>
+            <button class="btn sm" id="pg-next" type="button">Weiter ›</button>
+          </div>
+        </div>
+        <div class="foot">Die Zeilennummer bezieht sich auf die Originaldatei. Die erste Zeile enthält die Spaltenüberschriften.</div><div class="foot" id="res-sub"></div><div class="foot" id="integrity"></div>
+        </div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <!-- HILFE -->
+  <details class="card" id="card-help"><summary style="padding:14px 18px;cursor:pointer;font-weight:650;font-size:15px">Hilfe zur Anwendung</summary>
+    <div class="body" id="help-body"></div></details>
+
+</main>
+
+<script>
+'use strict';
+/* ============================================================
+   Data Quality Checker · alle Prüfungen sind deterministisch.
+   Keine Netzwerkzugriffe, keine Schätzungen.
+   ============================================================ */
+
+/* ---------- Konstanten ---------- */
+const TYPES = {
+  missing:   { label: 'Fehlender Wert', color: 'var(--c1)' },
+  duplicate: { label: 'Duplikat',       color: 'var(--c2)' },
+  numeric:   { label: 'Ungültiger Zahlenwert',     color: 'var(--c3)' },
+  range:     { label: 'Wertebereich',   color: 'var(--c5)' },
+  structure: { label: 'Struktur',       color: 'var(--c7)' }
+};
+const TYPE_ORDER = Object.keys(TYPES);
+const DEFAULT_PH = 'NULL, N/A, NaN, None, nil, #N/A, -, --';   // nur Voreinstellung · in der Oberfläche änderbar
+function parsePh(str) { return new Set(String(str || '').split(/[,;\n]/).map(x => x.trim().toLowerCase()).filter(Boolean)); }
+
+/* ---------- CSV-Parser (RFC-4180-nah, mit Zeilenverfolgung) ---------- */
+function parseCSV(text, delim) {
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  const rows = [];
+  let row = [], field = '', inQ = false, rowQuoted = false, line = 1, startLine = 1, warn = '';
+  const endRow = () => {
+    if (!(row.length === 1 && row[0] === '' && !rowQuoted)) rows.push({ line: startLine, cells: row });
+    row = []; rowQuoted = false;
+  };
+  const n = text.length;
+  for (let i = 0; i < n; i++) {
+    const c = text[i];
+    if (inQ) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; } else inQ = false;
+      } else { if (c === '\n') line++; field += c; }
+    } else if (c === '"' && field === '') { inQ = true; rowQuoted = true; }
+    else if (c === delim) { row.push(field); field = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(field); field = '';
+      endRow(); line++; startLine = line;
+    } else field += c;
+  }
+  if (inQ) warn = 'Ein Anführungszeichen wurde nicht geschlossen · der letzte Datensatz ist möglicherweise unvollständig.';
+  if (field !== '' || row.length > 0 || rowQuoted) { row.push(field); endRow(); }
+  return { rows, warn };
+}
+
+function detectDelimiter(text) {
+  const cut = text.length > 200000;
+  const sample = cut ? text.slice(0, 200000) : text;
+  let best = ';', bestScore = -1;
+  for (const d of [';', ',', '\t', '|']) {
+    let { rows } = parseCSV(sample, d);
+    if (cut) rows = rows.slice(0, -1);
+    rows = rows.slice(0, 50);
+    if (!rows.length) continue;
+    const w = rows[0].cells.length;
+    if (w < 2) continue;
+    const cons = rows.filter(r => r.cells.length === w).length / rows.length;
+    const score = cons * 1000 + Math.min(w, 50);
+    if (score > bestScore) { bestScore = score; best = d; }
+  }
+  return best;
+}
+
+function dedupeHeaders(cells) {
+  const used = new Set(), out = [];
+  cells.forEach((raw, i) => {
+    const base = String(raw).trim() || ('Spalte ' + (i + 1));
+    let name = base, k = 1;
+    while (used.has(name)) { k++; name = base + '_' + k; }
+    used.add(name); out.push(name);
+  });
+  return out;
+}
+
+/* ---------- Wert-Helfer ---------- */
+/* phSet: Set konfigurierter Platzhalter (klein geschrieben) oder null. Leer/Leerzeichen gilt immer als fehlend. */
+function isMissing(v, phSet) {
+  if (v === undefined || v === null) return true;
+  const t = String(v).trim();
+  if (t === '') return true;
+  return !!phSet && phSet.has(t.toLowerCase());
+}
+
+/* Zahl parsen; Rückgabe null, falls ungültig. mode: auto | comma | dot */
+function parseNumber(s, mode) {
+  const t = String(s).trim().replace(/[\s  ']/g, '');
+  const m = t.match(/^([+-]?)([\d.,]*)([eE][+-]?\d+)?$/);
+  if (!m || !/\d/.test(m[2])) return null;
+  const sign = m[1], body = m[2], exp = m[3] || '';
+  const dots = (body.match(/\./g) || []).length, commas = (body.match(/,/g) || []).length;
+  let dec = null;
+  if (mode === 'dot') dec = '.';
+  else if (mode === 'comma') dec = ',';
+  else if (dots && commas) dec = body.lastIndexOf('.') > body.lastIndexOf(',') ? '.' : ',';
+  else if (dots === 1) dec = '.';
+  else if (commas === 1) dec = ',';
+  let intPart = body, frac = '';
+  if (dec && body.includes(dec)) {
+    const idx = body.lastIndexOf(dec);
+    intPart = body.slice(0, idx); frac = body.slice(idx + 1);
+    if (!/^\d+$/.test(frac)) return null;
+  }
+  const thou = dec ? (dec === '.' ? ',' : '.') : (dots ? '.' : (commas ? ',' : null));
+  if (thou && intPart.includes(thou)) {
+    const re = new RegExp('^\\d{1,3}(?:' + (thou === '.' ? '\\.' : ',') + '\\d{3})+$');
+    if (!re.test(intPart)) return null;
+    intPart = intPart.split(thou).join('');
+  }
+  if (!/^\d*$/.test(intPart)) return null;
+  if (intPart === '' && frac === '') return null;
+  const num = Number(sign + (intPart || '0') + (frac ? '.' + frac : '') + exp);
+  return Number.isFinite(num) ? num : null;
+}
+
+/* Prüfsumme (FNV-1a) über die Eingangsdaten · belegt, dass sie unverändert bleiben */
+function checksum(records) {
+  let h = 0x811c9dc5;
+  const mix = s => { for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } h ^= 0x1f; h = Math.imul(h, 0x01000193); };
+  for (const r of records) { mix(String(r.line)); for (const c of r.cells) mix(c); h ^= 0xff; h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+
+/* ---------- Prüf-Engine (rein, ohne DOM) ---------- */
+function runChecks(headers, records, cols, opt) {
+  const H = headers.length, V = [], usePh = opt.placeholders ? parsePh(opt.phList) : null;
+  const add = (ri, fis, field, type, value, msg) => V.push({ ri, fis, field, type, value, msg });
+  const reqIdx = [], keyIdx = [], numCols = [];
+  cols.forEach((c, i) => {
+    if (c.required || c.key) reqIdx.push(i);
+    if (c.key) keyIdx.push(i);
+    if (c.numeric) numCols.push({
+      i, minTxt: c.min.trim(), maxTxt: c.max.trim(), minIncl: c.minIncl !== false, maxIncl: c.maxIncl !== false,
+      min: c.min.trim() === '' ? null : parseNumber(c.min, opt.decimal),
+      max: c.max.trim() === '' ? null : parseNumber(c.max, opt.decimal)
+    });
+  });
+
+  for (let ri = 0; ri < records.length; ri++) {
+    const cells = records[ri].cells;
+    if (cells.length !== H) add(ri, [], '(ganze Zeile)', 'structure', String(cells.length), cells.length + ' statt ' + H + ' Felder');
+    for (const i of reqIdx) {
+      const v = cells[i];
+      if (isMissing(v, usePh)) {
+        let msg = 'Wert fehlt (leer)';
+        if (v === undefined) msg = 'Feld fehlt (Zeile zu kurz)';
+        else if (v.trim() !== '') msg = 'Platzhalter „' + v.trim() + '“ gilt als fehlend';
+        else if (v !== '') msg = 'Wert fehlt (nur Leerzeichen)';
+        add(ri, [i], headers[i], 'missing', v === undefined ? '' : v, msg);
+      }
+    }
+    for (const nc of numCols) {
+      const v = cells[nc.i];
+      if (isMissing(v, usePh)) continue;   // fehlende Werte sind nie eine Wertebereichs- oder Zahlenverletzung
+      const n = parseNumber(v, opt.decimal);
+      if (n === null) { add(ri, [nc.i], headers[nc.i], 'numeric', v, '„' + v.trim() + '“ ist keine gültige Zahl'); continue; }
+      if (nc.min !== null && (nc.minIncl ? n < nc.min : n <= nc.min)) add(ri, [nc.i], headers[nc.i], 'range', v, v.trim() + (nc.minIncl ? ' liegt unter der festgelegten Untergrenze ' : ' liegt auf oder unter der ausgeschlossenen Untergrenze ') + nc.minTxt);
+      if (nc.max !== null && (nc.maxIncl ? n > nc.max : n >= nc.max)) add(ri, [nc.i], headers[nc.i], 'range', v, v.trim() + (nc.maxIncl ? ' liegt über der festgelegten Obergrenze ' : ' liegt auf oder über der ausgeschlossenen Obergrenze ') + nc.maxTxt);
+    }
+  }
+
+  const norm = v => { const t = String(v === undefined ? '' : v).trim(); return opt.ci ? t.toLowerCase() : t; };
+  const report = (groups, fis, field, what) => {
+    for (const [, g] of groups) {
+      if (g.list.length < 2) continue;
+      const lines = g.list.map(i => records[i].line);
+      const shown = lines.slice(0, 6).join(', ') + (lines.length > 6 ? ', …' : '');
+      g.list.forEach((ri, pos) => {
+        if (opt.dupScope === 'repeat' && pos === 0) return;
+        const msg = opt.dupScope === 'repeat'
+          ? what + ' „' + g.disp + '“ wiederholt sich (erstes Vorkommen: Zeile ' + lines[0] + '; insgesamt ' + g.list.length + '×)'
+          : what + ' „' + g.disp + '“ kommt ' + g.list.length + '× vor (Zeilen ' + shown + ')';
+        add(ri, fis, field, 'duplicate', g.disp, msg);
+      });
+    }
+  };
+  const group = (keyFn, dispFn) => {
+    const m = new Map();
+    records.forEach((r, ri) => {
+      const k = keyFn(r.cells); if (k === null) return;
+      let g = m.get(k); if (!g) { g = { list: [], disp: dispFn(r.cells) }; m.set(k, g); }
+      g.list.push(ri);
+    });
+    return m;
+  };
+  if (keyIdx.length) {
+    if (opt.keyMode === 'composite') {
+      const g = group(cells => {
+        if (keyIdx.some(i => isMissing(cells[i], usePh))) return null;
+        return keyIdx.map(i => norm(cells[i])).join('\u0001');
+      }, cells => keyIdx.map(i => String(cells[i]).trim()).join(' | '));
+      report(g, keyIdx, keyIdx.map(i => headers[i]).join(' + '), 'Schlüssel');
+    } else {
+      for (const i of keyIdx) {
+        const g = group(cells => isMissing(cells[i], usePh) ? null : norm(cells[i]), cells => String(cells[i]).trim());
+        report(g, [i], headers[i], 'Schlüsselwert');
+      }
+    }
+  }
+  if (opt.rowDup) {
+    const g = group(cells => Array.from({ length: H }, (_, i) => norm(cells[i])).join('\u0001'),
+      cells => cells.map(c => c.trim()).join(' | ').slice(0, 80));
+    report(g, [], '(ganze Zeile)', 'Zeile');
+  }
+
+  V.sort((a, b) => a.ri - b.ri || (a.fis.length ? a.fis[0] : -1) - (b.fis.length ? b.fis[0] : -1) || TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type));
+
+  const byType = Object.fromEntries(TYPE_ORDER.map(t => [t, 0]));
+  const recViol = new Map();
+  for (const v of V) {
+    byType[v.type]++;
+    let a = recViol.get(v.ri); if (!a) recViol.set(v.ri, a = []); a.push(v);
+  }
+  const total = records.length, bad = recViol.size;
+  return { total, bad, ok: total - bad, vTotal: V.length, byType, viol: V, recViol, badRecs: [...recViol.keys()] };
+}
+
+/* ---------- Testdaten (seeded, reproduzierbar) ---------- */
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function buildTestData() {
+  const rnd = mulberry32(20261206), pick = a => a[Math.floor(rnd() * a.length)], pad = n => String(n).padStart(2, '0');
+  const vn = ['Anna', 'Ben', 'Clara', 'David', 'Elif', 'Felix', 'Greta', 'Hannes', 'Ines', 'Jonas', 'Katrin', 'Lukas', 'Mira', 'Nico', 'Olga', 'Paul'];
+  const nn = ['Schneider', 'Fischer', 'Weber', 'Meyer', 'Wagner', 'Becker', 'Hoffmann', 'Koch', 'Richter', 'Klein', 'Wolf', 'Neumann'];
+  const st = ['Berlin', 'Hamburg', 'München', 'Köln', 'Leipzig', 'Dresden', 'Bremen', 'Hannover'];
+  const head = ['ID', 'Vorname', 'Nachname', 'E-Mail-Adresse', 'Standort', 'Menge', 'Betrag (€)', 'Anteil (%)', 'Erfassungsdatum'];
+  const rows = [];
+  for (let i = 0; i < 120; i++) {
+    const v = pick(vn), n = pick(nn);
+    rows.push(['ID-' + (1001 + i), v, n, v.toLowerCase() + '.' + n.toLowerCase() + (i + 1) + '@beispiel.example', pick(st),
+      String(18 + Math.floor(rnd() * 60)), (Math.round(rnd() * 2000000) / 100).toFixed(2).replace('.', ','),
+      String(Math.floor(rnd() * 21)), (2021 + Math.floor(rnd() * 5)) + '-' + pad(1 + Math.floor(rnd() * 12)) + '-' + pad(1 + Math.floor(rnd() * 28))]);
+  }
+  // gezielt eingebaute Fehler
+  [7, 23, 58, 91].forEach(i => rows[i][3] = '');            // fehlende E-Mail
+  rows[63][3] = '  ';                                        // nur Leerzeichen
+  rows[15][2] = ''; rows[40][1] = 'N/A';                     // fehlender Nachname / Platzhalter
+  rows[30][0] = rows[10][0]; rows[70][0] = rows[49][0]; rows[71][0] = rows[49][0]; // doppelte IDs
+  rows[100] = rows[99].slice();                              // komplett identische Zeile
+  rows[12][5] = 'abc'; rows[66][5] = 'zwölf'; rows[33][6] = 'n.v.'; // keine Zahl
+  rows[5][5] = '-3'; rows[80][5] = '150'; rows[105][5] = '999';     // Menge außerhalb 0–120
+  rows[44][6] = '-250,00'; rows[88][6] = '250000,00';               // Betrag außerhalb 0–100000
+  rows[19][7] = '75'; rows[61][7] = '-5';                           // Anteil außerhalb 0–50
+  rows[8][5] = '0'; rows[9][5] = '120'; rows[20][6] = '100000,00'; rows[21][7] = '50'; // exakt auf den Grenzen (gültig, wenn eingeschlossen)
+  rows[50][5] = ''; rows[51][5] = 'N/A';                                            // fehlende Zahlenwerte (kein Bereichsfehler)
+  rows[2][2] = 'Schmidt; "Jr."'; rows[4][4] = 'Bad\nHomburg';       // Quoting-/Mehrzeilen-Test
+  rows[110] = rows[110].slice(0, 8); rows[112] = rows[112].concat(['x']); // Strukturfehler
+  const q = c => /[;"\n\r]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c;
+  return [head].concat(rows).map(r => r.map(q).join(';')).join('\r\n') + '\r\n';
+}
+const TEST_RULES = {
+  required: ['Vorname', 'Nachname', 'E-Mail-Adresse'], key: ['ID'],
+  numeric: { 'Menge': ['0', '120'], 'Betrag (€)': ['0', '100000'], 'Anteil (%)': ['0', '50'] },   // Demo-Voreinstellung, in der UI änderbar
+  opt: { rowDup: true }
+};
+
+/* ============================================================
+   Zustand & UI
+   ============================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+function el(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  if (props) for (const [k, v] of Object.entries(props)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'style') e.style.cssText = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) { if (kid === null || kid === undefined || kid === false) continue; e.append(kid.nodeType ? kid : document.createTextNode(String(kid))); }
+  return e;
+}
+const fmtN = n => n.toLocaleString('de-DE');
+const anz = (n, one, many) => fmtN(n) + ' ' + (n === 1 ? one : many);
+
+const defaultOpt = () => ({ keyMode: 'single', dupScope: 'all', rowDup: false, placeholders: true, phList: DEFAULT_PH, ci: false, decimal: 'auto' });
+const S = {
+  fileName: '', enc: '', rawText: '', delimMode: 'auto', delim: ';',
+  headers: [], records: [], fp: '', cols: [], opt: defaultOpt(),
+  result: null, ran: false, view: 'records', f: { types: new Set(), field: '', q: '' }, page: 1, pageSize: 50
+};
+
+function showErr(t) { const b = $('#msg-err'); b.textContent = t || ''; b.hidden = !t; }
+function showWarn(t) { const b = $('#msg-warn'); b.textContent = t || ''; b.hidden = !t; }
+
+/* ---------- Laden ---------- */
+function chooseExample(){
+  importSequence++; S.demoMode=true; S.delimMode='auto'; showErr('');
+  loadText(buildTestData(),'Beispieldaten','UTF-8',TEST_RULES);
+  $('#result-details').open=false;
+}
+function recommendRules(headers, records) {
+  const numeric=Object.create(null), key=[];
+  for(const [i,name] of headers.entries()){
+    const n=name.toLowerCase().trim().replace(/[ -]+/g,'_');
+    if(/(^id$|_id$|^id_)/.test(n)) {key.push(name);continue;}
+    if(!/(^|_)(umsatz|betrag|menge|preis|kosten|rabatt|alter|amount|price|quantity|qty|revenue|cost|age|discount)(_|$)/.test(n))continue;
+    const vals=records.map(r=>r.cells[i]).filter(v=>!isMissing(v,parsePh(DEFAULT_PH)));
+    if(vals.length>=3&&vals.filter(v=>parseNumber(v,'auto')!==null).length/vals.length>=0.8) numeric[name]=['',''];
+  }
+  return {required:headers.slice(),key,numeric,opt:{rowDup:true,placeholders:false}};
+}
+let importSequence=0;
+async function readLocalCSV(file){
+  if(!file)return;
+  const seq=++importSequence;
+  try{
+    if(!/\.csv$/i.test(file.name)||file.size>1024*1024)throw Error('Bitte eine Datei im CSV-Format bis 1 MB wählen.');
+    const bytes=await file.arrayBuffer(); if(seq!==importSequence)return;
+    let text,enc='UTF-8';
+    try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{ text=new TextDecoder('windows-1252').decode(bytes);enc='Windows-1252'; }
+    if(/[\x00-\x08\x0B\x0C\x0E-\x1F]/.test(text))throw Error('Die Datei enthält nicht unterstützte Steuerzeichen.');
+    const parsed=parseCSV(text,detectDelimiter(text));
+    if(parsed.warn||parsed.rows.length<2||parsed.rows.length>1001||parsed.rows.some(r=>r.cells.length>30||r.cells.some(c=>c.length>1000)))throw Error('Bitte eine gültige CSV-Datei mit Kopfzeile, 1 bis 1.000 Datenzeilen, höchstens 30 Spalten und bis zu 1.000 Zeichen je Feld wählen.');
+    S.delimMode='auto';S.demoMode=false;
+    loadText(text,file.name,enc,recommendRules(dedupeHeaders(parsed.rows[0].cells),parsed.rows.slice(1)));
+    $('#result-details').open=false;$('#card-res').scrollIntoView({block:'start'});
+  }catch(e){if(seq===importSequence)showErr(e.message+' Vorherige Ergebnisse bleiben bestehen.');}
+}
+function loadText(text, name, enc, preset) {
+  S.rawText = text; S.fileName = name; S.enc = enc;
+  S.delim = S.delimMode === 'auto' ? detectDelimiter(text) : S.delimMode;
+  applyParse(preset);
+}
+function applyParse(preset) {
+  showErr('');
+  const { rows, warn } = parseCSV(S.rawText, S.delim);
+  if (!rows.length) { showErr('Die Datei enthält keine Daten.'); return; }
+  S.headers = dedupeHeaders(rows[0].cells);
+  S.records = Object.freeze(rows.slice(1).map(r => Object.freeze({ line: r.line, cells: Object.freeze(r.cells) })));
+  S.fp = checksum(S.records);
+  S.opt = defaultOpt();
+  S.cols = S.headers.map(name => ({ name, required: false, key: false, numeric: false, min: '', max: '', minIncl: true, maxIncl: true }));
+  S.result = null; S.ran = false; S.f = { types: new Set(), field: '', q: '' }; S.page = 1; S.view = 'records'; $('#f-q').value = '';
+  const warns = [];
+  if (warn) warns.push(warn);
+  if (!S.records.length) warns.push('Die Datei enthält nur eine Kopfzeile, aber keine Datensätze.');
+  if (S.headers.length === 1) warns.push('Es wurde nur eine Spalte erkannt. Bitte das Trennzeichen prüfen.');
+  showWarn(warns.join(' '));
+  if (preset) {
+    for (const c of S.cols) {
+      if (preset.required.includes(c.name)) c.required = true;
+      if (preset.key.includes(c.name)) c.key = true;
+      if (Object.hasOwn(preset.numeric,c.name)) { c.numeric = true; c.min = preset.numeric[c.name][0]; c.max = preset.numeric[c.name][1]; }
+    }
+    Object.assign(S.opt, preset.opt || {});
+  }
+  renderData(); renderRules(); renderResults();
+  $('#card-rules').hidden = false; $('#card-res').hidden = false;
+  if (preset) run();
+}
+
+/* ---------- Anzeige: Daten ---------- */
+function renderData() {
+  $('#data-info').hidden = false; $('#data-summary').textContent='Datenvorschau anzeigen'; $('#result-source').textContent=S.demoMode===false?'Eigene Datei':'Beispieldaten';
+  $('#i-name').textContent = S.fileName;
+  $('#i-rows').textContent = fmtN(S.records.length);
+  $('#i-cols').textContent = fmtN(S.headers.length);
+  $('#i-enc').textContent = S.enc;
+  const t = $('#preview'); t.replaceChildren(
+    el('thead', null, el('tr', null, el('th', { class: 'num' }, 'Zeile'), S.headers.map(h => el('th', null, h)))),
+    el('tbody', null, S.records.slice(0, 5).map(r => el('tr', null, el('td', { class: 'ln' }, r.line), S.headers.map((_, i) => cellView(r.cells[i]))))));
+}
+function cellView(v, cls) {
+  const td = el('td', { class: 'cell' + (cls ? ' ' + cls : ''), title: v === undefined ? '' : String(v) });
+  if (v === undefined) td.append(el('span', { class: 'faint' }, '(fehlt)'));
+  else if (v === '') td.append(el('span', { class: 'faint' }, '(leer)'));
+  else if (v.trim() === '') td.append(el('span', { class: 'faint' }, '(Leerzeichen)'));
+  else td.textContent = v;
+  return td;
+}
+
+/* ---------- Anzeige: Regeln ---------- */
+function profile() {
+  const usePh = S.opt.placeholders ? parsePh(S.opt.phList) : null, n = S.records.length;
+  return S.headers.map((_, i) => {
+    let filled = 0, numOk = 0; const dist = new Set();
+    for (const r of S.records) {
+      const v = r.cells[i];
+      if (isMissing(v, usePh)) continue;
+      filled++; dist.add(v.trim());
+      if (parseNumber(v, S.opt.decimal) !== null) numOk++;
+    }
+    return { fill: n ? filled / n : 0, num: filled ? numOk / filled : 0, dist: dist.size, filled };
+  });
+}
+const pct = x => (Math.round(x * 1000) / 10).toLocaleString('de-DE') + ' %';
+
+function renderRules() {
+  $('#o-keymode').value = S.opt.keyMode; $('#o-scope').value = S.opt.dupScope; $('#o-dec').value = S.opt.decimal;
+  $('#o-ph').checked = S.opt.placeholders; $('#o-phlist').value = S.opt.phList; $('#o-phlist').disabled = !S.opt.placeholders; $('#o-rowdup').checked = S.opt.rowDup; $('#o-ci').checked = S.opt.ci;
+  const prof = profile();
+  const head = el('thead', null, el('tr', null,
+    el('th', null, 'Spalte'), el('th', { class: 'num', title: 'Anteil nicht fehlender Werte' }, 'Befüllt'),
+    el('th', { class: 'num', title: 'Anteil der nicht fehlenden Werte, die als Zahl lesbar sind' }, 'Zahlen'),
+    el('th', { class: 'num', title: 'Anzahl verschiedener nicht fehlender Werte' }, 'Verschieden'),
+    el('th', { class: 'c' }, 'Pflichtfeld'), el('th', { class: 'c' }, 'Eindeutiger Schlüssel'),
+    el('th', { class: 'c' }, 'Zahl / Wertebereich'), el('th', null, 'Minimum'), el('th', null, 'Maximum')));
+  const body = el('tbody');
+  S.cols.forEach((c, i) => {
+    const id = 'r' + i;
+    const chk = (key, label) => el('td', { class: 'c' }, el('input', {
+      type: 'checkbox', 'aria-label': label + ': ' + c.name, id: id + key, title: RULE_HELP[key] + ' (Spalte „' + c.name + '“)',
+      onchange: e => { c[key] = e.target.checked; syncRow(i); touch(); }
+    }));
+    const mm = key => el('td', null, el('input', {
+      type: 'text', inputmode: 'decimal', class: 'mm', id: id + key, placeholder: 'optional', title: RULE_HELP[key] + ' (Spalte „' + c.name + '“)', 'aria-label': (key === 'min' ? 'Minimum' : 'Maximum') + ': ' + c.name,
+      oninput: e => { c[key] = e.target.value; touch(); }
+    }), el('label', { class: 'inl incl', title: 'Gilt der Grenzwert selbst noch als gültig?' }, el('input', {
+      type: 'checkbox', id: id + key + 'Incl', title: RULE_HELP[key + 'Incl'] + ' (Spalte „' + c.name + '“)', 'aria-label': (key === 'min' ? 'Minimum' : 'Maximum') + ' einschließen: ' + c.name,
+      onchange: e => { c[key + 'Incl'] = e.target.checked; touch(); }
+    }), 'einschl.'));
+    body.append(el('tr', { id }, el('td', { class: 'name' }, c.name),
+      el('td', { class: 'num', 'data-p': 'fill' }, pct(prof[i].fill)),
+      el('td', { class: 'num', 'data-p': 'num' }, pct(prof[i].num)),
+      el('td', { class: 'num', 'data-p': 'dist' }, fmtN(prof[i].dist)),
+      chk('required', 'Pflichtfeld'), chk('key', 'Schlüssel'), chk('numeric', 'Zahl prüfen'), mm('min'), mm('max')));
+  });
+  $('#rules-table').replaceChildren(head, body);
+  S.cols.forEach((c, i) => {
+    $('#r' + i + 'required').checked = c.required; $('#r' + i + 'key').checked = c.key; $('#r' + i + 'numeric').checked = c.numeric;
+    $('#r' + i + 'min').value = c.min; $('#r' + i + 'max').value = c.max;
+    $('#r' + i + 'minIncl').checked = c.minIncl !== false; $('#r' + i + 'maxIncl').checked = c.maxIncl !== false; syncRow(i);
+  });
+  $('#rule-err').hidden = true;
+}
+function syncRow(i) {
+  const c = S.cols[i];
+  for (const k of ['min', 'max', 'minIncl', 'maxIncl']) $('#r' + i + k).disabled = !c.numeric;
+  const rq = $('#r' + i + 'required');
+  rq.disabled = c.key; if (c.key) rq.checked = true; else rq.checked = c.required;
+}
+function updateProfile() {
+  const prof = profile();
+  prof.forEach((p, i) => {
+    const row = $('#r' + i); if (!row) return;
+    row.querySelector('[data-p=fill]').textContent = pct(p.fill);
+    row.querySelector('[data-p=num]').textContent = pct(p.num);
+    row.querySelector('[data-p=dist]').textContent = fmtN(p.dist);
+  });
+}
+let runTimer = null;
+function touch() { if (S.ran) { clearTimeout(runTimer); runTimer = setTimeout(run, 250); } }
+
+/* ---------- Prüfung ausführen ---------- */
+function validateRuleInputs() {
+  const errs = [];
+  S.cols.forEach((c, i) => {
+    const mi = $('#r' + i + 'min'), ma = $('#r' + i + 'max');
+    mi.classList.remove('invalid'); ma.classList.remove('invalid');
+    if (!c.numeric) return;
+    let a = null, b = null;
+    if (c.min.trim() !== '') { a = parseNumber(c.min, S.opt.decimal); if (a === null) { errs.push('Spalte „' + c.name + '“: Minimum „' + c.min + '“ ist keine gültige Zahl.'); mi.classList.add('invalid'); } }
+    if (c.max.trim() !== '') { b = parseNumber(c.max, S.opt.decimal); if (b === null) { errs.push('Spalte „' + c.name + '“: Maximum „' + c.max + '“ ist keine gültige Zahl.'); ma.classList.add('invalid'); } }
+    if (a !== null && b !== null && a > b) { errs.push('Spalte „' + c.name + '“: Minimum ist größer als Maximum.'); mi.classList.add('invalid'); ma.classList.add('invalid'); }
+  });
+  const box = $('#rule-err'); box.textContent = errs.join(' '); box.hidden = !errs.length;
+  return !errs.length;
+}
+function run() {
+  if (!S.headers.length) return;
+  if (!validateRuleInputs()) return;
+  const t0 = performance.now();
+  const res = runChecks(S.headers, S.records, S.cols, S.opt);
+  res.ms = Math.round(performance.now() - t0);
+  res.fpAfter = checksum(S.records);
+  res.snap = JSON.parse(JSON.stringify({ cols: S.cols, opt: S.opt })); res.headers = S.headers.slice();   // Stand der angewendeten Regeln
+  res.rules = {
+    req: S.cols.filter(c => c.required || c.key).length, key: S.cols.filter(c => c.key).length,
+    num: S.cols.filter(c => c.numeric).length,
+    rng: S.cols.filter(c => c.numeric && (c.min.trim() || c.max.trim())).length, rowDup: S.opt.rowDup
+  };
+  S.result = res; S.ran = true; S.page = 1;
+  if (S.f.field !== '' && S.f.field !== '-1' && !S.headers[+S.f.field]) S.f.field = '';
+  renderResults();
+}
+
+/* ---------- Anzeige: Ergebnis ---------- */
+function renderResults() {
+  const r = S.result;
+  $('#auto-note').hidden = S.demoMode !== false;
+  $('#res-empty').hidden = !!r; $('#res-body').hidden = !r;
+  $('#integrity').textContent = '';
+  $('#res-sub').textContent = '';
+  if (!r) { renderExtras(); return; }
+  const ok = r.fpAfter === S.fp;
+  $('#integrity').textContent = (ok ? '✓ Eingangsdaten unverändert' : '⚠ Eingangsdaten verändert') + ' (Prüfsumme ' + S.fp + ')';
+  const ru = r.rules;
+  $('#res-sub').textContent = 'Angewendet: ' + ru.req + ' Pflichtfeld(er), ' + ru.key + ' Schlüssel, ' + ru.num + ' Zahlenprüfung(en)' + (ru.rowDup ? ', Zeilenduplikate' : '') + ' · ' + r.ms + ' ms';
+
+  const rate = r.total ? r.ok / r.total : 0;
+  const kpi = (id, label, icon, val, note, mark) => el('div', { class: 'kpi', id, style: '--mark:' + mark }, el('div', { class: 'lbl' }, icon, label), el('div', { class: 'val' }, fmtN(val)), el('div', { class: 'note' }, note));
+  const ic = d => { const s = el('span', { 'aria-hidden': 'true' }); s.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; return s; };
+  $('#kpis').replaceChildren(
+    kpi('k-total', 'Geprüfte Datensätze', ic('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/>'), r.total, 'geprüfte Datenzeilen', 'var(--ink2)'),
+    kpi('k-ok', 'Ohne Auffälligkeiten', ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), r.ok, pct(rate) + ' der Datensätze', 'var(--good)'),
+    kpi('k-bad', 'Mit Auffälligkeiten', ic('<path d="M6 6l12 12M18 6L6 18"/>'), r.bad, pct(r.total ? r.bad / r.total : 0) + ' der Datensätze', 'var(--crit)'),
+    kpi('k-vio', 'Prüfbefunde', ic('<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.1"/>'), r.vTotal, 'Ein Datensatz kann mehrere Prüfbefunde haben', 'var(--warn)'));
+
+  const bw = $('#bar-wrap');
+  const parts = [];
+  if (r.ok) parts.push(el('span', { class: 'seg', style: 'flex:' + r.ok + ';background:var(--good)', title: 'Ohne Auffälligkeiten: ' + fmtN(r.ok) }));
+  if (r.bad) parts.push(el('span', { class: 'seg', style: 'flex:' + r.bad + ';background:var(--crit)', title: 'Auffällig: ' + fmtN(r.bad) }));
+  bw.replaceChildren(
+    el('div', { class: 'bar', role: 'img', 'aria-label': 'Anteil der Datensätze mit und ohne Auffälligkeiten' }, parts),
+    el('div', { class: 'legend' },
+      el('span', null, el('i', { class: 'dot', style: 'background:var(--good)' }), 'Ohne Auffälligkeiten ', el('b', null, fmtN(r.ok))),
+      el('span', null, el('i', { class: 'dot', style: 'background:var(--crit)' }), 'Mit Auffälligkeiten ', el('b', null, fmtN(r.bad))),
+      el('span', null, 'Anteil ohne Auffälligkeiten: ', el('b', null, pct(rate)))));
+
+  renderChips(); renderFieldSelect(); renderTable(); renderExtras();
+}
+function renderChips() {
+  const r = S.result;
+  $('#chips').replaceChildren(el('span', { class: 'lab' }, 'Prüfbefunde nach Art (Klick filtert):'),
+    ...TYPE_ORDER.map(t => el('button', {
+      type: 'button', class: 'chip', 'aria-pressed': S.f.types.has(t) ? 'true' : 'false', disabled: r.byType[t] === 0, title: 'Filter: zeigt nur Befunde der Art „' + TYPES[t].label + '“. Erneuter Klick hebt den Filter auf; mehrere Arten sind kombinierbar.',
+      onclick: () => { S.f.types.has(t) ? S.f.types.delete(t) : S.f.types.add(t); S.page = 1; renderChips(); renderTable(); }
+    }, el('i', { class: 'dot', style: 'background:' + TYPES[t].color }), TYPES[t].label, ' ', el('b', null, fmtN(r.byType[t])))));
+}
+function renderFieldSelect() {
+  const s = $('#f-field');
+  s.replaceChildren(el('option', { value: '' }, 'Alle Spalten'), ...S.headers.map((h, i) => el('option', { value: String(i) }, h)), el('option', { value: '-1' }, '(ganze Zeile)'));
+  s.value = S.f.field;
+}
+
+/* Gefilterte Prüfbefunde gemäß aktueller Ansicht */
+function currentViolations() {
+  const r = S.result, { types, field, q } = S.f, ql = q.trim().toLowerCase();
+  let list = r.viol.filter(v => (!types.size || types.has(v.type)) &&
+    (field === '' || (field === '-1' ? v.fis.length === 0 : v.fis.includes(+field))));
+  if (ql) {
+    if (S.view === 'records') {
+      const okRec = new Map();
+      const recMatch = ri => { let m = okRec.get(ri); if (m === undefined) { m = S.records[ri].cells.some(c => c.toLowerCase().includes(ql)) || r.recViol.get(ri).some(v => v.msg.toLowerCase().includes(ql)); okRec.set(ri, m); } return m; };
+      list = list.filter(v => recMatch(v.ri));
+    } else list = list.filter(v => (v.value + ' ' + v.msg + ' ' + v.field).toLowerCase().includes(ql));
+  }
+  return list;
+}
+function recordKey(ri) {
+  const idx = S.cols.map((c, i) => c.key ? i : -1).filter(i => i >= 0);
+  return idx.map(i => (S.records[ri].cells[i] ?? '').trim()).join(' | ');
+}
+function renderTable() {
+  const list = currentViolations(), t = $('#res-table'), size = S.pageSize;
+  $('#v-rec').setAttribute('aria-pressed', S.view === 'records'); $('#v-vio').setAttribute('aria-pressed', S.view === 'violations');
+  let items, unit;
+  if (S.view === 'records') {
+    const seen = new Set(); items = [];
+    for (const v of list) if (!seen.has(v.ri)) { seen.add(v.ri); items.push(v.ri); }
+    unit = 'auffällige Datensätze';
+  } else { items = list; unit = 'Prüfbefunde'; }
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  S.page = Math.min(Math.max(1, S.page), pages);
+  const from = (S.page - 1) * size, slice = items.slice(from, from + size);
+  const totalUnits = S.view === 'records' ? S.result.bad : S.result.vTotal;
+
+  if (!items.length) {
+    t.replaceChildren(el('tbody', null, el('tr', null, el('td', { class: 'empty', style: 'text-align:center;padding:30px' },
+      S.result.vTotal === 0 ? '🎉 Keine Auffälligkeiten anhand der festgelegten Prüfregeln.' : 'Keine Treffer für die aktuellen Filter.'))));
+  } else if (S.view === 'records') {
+    t.replaceChildren(
+      el('thead', null, el('tr', null, el('th', { class: 'num', title: 'Zeilennummer in der Datei (Kopfzeile = 1)' }, 'Zeile'), S.headers.map(h => el('th', null, h)), el('th', null, 'Prüfbefunde'))),
+      el('tbody', null, slice.map(ri => {
+        const rec = S.records[ri], vs = S.result.recViol.get(ri), cellV = new Map();
+        for (const v of vs) for (const i of v.fis) { (cellV.get(i) || cellV.set(i, []).get(i)).push(v.msg); }
+        return el('tr', null, el('td', { class: 'ln' }, rec.line),
+          S.headers.map((_, i) => { const td = cellView(rec.cells[i], cellV.has(i) ? 'bad' : ''); if (cellV.has(i)) td.title = cellV.get(i).join('\n'); return td; }),
+          el('td', { class: 'wrap' }, vs.map(v => el('span', { class: 'tag', title: v.msg }, el('i', { class: 'dot', style: 'background:' + TYPES[v.type].color }), TYPES[v.type].label + ': ' + v.field))));
+      })));
+  } else {
+    t.replaceChildren(
+      el('thead', null, el('tr', null, el('th', { class: 'num' }, 'Zeile'), el('th', null, 'Feld'), el('th', null, 'Regel'), el('th', null, 'Wert'), el('th', null, 'Meldung'))),
+      el('tbody', null, slice.map(v => el('tr', null, el('td', { class: 'ln' }, S.records[v.ri].line), el('td', null, v.field),
+        el('td', null, el('span', { class: 'tag' }, el('i', { class: 'dot', style: 'background:' + TYPES[v.type].color }), TYPES[v.type].label)),
+        cellView(v.value), el('td', { class: 'wrap' }, v.msg)))));
+  }
+  const filtered = items.length !== totalUnits;
+  $('#pg-info').textContent = items.length ? (unit.charAt(0).toUpperCase() + unit.slice(1) + ': ' + fmtN(from + 1) + '–' + fmtN(from + slice.length) + ' von ' + fmtN(items.length) + (filtered ? ' (gefiltert, gesamt ' + fmtN(totalUnits) + ')' : '')) : '0 ' + unit;
+  $('#pg-num').textContent = 'Seite ' + S.page + ' / ' + pages;
+  $('#pg-prev').disabled = S.page <= 1; $('#pg-next').disabled = S.page >= pages;
+}
+
+/* ---------- Event-Verdrahtung ---------- */
+function init() {
+  $('#csv-file').addEventListener('change', e => {const f=e.target.files[0];e.target.value='';readLocalCSV(f);});
+  $('#pick-file').addEventListener('click',()=>$('#csv-file').click());
+  $('#btn-recommended').addEventListener('click',()=>applyParse(S.demoMode===false?recommendRules(S.headers,S.records):TEST_RULES));
+  $('#btn-test').addEventListener('click',()=>chooseExample());
+
+  const optBind = (id, key, isChk) => $(id).addEventListener('change', e => { S.opt[key] = isChk ? e.target.checked : e.target.value; if (key === 'placeholders' || key === 'decimal') updateProfile(); touch(); });
+  optBind('#o-keymode', 'keyMode'); optBind('#o-scope', 'dupScope'); optBind('#o-dec', 'decimal');
+  optBind('#o-ph', 'placeholders', true); $('#o-ph').addEventListener('change', e => { $('#o-phlist').disabled = !e.target.checked; });
+  $('#o-phlist').addEventListener('input', e => { S.opt.phList = e.target.value; updateProfile(); touch(); }); optBind('#o-rowdup', 'rowDup', true); optBind('#o-ci', 'ci', true);
+  $('#btn-allreq').addEventListener('click', () => { S.cols.forEach((c, i) => { c.required = true; syncRow(i); }); touch(); });
+  $('#btn-reset').addEventListener('click', () => { S.cols.forEach(c => Object.assign(c, { required: false, key: false, numeric: false, min: '', max: '', minIncl: true, maxIncl: true })); S.opt = defaultOpt(); renderRules(); touch(); });
+  $('#btn-run').addEventListener('click', run);
+  $('#v-rec').addEventListener('click', () => { S.view = 'records'; S.page = 1; renderTable(); });
+  $('#v-vio').addEventListener('click', () => { S.view = 'violations'; S.page = 1; renderTable(); });
+  $('#f-field').addEventListener('change', e => { S.f.field = e.target.value; S.page = 1; renderTable(); });
+  let qt; $('#f-q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { S.f.q = e.target.value; S.page = 1; renderTable(); }, 200); });
+  $('#f-reset').addEventListener('click', () => { S.f = { types: new Set(), field: '', q: '' }; $('#f-q').value = ''; $('#f-field').value = ''; S.page = 1; renderChips(); renderTable(); });
+  $('#pg-size').addEventListener('change', e => { S.pageSize = +e.target.value; S.page = 1; renderTable(); });
+  $('#pg-prev').addEventListener('click', () => { S.page--; renderTable(); });
+  $('#pg-next').addEventListener('click', () => { S.page++; renderTable(); });
+
+}
+/* ===================== ERWEITERUNGEN ===================== */
+/* ============================================================
+   ERWEITERUNG 1 · Hilfetexte (jede Schaltfläche und Einstellung)
+   ============================================================ */
+const HELP_ITEMS = [
+  // [Gruppe, Element-ID, Bezeichnung, Hilfetext]
+  ['Daten auswählen', 'pick-file', 'Eigene Datei auswählen', 'Öffnet eine CSV-Datei von Ihrem Gerät (maximal 1 MB, 1.000 Datenzeilen und 30 Spalten). Sie wird nur im Browser verarbeitet und sofort mit empfohlenen Regeln geprüft.'],
+  ['Daten auswählen', 'btn-test', 'Beispiel wiederherstellen', 'Lädt das Beispiel mit 120 frei erfundenen Datensätzen. Die passenden Regeln werden automatisch angewendet.'],
+  ['Erweiterte Prüfung', 'btn-recommended', 'Empfohlene Prüfregeln wiederherstellen', 'Stellt die vorbelegten Regeln für die geladenen Daten wieder her und prüft erneut.'],
+  ['Erweiterte Prüfung', 'btn-allreq', 'Alle Spalten als Pflichtfeld', 'Setzt für jede Spalte das Häkchen „Pflichtfeld“. Fehlende Werte werden dann in jeder Spalte als Auffälligkeit gezählt.'],
+  ['Erweiterte Prüfung', 'btn-reset', 'Regeln zurücksetzen', 'Setzt alle Regeln und Optionen auf den Ausgangszustand (keine Spaltenregeln aktiv). Die Daten bleiben unverändert.'],
+  ['Erweiterte Prüfung', 'btn-run', 'Prüfung starten', 'Führt die Prüfung mit den aktuellen Regeln aus. Danach wird bei jeder Regeländerung automatisch neu geprüft. Die Eingangsdaten werden dabei nie verändert.'],
+  ['Erweiterte Prüfung', 'o-keymode', 'Schlüsselprüfung', 'Einzeln: Jede Schlüsselspalte muss für sich eindeutig sein. Kombination: Nur die Wertekombination aller Schlüsselspalten muss eindeutig sein (z. B. Vorgangsnummer + Position).'],
+  ['Erweiterte Prüfung', 'o-scope', 'Duplikate markieren', 'Alle Datensätze einer doppelten ID markieren: Jeder Datensatz mit einem mehrfach vorkommenden Schlüssel gilt als auffällig, auch das erste Vorkommen. Nur Wiederholungen: Das erste Vorkommen bleibt gültig.'],
+  ['Erweiterte Prüfung', 'o-dec', 'Dezimaltrennzeichen (Zahlenprüfung)', 'Legt fest, wie Zahlen gelesen werden. Automatisch: Ein einzelnes „.“ oder „,“ ist das Dezimaltrennzeichen, mehrfache sind Tausendertrennzeichen; kommen beide vor, gilt das letzte als Dezimaltrennzeichen. Komma: 1.234,56. Punkt: 1,234.56.'],
+  ['Erweiterte Prüfung', 'o-ph', 'Platzhalter als fehlend werten', 'Wenn aktiv, gelten die Einträge der Platzhalterliste (z. B. N/A) wie leere Felder als fehlend. Leere Felder und reine Leerzeichen gelten immer als fehlend.'],
+  ['Erweiterte Prüfung', 'o-phlist', 'Platzhalterliste', 'Durch Komma getrennte Liste von Texten, die als fehlender Wert gelten, z. B. NULL, N/A, -. Groß-/Kleinschreibung spielt keine Rolle.'],
+  ['Erweiterte Prüfung', 'o-rowdup', 'Komplett identische Zeilen als Duplikat melden', 'Meldet Datensätze als Duplikat, wenn alle Spalten mit einem anderen Datensatz übereinstimmen (unabhängig von Schlüsseln).'],
+  ['Erweiterte Prüfung', 'o-ci', 'Schlüsselvergleich ohne Beachtung der Groß-/Kleinschreibung', 'Beim Vergleich der Schlüssel wird „AB-17“ wie „ab-17“ behandelt. Führende und nachgestellte Leerzeichen werden immer ignoriert.'],
+  ['Ergebnis der Prüfung', 't-details', 'Reiter „Auffälligkeiten“', 'Zu finden unter „Prüfdetails und weitere Auswertungen“. Zeigt die auffälligen Datensätze oder die einzelnen Prüfbefunde in einer filterbaren Tabelle.'],
+  ['Ergebnis der Prüfung', 't-group', 'Reiter „Befunde nach Art und Spalte“', 'Gruppiert alle Prüfbefunde nach Befundart und Spalte und zeigt absolute und relative Häufigkeiten. Ein Klick auf eine Zahl öffnet den passend gefilterten Reiter „Auffälligkeiten“.'],
+  ['Ergebnis der Prüfung', 't-viz', 'Reiter „Diagramme“', 'Zeigt grafisch, welche Spalten, Befundarten und Dateibereiche besonders betroffen sind.'],
+  ['Ergebnis der Prüfung', 't-rules', 'Reiter „Angewendete Prüfregeln“', 'Listet die Regeln so auf, wie sie bei der letzten Prüfung tatsächlich angewendet wurden, mit der Zahl der jeweiligen Befunde.'],
+  ['Ergebnis der Prüfung', 'v-rec', 'Auffällige Datensätze', 'Eine Tabellenzeile je auffälligem Datensatz; betroffene Zellen sind markiert.'],
+  ['Ergebnis der Prüfung', 'v-vio', 'Einzelne Prüfbefunde', 'Eine Tabellenzeile je Prüfbefund mit Feld, Regel, Wert und Meldung.'],
+  ['Ergebnis der Prüfung', 'f-field', 'Spaltenfilter', 'Zeigt nur Befunde einer bestimmten Spalte. „(ganze Zeile)“ betrifft zeilenweite Regeln wie Strukturfehler oder identische Zeilen.'],
+  ['Ergebnis der Prüfung', 'f-q', 'Volltextsuche', 'Filtert nach Text in den Werten und Meldungen, in der Ansicht „Einzelne Prüfbefunde“ auch in den Feldnamen. Groß-/Kleinschreibung spielt keine Rolle.'],
+  ['Ergebnis der Prüfung', 'f-reset', 'Filter zurücksetzen', 'Hebt Befundart-, Spalten- und Textfilter auf.'],
+  ['Ergebnis der Prüfung', 'pg-size', 'Zeilen/Seite', 'Legt fest, wie viele Zeilen die Tabelle je Seite anzeigt.'],
+  ['Ergebnis der Prüfung', 'pg-prev', '‹ Zurück', 'Wechselt zur vorherigen Tabellenseite.'],
+  ['Ergebnis der Prüfung', 'pg-next', 'Weiter ›', 'Wechselt zur nächsten Tabellenseite.'],
+];
+const HELP = Object.fromEntries(HELP_ITEMS.map(([g, id, label, text]) => [id, { g, label, text }]));
+const RULE_HELP = {
+  required: 'Pflichtfeld: Ist der Wert leer oder ein Platzhalter, gilt der Datensatz als auffällig („Fehlender Wert“).',
+  key: 'Eindeutiger Schlüssel: Der Wert darf nur einmal vorkommen und nicht fehlen. Kommt er mehrfach vor, werden die betroffenen Datensätze gemäß Einstellung „Duplikate markieren“ als auffällig gezählt.',
+  numeric: 'Zahl / Wertebereich: Der Wert muss eine Zahl sein. Mit Minimum und/oder Maximum wird zusätzlich der Wertebereich geprüft. Fehlende Werte werden hier nicht geprüft.',
+  min: 'Minimum (optional): kleinster erlaubter Wert. Zahl mit Komma oder Punkt als Dezimaltrennzeichen.',
+  max: 'Maximum (optional): größter erlaubter Wert. Zahl mit Komma oder Punkt als Dezimaltrennzeichen.',
+  minIncl: 'Minimum einschließen: Ist das Häkchen gesetzt, gilt der Grenzwert selbst noch als gültig (Wert ≥ Minimum). Sonst muss der Wert größer sein.',
+  maxIncl: 'Maximum einschließen: Ist das Häkchen gesetzt, gilt der Grenzwert selbst noch als gültig (Wert ≤ Maximum). Sonst muss der Wert kleiner sein.'
+};
+function applyHelp() {
+  for (const [id, h] of Object.entries(HELP)) {
+    const e = document.getElementById(id);
+    if (!e) continue;
+    e.title = h.text;
+    if (!e.getAttribute('aria-label') && !e.textContent.trim()) e.setAttribute('aria-label', h.label);
+  }
+}
+function helpText() { return HELP_ITEMS.map(([g, id, label, text]) => '- [' + g + '] ' + label + ': ' + text).join('\n'); }
+const GLOSSARY = [
+  ['Datensatz', 'Eine Datenzeile unterhalb der Kopfzeile.'],
+  ['Prüfbefund', 'Eine festgestellte Abweichung von einer Prüfregel, nicht zwingend ein fachlicher Fehler. Ein Datensatz kann mehrere Prüfbefunde haben.'],
+  ['Auffälliger Datensatz', 'Datensatz mit mindestens einem Prüfbefund. Datensätze ohne und mit Auffälligkeiten ergeben die Gesamtzahl.'],
+  ['Absolute Häufigkeit', 'Anzahl (n) der Prüfbefunde bzw. betroffenen Datensätze.'],
+  ['Anteil an allen Befunden', 'n ÷ Gesamtzahl aller Prüfbefunde.'],
+  ['Anteil auffälliger Datensätze', 'Betroffene Datensätze ÷ alle Datensätze. Bei Spalten/Befundarten zählt jeder Datensatz höchstens einmal.'],
+  ['Auffälliger Abschnitt', 'Abschnitt der Datei (gleich große Gruppen aufeinanderfolgender Datensätze), der alle Kriterien erfüllt: Anteil auffälliger Datensätze ≥ 1,5 × Gesamtquote, mindestens 2 auffällige Datensätze und einseitiger Binomialtest p ≤ 5 %. Ein Hinweis auf eine Häufung, kein Beweis für eine Ursache; bei 20 Abschnitten ist gelegentlich ein zufälliger Treffer zu erwarten.'],
+  ['Prüfsumme', 'Fingerabdruck der Eingangsdaten. Eine gleiche Prüfsumme vor und nach der Prüfung dient als Integritätskontrolle (kein kryptografischer Nachweis).']
+];
+
+/* ============================================================
+   ERWEITERUNG 2 · Auswertung (deterministisch, liest nur S.result)
+   ============================================================ */
+const HOTSPOT_FACTOR = 1.5, HOTSPOT_MIN_BAD = 2, HOTSPOT_ALPHA = 0.05, MAX_SEGMENTS = 20, ROW_LABEL = '(ganze Zeile)';
+const HOTSPOT_TEXT = 'Anteil auffälliger Datensätze ≥ 1,5 × Gesamtquote, mindestens 2 auffällige Datensätze und einseitiger Binomialtest p ≤ 5 % (wie wahrscheinlich wären so viele Fehler im Abschnitt, wenn die Fehler gleichmäßig verteilt wären)';
+/* P(X ≥ k) für X ~ Binomial(n, p), numerisch stabil im Log-Raum */
+function binomTail(n, k, p) {
+  if (k <= 0) return 1; if (k > n) return 0; if (p <= 0) return 0; if (p >= 1) return 1;
+  const lr = Math.log(p / (1 - p)); let lp = n * Math.log(1 - p), terms = [];
+  for (let i = 0; i < n; i++) { if (i >= k) terms.push(lp); lp += Math.log((n - i) / (i + 1)) + lr; }
+  terms.push(lp);                                   // i = n
+  if (k === n) return Math.exp(lp);
+  const m = Math.max(...terms); return Math.min(1, Math.exp(m) * terms.reduce((a, t) => a + Math.exp(t - m), 0));
+}
+const frac = (n, d) => d ? n / d : 0;
+const round4 = x => Math.round(x * 10000) / 10000;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function rangeText(c) {
+  const mn = c.min.trim(), mx = c.max.trim(), a = c.minIncl !== false, b = c.maxIncl !== false;
+  let t;
+  if (mn && mx) t = mn + (a ? ' ≤ ' : ' < ') + 'Wert' + (b ? ' ≤ ' : ' < ') + mx;
+  else if (mn) t = 'Wert' + (a ? ' ≥ ' : ' > ') + mn;
+  else if (mx) t = 'Wert' + (b ? ' ≤ ' : ' < ') + mx;
+  else t = 'Wert muss eine Zahl sein';
+  const grenzen = (mn || mx) ? '; Grenzwerte: ' + [mn ? 'Minimum ' + (a ? 'eingeschlossen' : 'ausgeschlossen') : '', mx ? 'Maximum ' + (b ? 'eingeschlossen' : 'ausgeschlossen') : ''].filter(Boolean).join(', ') : '';
+  return t + grenzen + '; fehlende Werte werden hier nicht geprüft und zählen nie als Wertebereichsverletzung';
+}
+function settingsList(snap) {
+  const o = snap.opt;
+  return [
+    ['Schlüsselprüfung', o.keyMode === 'composite' ? 'Kombination aller Schlüsselspalten' : 'Jede Schlüsselspalte einzeln'],
+    ['Duplikate markieren', o.dupScope === 'all' ? 'Alle Datensätze einer doppelten ID' : 'Nur Wiederholungen (erstes Vorkommen bleibt gültig)'],
+    ['Platzhalter als fehlend', o.placeholders ? 'ja: ' + [...parsePh(o.phList)].join(', ') : 'nein'],
+    ['Zahlenformat', { auto: 'Automatisch', comma: 'Komma als Dezimaltrennzeichen', dot: 'Punkt als Dezimaltrennzeichen' }[o.decimal]],
+    ['Schlüsselvergleich', o.ci ? 'ohne Beachtung der Groß-/Kleinschreibung' : 'mit Beachtung der Groß-/Kleinschreibung'],
+    ['Identische Zeilen melden', o.rowDup ? 'ja' : 'nein'],
+    ['Fehlende Werte und Wertebereich', 'Fehlende Werte zählen nie zusätzlich als Zahlen- oder Wertebereichsverletzung (fest im Verfahren)']
+  ];
+}
+function describeRules(snap, headers, mat) {
+  const o = snap.opt, cnt = (l, ts) => { const c = mat.get(l); return c ? ts.reduce((a, t) => a + c[t], 0) : 0; };
+  const ph = o.placeholders ? 'Platzhalter (' + [...parsePh(o.phList)].join(', ') + ') gelten ebenfalls als fehlend' : 'Platzhalter werden nicht als fehlend gewertet';
+  const rules = [];
+  snap.cols.forEach(c => {
+    if (c.key) {
+      if (o.keyMode === 'single') rules.push({ typ: 'Eindeutiger Schlüssel', spalte: c.name, n: cnt(c.name, ['missing', 'duplicate']), bedingung: 'Wert muss vorhanden und eindeutig sein; ' + ph + '; ' + (o.dupScope === 'all' ? 'alle Datensätze einer doppelten ID werden als auffällig markiert' : 'nur Wiederholungen werden markiert, das erste Vorkommen bleibt gültig') + (o.ci ? '; Groß-/Kleinschreibung wird ignoriert' : '') });
+      else rules.push({ typ: 'Pflichtfeld (Schlüsselbestandteil)', spalte: c.name, n: cnt(c.name, ['missing']), bedingung: 'Wert muss vorhanden sein; ' + ph });
+    } else if (c.required) rules.push({ typ: 'Pflichtfeld', spalte: c.name, n: cnt(c.name, ['missing']), bedingung: 'Wert darf nicht leer sein; ' + ph });
+    if (c.numeric) rules.push({ typ: 'Wertebereich', spalte: c.name, n: cnt(c.name, ['numeric', 'range']), bedingung: rangeText(c) });
+  });
+  const keys = snap.cols.filter(c => c.key).map(c => c.name);
+  if (keys.length && o.keyMode === 'composite') rules.push({ typ: 'Eindeutiger Schlüssel (Kombination)', spalte: keys.join(' + '), n: cnt(keys.join(' + '), ['duplicate']), bedingung: 'Die Wertekombination muss eindeutig sein; ' + (o.dupScope === 'all' ? 'alle Datensätze einer doppelten Kombination werden als auffällig markiert' : 'nur Wiederholungen werden markiert') + (o.ci ? '; Groß-/Kleinschreibung wird ignoriert' : '') });
+  if (o.rowDup) rules.push({ typ: 'Identische Zeilen', spalte: ROW_LABEL, n: cnt(ROW_LABEL, ['duplicate']), bedingung: 'Keine zwei Datensätze dürfen in allen Spalten übereinstimmen' });
+  rules.push({ typ: 'Struktur (immer aktiv)', spalte: ROW_LABEL, n: cnt(ROW_LABEL, ['structure']), bedingung: 'Jede Zeile muss genau ' + headers.length + ' Felder haben (Spaltenanzahl der Kopfzeile)' });
+  return rules;
+}
+function analyze(r, snap, headers, records) {
+  const total = r.total, V = r.viol, seen = new Set(V.map(v => v.field));
+  const labels = headers.filter(h => seen.has(h));
+  for (const l of seen) if (!labels.includes(l) && l !== ROW_LABEL) labels.push(l);
+  if (seen.has(ROW_LABEL) && !labels.includes(ROW_LABEL)) labels.push(ROW_LABEL);
+  const mat = new Map(), recs = new Map(), recsByType = Object.fromEntries(TYPE_ORDER.map(t => [t, new Set()]));
+  for (const l of labels) { mat.set(l, Object.fromEntries(TYPE_ORDER.map(t => [t, 0]))); recs.set(l, new Set()); }
+  for (const v of V) { mat.get(v.field)[v.type]++; recs.get(v.field).add(v.ri); recsByType[v.type].add(v.ri); }
+  const rows = labels.map(l => {
+    const c = mat.get(l), n = TYPE_ORDER.reduce((a, t) => a + c[t], 0), rs = recs.get(l).size;
+    return { label: l, idx: headers.indexOf(l), counts: c, n, recs: rs, recRate: frac(rs, total), shareOfViol: frac(n, r.vTotal) };
+  });
+  const byType = TYPE_ORDER.map(t => ({ type: t, label: TYPES[t].label, n: r.byType[t], shareOfViol: frac(r.byType[t], r.vTotal), recs: recsByType[t].size, recRate: frac(recsByType[t].size, total) }));
+  const multi = { one: 0, two: 0, three: 0, max: 0 };
+  for (const [, a] of r.recViol) { const k = a.length; if (k === 1) multi.one++; else if (k === 2) multi.two++; else multi.three++; if (k > multi.max) multi.max = k; }
+  const overall = frac(r.bad, total), nb = total ? Math.min(MAX_SEGMENTS, total) : 0, segs = [];
+  for (let i = 0; i < nb; i++) {
+    const a = Math.floor(i * total / nb), b = Math.floor((i + 1) * total / nb) - 1;
+    let bad = 0, vio = 0;
+    for (let ri = a; ri <= b; ri++) { const x = r.recViol.get(ri); if (x) { bad++; vio += x.length; } }
+    const n = b - a + 1, rate = frac(bad, n);
+    segs.push({ from: a, to: b, lineFrom: records[a].line, lineTo: records[b].line, n, bad, vio, rate, hot: overall > 0 && bad >= HOTSPOT_MIN_BAD && rate >= HOTSPOT_FACTOR * overall && binomTail(n, bad, overall) <= HOTSPOT_ALPHA });
+  }
+  const cells = [];
+  for (const row of rows) for (const t of TYPE_ORDER) if (row.counts[t]) cells.push({ label: row.label, type: t, n: row.counts[t] });
+  cells.sort((x, y) => y.n - x.n || TYPE_ORDER.indexOf(x.type) - TYPE_ORDER.indexOf(y.type));
+  const topCols = rows.filter(x => x.idx >= 0).slice().sort((x, y) => y.recs - x.recs || x.idx - y.idx).slice(0, 3);
+  const rules = describeRules(snap, headers, mat);
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  const recon = [
+    ['Σ Befunde (Spalte × Befundart) = Kennzahl „Prüfbefunde“', r.vTotal, sum(rows.map(x => x.n))],
+    ['Σ Befunde nach Befundart = Kennzahl „Prüfbefunde“', r.vTotal, sum(byType.map(x => x.n))],
+    ['Σ Befunde je Regel = Kennzahl „Prüfbefunde“', r.vTotal, sum(rules.map(x => x.n))],
+    ['Ohne Auffälligkeiten + auffällig = Geprüfte Datensätze', r.total, r.ok + r.bad],
+    ['Σ auffällige Datensätze je Abschnitt = Kennzahl „Mit Auffälligkeiten“', r.bad, sum(segs.map(x => x.bad))],
+    ['Σ Befunde je Abschnitt = Kennzahl „Prüfbefunde“', r.vTotal, sum(segs.map(x => x.vio))],
+    ['Datensätze mit 1, 2 und ≥ 3 Befunden = Kennzahl „Mit Auffälligkeiten“', r.bad, multi.one + multi.two + multi.three]
+  ].map(([name, expected, actual]) => ({ name, expected, actual, ok: expected === actual }));
+  return { rows, byType, multi, segs, overall, cells, topCols, rules, settings: settingsList(snap), recon, mat, nHot: segs.filter(s => s.hot).length };
+}
+
+/* ---------- Anzeige: Reiter ---------- */
+function setTab(name) {
+  S.tab = name;
+  for (const t of ['details', 'group', 'viz', 'rules']) { $('#tab-' + t).hidden = t !== name; $('#t-' + t).setAttribute('aria-selected', String(t === name)); }
+}
+function goFilter(type, label) {
+  const m = S.model; if (!m) return;
+  const row = m.rows.find(x => x.label === label);
+  S.f = { types: new Set(type ? [type] : []), field: row ? (row.idx >= 0 ? String(row.idx) : (label === ROW_LABEL ? '-1' : '')) : '', q: '' };
+  S.view = 'records'; S.page = 1; $('#f-q').value = '';
+  renderFieldSelect(); renderChips(); setTab('details'); renderTable();
+  $('#tab-details').scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+const shade = (share, max) => 'background:color-mix(in srgb, var(--c1) ' + (max ? Math.round(10 + 45 * share / max) : 0) + '%, var(--surface))';
+function tbl(head, body, foot, label) {
+  return el('div', { class: 'tablewrap' }, el('table', { 'aria-label': label },
+    el('thead', null, el('tr', null, head.map((h, i) => el('th', { class: i ? 'num' : '' }, h)))),
+    el('tbody', null, body), foot ? el('tfoot', null, foot) : null));
+}
+function section(title, ...kids) { return el('div', { class: 'sect' }, el('h3', null, title), ...kids); }
+
+function renderGroupTab() {
+  const m = S.model, r = S.result, root = $('#tab-group');
+  if (!m) { root.replaceChildren(); return; }
+  const maxShare = Math.max(0, ...m.rows.flatMap(x => TYPE_ORDER.map(t => frac(x.counts[t], r.total))));
+  const th = h => h;
+  // 1. nach Befundart
+  const t1 = tbl(['Befundart', 'Absolute Häufigkeit (Befunde)', 'Anteil an allen Befunden', 'Betroffene Datensätze', 'Anteil auffälliger Datensätze'],
+    m.byType.map(x => el('tr', null,
+      el('td', null, el('button', { type: 'button', class: 'linkbtn', title: 'Zeigt im Reiter „Auffälligkeiten“ nur Befunde der Art „' + x.label + '“.', disabled: !x.n, onclick: () => goFilter(x.type, null) }, el('i', { class: 'dot', style: 'background:' + TYPES[x.type].color }), ' ', x.label)),
+      el('td', { class: 'num' }, fmtN(x.n)), el('td', { class: 'num' }, pct(x.shareOfViol)), el('td', { class: 'num' }, fmtN(x.recs)), el('td', { class: 'num' }, pct(x.recRate)))),
+    el('tr', null, el('td', null, 'Gesamt'), el('td', { class: 'num' }, fmtN(r.vTotal)), el('td', { class: 'num' }, r.vTotal ? pct(1) : pct(0)), el('td', { class: 'num' }, fmtN(r.bad) + ' (auffällig)'), el('td', { class: 'num' }, pct(frac(r.bad, r.total)))), 'Befunde nach Befundart');
+  // 2. Spalte × Befundart
+  const head2 = ['Spalte'].concat(TYPE_ORDER.map(t => TYPES[t].label), ['Befunde gesamt', 'Anteil an allen Befunden', 'Betroffene Datensätze', 'Anteil auffälliger Datensätze']);
+  const body2 = m.rows.map(x => el('tr', null,
+    el('td', null, el('button', { type: 'button', class: 'linkbtn', title: 'Zeigt im Reiter „Auffälligkeiten“ nur Befunde der Spalte „' + x.label + '“.', onclick: () => goFilter(null, x.label) }, x.label)),
+    TYPE_ORDER.map(t => el('td', { class: 'num hm', style: shade(frac(x.counts[t], r.total), maxShare) },
+      x.counts[t] ? el('button', { type: 'button', class: 'hmbtn', 'data-type': t, 'data-label': x.label, title: x.label + ' × ' + TYPES[t].label + ' · Befunde: ' + fmtN(x.counts[t]) + ' (' + pct(frac(x.counts[t], r.total)) + ' der Datensätze). Klick zeigt die Details.', onclick: () => goFilter(t, x.label) }, fmtN(x.counts[t])) : el('span', { class: 'faint', 'aria-label': '0' }, '–'))),
+    el('td', { class: 'num' }, fmtN(x.n)), el('td', { class: 'num' }, pct(x.shareOfViol)), el('td', { class: 'num' }, fmtN(x.recs)), el('td', { class: 'num' }, pct(x.recRate))));
+  const foot2 = el('tr', null, el('td', null, 'Gesamt'), TYPE_ORDER.map(t => el('td', { class: 'num' }, fmtN(r.byType[t]))), el('td', { class: 'num' }, fmtN(r.vTotal)), el('td', { class: 'num' }, r.vTotal ? pct(1) : pct(0)), el('td', { class: 'num' }, fmtN(r.bad)), el('td', { class: 'num' }, pct(frac(r.bad, r.total))));
+  const t2 = m.rows.length ? tbl(head2, body2, foot2, 'Befunde nach Spalte und Befundart') : el('div', { class: 'empty' }, 'Keine Prüfbefunde · nichts zu gruppieren.');
+  const colsWithout = S.headers.length - m.rows.filter(x => x.idx >= 0).length;
+  root.replaceChildren(
+    section('Nach Befundart', t1),
+    section('Nach Spalte und Befundart (Farbintensität = Anteil auffälliger Datensätze der Zelle)', t2,
+      el('div', { class: 'foot' }, 'Es sind nur Spalten mit Befunden aufgeführt (' + colsWithout + ' Spalte(n) ohne Befund). Ein Klick auf eine Zahl oder einen Spaltennamen öffnet den passend gefilterten Reiter „Auffälligkeiten“. Bei „Anteil auffälliger Datensätze“ zählt jeder Datensatz je Zeile höchstens einmal; die Summe der Zeilen kann daher von „Gesamt“ abweichen.')),
+    section('Mehrfachfehler', el('p', { class: 'plain' },
+      'Auffällige Datensätze mit genau 1 Befund: ' + fmtN(m.multi.one) + ', mit 2 Befunden: ' + fmtN(m.multi.two) + ', mit 3 oder mehr Befunden: ' + fmtN(m.multi.three) + ' (höchste Zahl je Datensatz: ' + fmtN(m.multi.max) + ').')),
+    section('Abstimmung der Kennzahlen (Kontrollsummen)', el('ul', { class: 'recon' }, m.recon.map(c => el('li', null, el('b', null, c.ok ? '✓ ' : '✗ '), c.name + ': ' + fmtN(c.expected) + (c.ok ? ' = ' : ' ≠ ') + fmtN(c.actual))))),
+    section('Begriffe', el('dl', { class: 'gloss' }, GLOSSARY.flatMap(([t, d]) => [el('dt', null, t), el('dd', null, d)]))));
+}
+
+function barRows(items, valueFn, textFn, colorFn) {
+  const max = Math.max(...items.map(valueFn), 0);
+  return el('div', { class: 'bars' }, items.map(it => el('div', { class: 'brow', title: textFn(it) },
+    el('span', { class: 'blabel' }, colorFn ? el('i', { class: 'dot', style: 'background:' + colorFn(it) }) : null, colorFn ? ' ' : '', it.label),
+    el('span', { class: 'btrack', 'aria-hidden': 'true' }, el('span', { class: 'bfill', style: 'width:' + (max ? Math.max(valueFn(it) / max * 100, valueFn(it) > 0 ? 1.5 : 0) : 0) + '%' + (colorFn ? ';background:' + colorFn(it) : '') })),
+    el('span', { class: 'bval' }, textFn(it)))));
+}
+function renderVizTab() {
+  const m = S.model, r = S.result, root = $('#tab-viz');
+  if (!m) { root.replaceChildren(); return; }
+  const colItems = m.rows.filter(x => x.idx >= 0).slice().sort((a, b) => b.recRate - a.recRate || a.idx - b.idx);
+  const shown = colItems.slice(0, 12);
+  const chartA = shown.length ? barRows(shown, x => x.recRate, x => pct(x.recRate) + ' (' + anz(x.recs, 'Datensatz', 'Datensätze') + ')') : el('div', { class: 'empty' }, 'Keine Spalten mit Befunden.');
+  const typeItems = m.byType.filter(x => x.n > 0);
+  const chartB = typeItems.length ? barRows(typeItems, x => x.shareOfViol, x => pct(x.shareOfViol) + ' (' + anz(x.n, 'Befund', 'Befunde') + ')', x => TYPES[x.type].color) : el('div', { class: 'empty' }, 'Keine Befunde.');
+  const maxRate = Math.max(0, ...m.segs.map(s => s.rate));
+  const chartC = m.segs.length ? el('div', null,
+    el('div', { class: 'colchart', role: 'img', 'aria-label': 'Anteil auffälliger Datensätze je Abschnitt der Datei; Tabellenansicht darunter' },
+      m.segs.map(s => el('div', { class: 'cw', title: 'Zeilen ' + s.lineFrom + '–' + s.lineTo + ': ' + fmtN(s.bad) + ' von ' + fmtN(s.n) + ' Datensätzen auffällig (' + pct(s.rate) + ')' + (s.hot ? ' · auffälliger Abschnitt' : '') },
+        el('div', { class: 'col' + (s.hot ? ' hot' : ''), style: 'height:' + (maxRate ? s.rate / maxRate * 100 : 0) + '%' })))),
+    el('div', { class: 'axis' }, el('span', null, 'Zeile ' + m.segs[0].lineFrom), el('span', null, 'Skala: 0 % bis ' + pct(maxRate) + ' je Abschnitt'), el('span', null, 'Zeile ' + m.segs[m.segs.length - 1].lineTo)),
+    el('div', { class: 'legend' }, el('span', null, el('i', { class: 'dot', style: 'background:var(--c1)' }), 'Abschnitt'), el('span', null, el('i', { class: 'dot', style: 'background:var(--crit)' }), '▲ auffälliger Abschnitt (Kriterium siehe unten; Gesamtquote ' + pct(m.overall) + ')')),
+    el('details', { class: 'tv' }, el('summary', null, 'Tabellenansicht der Abschnitte'),
+      tbl(['Zeilen (Datei)', 'Datensätze', 'Auffällig', 'Anteil auffälliger Datensätze', 'Befunde', 'Auffälliger Abschnitt'], m.segs.map(s => el('tr', null, el('td', null, s.lineFrom + '–' + s.lineTo), el('td', { class: 'num' }, fmtN(s.n)), el('td', { class: 'num' }, fmtN(s.bad)), el('td', { class: 'num' }, pct(s.rate)), el('td', { class: 'num' }, fmtN(s.vio)), el('td', { class: 'num' }, s.hot ? 'ja' : '–'))), null, 'Abschnitte der Datei'))) : el('div', { class: 'empty' }, 'Keine Datensätze.');
+  const hotTxt = m.nHot ? 'Kriterium „auffällig“: ' + HOTSPOT_TEXT + '. Ergebnis: ' + m.nHot + ' auffällige(r) Abschnitt(e): ' + m.segs.filter(s => s.hot).map(s => 'Zeilen ' + s.lineFrom + '–' + s.lineTo + ' (' + pct(s.rate) + ')').join('; ') + '.' : 'Kein Abschnitt erfüllt das Kriterium „auffällig“: ' + HOTSPOT_TEXT + '. Die Fehler sind nach dieser Definition nicht auffällig gehäuft.';
+  const topTxt = m.topCols.length ? m.topCols.map(x => x.label + ' (' + pct(x.recRate) + ')').join(', ') : '–';
+  root.replaceChildren(
+    section('Besonders betroffene Spalten · Anteil auffälliger Datensätze je Spalte', chartA,
+      el('div', { class: 'foot' }, 'Anteil der Datensätze mit mindestens einem Befund in der Spalte (Balkenlänge relativ zum größten Wert). Am stärksten betroffen: ' + topTxt + (colItems.length > shown.length ? '. Weitere Spalten siehe Reiter „Befunde nach Art und Spalte“.' : '.'))),
+    section('Befundarten · Anteil an allen Befunden', chartB),
+    section('Verteilung über die Datei · Anteil auffälliger Datensätze je Abschnitt', chartC, el('div', { class: 'foot' }, hotTxt + ' Abschnitte sind gleich große Gruppen aufeinanderfolgender Datensätze in Dateireihenfolge.')));
+}
+function renderRulesTab() {
+  const m = S.model, r = S.result, root = $('#tab-rules');
+  if (!m) { root.replaceChildren(); return; }
+  const active = r.snap.cols.some(c => c.required || c.key || c.numeric) || r.snap.opt.rowDup;
+  root.replaceChildren(
+    active ? null : el('div', { class: 'msg warn' }, 'Es sind keine Spaltenregeln aktiv. Geprüft wurde nur die Zeilenstruktur. Pflichtfelder, Schlüssel und Wertebereiche können unter „Erweiterte Prüfung“ festgelegt werden.'),
+    section('Bei der letzten Prüfung angewendete Geschäftsregeln',
+      tbl(['#', 'Regeltyp', 'Spalte', 'Bedingung', 'Befunde', 'Anteil auffälliger Datensätze'], m.rules.map((x, i) => el('tr', null, el('td', { class: 'num' }, i + 1), el('td', { style: 'text-align:left' }, x.typ), el('td', { style: 'text-align:left' }, x.spalte), el('td', { class: 'wrap', style: 'text-align:left' }, x.bedingung), el('td', { class: 'num' }, fmtN(x.n)), el('td', { class: 'num' }, pct(frac(x.n, r.total))))), null, 'Angewendete Regeln'),
+      el('div', { class: 'foot' }, 'Die Liste zeigt den Stand der letzten Prüfung (nicht den aktuellen Zustand der Eingabefelder). Die Regeln stammen aus den Einstellungen unter „Erweiterte Prüfung“; für das Beispiel und für eigene Dateien sind sie vorbelegt und können dort geändert werden.')),
+    section('Allgemeine Einstellungen', el('dl', { class: 'gloss' }, m.settings.flatMap(([k, v]) => [el('dt', null, k), el('dd', null, v)]))));
+}
+function renderExtras() {
+  S.model = S.result ? analyze(S.result, S.result.snap, S.result.headers, S.records) : null;
+  if (S.model) S.model.prof = profile();
+  renderGroupTab(); renderVizTab(); renderRulesTab();
+  if (!S.tab) setTab('details');
+  applyHelp();
+}
+
+/* ---------- Hilfe-Karte ---------- */
+function renderHelpCard() {
+  const groups = [...new Set(HELP_ITEMS.map(x => x[0]))];
+  $('#help-body').replaceChildren(
+    ...groups.map(g => el('div', { class: 'sect' }, el('h3', null, g), el('dl', { class: 'gloss' }, HELP_ITEMS.filter(x => x[0] === g).flatMap(([, , label, text]) => [el('dt', null, label), el('dd', null, text)])))),
+    el('div', { class: 'sect' }, el('h3', null, 'Regeln je Spalte (Tabelle unter „Erweiterte Prüfung“)'), el('dl', { class: 'gloss' }, [['Pflichtfeld', RULE_HELP.required], ['Eindeutiger Schlüssel', RULE_HELP.key], ['Zahl / Wertebereich', RULE_HELP.numeric], ['Minimum / Maximum', RULE_HELP.min + ' ' + RULE_HELP.max], ['einschl.', RULE_HELP.minIncl + ' ' + RULE_HELP.maxIncl]].flatMap(([a, b]) => [el('dt', null, a), el('dd', null, b)]))),
+    el('div', { class: 'sect' }, el('h3', null, 'Begriffe'), el('dl', { class: 'gloss' }, GLOSSARY.flatMap(([t, d]) => [el('dt', null, t), el('dd', null, d)]))));
+}
+
+/* ---------- Verdrahtung der Erweiterungen ---------- */
+function initExtras() {
+  renderHelpCard(); applyHelp();
+  for (const t of ['details', 'group', 'viz', 'rules']) $('#t-' + t).addEventListener('click', () => setTab(t));
+  setTab('details');
+
+}
+init();
+initExtras();
+chooseExample();
+</script>
+</body>
+</html>
