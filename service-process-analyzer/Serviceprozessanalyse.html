@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Serviceprozessanalyse · Demo</title>
+<meta name="description" content="Automatisierte Erkennung von Auffälligkeiten in Serviceprozessen. Portfolio-Demo mit frei erfundenen Daten.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="top">
+  <div class="top-in">
+    <nav class="back" aria-label="Portfolio"><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>Zurück zum Portfolio</a></nav>
+    <div class="title">
+      <div class="logo" aria-hidden="true"><svg class="icon icon-24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3.173 8.18 11-5a2 2 0 0 1 2.647.993L18.56 8" /><path d="M6 10V8" /><path d="M6 14v1" /><path d="M6 19v2" /><rect x="2" y="8" width="20" height="13" rx="2" /></svg></div>
+      <h1>Serviceprozessanalyse</h1>
+    </div>
+    <p class="subtitle">Automatisierte Erkennung von Auffälligkeiten in Serviceprozessen</p>
+    <p class="desc">Die Anwendung prüft Servicetickets anhand definierter Geschäftsregeln und erkennt mögliche Schwachstellen bei deren Bearbeitung.</p>
+    <p class="note">Alle Personen, Vorgänge und Unternehmensdaten sind fiktiv. Die Grenzwerte dienen der Demonstration.</p>
+  </div>
+</header>
+
+<main class="wrap" id="inhalt">
+  <noscript><p class="panel">Diese Demo benötigt JavaScript.</p></noscript>
+
+  <details class="about">
+    <summary>Über das Projekt</summary>
+    <div class="about-body">
+      <dl class="project-facts">
+        <div><dt>Projektverantwortlicher</dt><dd>Julio Nzonene</dd></div>
+        <div><dt>Entwicklungszeitraum</dt><dd>Dezember 2026</dd></div>
+        <div><dt>Entwicklungswerkzeug</dt><dd>Claude Code</dd></div>
+        <div><dt>Projektart</dt><dd>Eigenständiges Praxisprojekt</dd></div>
+      </dl>
+      <h3>Zielsetzung</h3>
+      <p>Entwicklung einer Anwendung zur systematischen Erkennung möglicher Schwachstellen in betrieblichen Serviceprozessen.</p>
+      <h3>Kompetenzen</h3>
+      <p>Anforderungsanalyse, Prozessanalyse, Definition fachlicher Prüfregeln und Kennzahlen, Testfallentwicklung und Qualitätssicherung.</p>
+      <h3>Entwicklungsmethodik</h3>
+      <p>KI-gestützte Entwicklung auf Basis selbst definierter fachlicher Anforderungen, strukturierter Arbeitsaufträge, kontrollierter Umsetzung, automatisierter Tests und fachlicher Ergebnisprüfung.</p>
+      <h3>Funktionsweise und Abgrenzung</h3>
+      <p>Die Ticketanalyse erfolgt regelbasiert und ohne KI. Die KI wurde als Entwicklungswerkzeug eingesetzt und ist nicht Bestandteil der eigentlichen Prüflogik. Identische Eingaben führen bei unveränderten Prüfregeln zu identischen Ergebnissen.</p>
+      <p>Die Anwendung automatisiert die regelbasierte Prüfung von Ticketdaten, die Erkennung von Auffälligkeiten und die Bereitstellung vordefinierter Untersuchungsempfehlungen. Sie ermittelt keine tatsächlichen Ursachen, überprüft keine organisatorischen Zuständigkeiten und weist keine Mitarbeiter zu.</p>
+      <p>Die Datenverarbeitung erfolgt ausschließlich lokal im Browser. Es werden keine Ticketdaten übertragen.</p>
+      <p>Die Anwendung ist ein Analyseprototyp und kein eigenständiges Ticketsystem.</p>
+
+    <details class="panel">
+      <summary>Praxisbeispiel: Von der Anfrage zur Prozessanalyse</summary>
+      <ol class="story">
+        <li><strong>Anfrage:</strong> Sven Albrecht (Lager &amp; Versand) meldet: „Zeiterfassung zeigt falschen Saldo“ (Ticket 104824).</li>
+        <li><strong>Bearbeitung:</strong> Katrin Sommer (Personalservice) ist für die Bearbeitung zuständig.</li>
+        <li><strong>Auffälligkeit:</strong> Die gesamte Wartezeit beträgt 24,1 Stunden.</li>
+        <li><strong>Prüfregel:</strong> Tickets mit einer Wartezeit von mehr als 24 Stunden werden als auffällig gekennzeichnet.</li>
+        <li><strong>Empfohlene Untersuchung:</strong> Welche Gründe liegen für die Wartezeit vor? Fehlt beispielsweise eine Rückmeldung oder Freigabe? Sind Erinnerungen vorgesehen?</li>
+      </ol>
+    </details>
+
+    <details class="panel">
+      <summary>Rollen und Zuständigkeiten</summary>
+      <div class="role-group">
+        <h3 data-icon="user-round-search">Anfragende Seite</h3>
+        <dl class="roles">
+          <div><dt>Anfragesteller</dt><dd>Person, die eine Anfrage oder Störung meldet.</dd></div>
+          <div><dt>Anfragender Fachbereich</dt><dd>Fachbereich, aus dem die Meldung stammt.</dd></div>
+        </dl>
+      </div>
+      <div class="role-group">
+        <h3 data-icon="workflow">Bearbeitende Seite</h3>
+        <dl class="roles">
+          <div><dt>Aktuell zugewiesener Fachbereich</dt><dd>Fachbereich, dem das Ticket derzeit zugeordnet ist.</dd></div>
+          <div><dt>Zuständiger Bearbeiter</dt><dd>Person, der das Ticket zur Bearbeitung zugewiesen wurde.</dd></div>
+        </dl>
+      </div>
+      <div class="role-group">
+        <h3 data-icon="chart-no-axes-combined">Servicekoordination</h3>
+        <p>Die Servicekoordination behält den Überblick über die Ticketbearbeitung, untersucht Auffälligkeiten und unterstützt die Abstimmung zwischen den beteiligten Fachbereichen.</p>
+      </div>
+      <p><strong>Ticketnummer:</strong> Eindeutige Kennung eines Servicetickets.</p>
+    </details>
+
+    <details class="panel">
+      <summary>Datengrundlage</summary>
+      <p>Die Anwendung verwendet 20 fiktive Servicetickets aus verschiedenen betrieblichen Bereichen, beispielsweise IT, Personal, Logistik und Einkauf.</p>
+      <p>Die Beispieldaten bilden sowohl unauffällige Bearbeitungsverläufe als auch lange Wartezeiten, häufige Weiterleitungen, fehlende Zuweisungen und Wiedereröffnungen ab.</p>
+      <p>Sie dienen ausschließlich der Demonstration aller vier Prüfregeln. Für einen betrieblichen Einsatz müssen die Grenzwerte an die jeweiligen Prozesse und Anforderungen angepasst werden.</p>
+    </details>
+    </div>
+  </details>
+
+  <section class="card" aria-labelledby="result-title">
+    <header><h2 id="result-title">Ergebnis der Analyse</h2></header>
+    <div class="body">
+      <dl class="kpis">
+        <div class="kpi kpi-total"><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3.173 8.18 11-5a2 2 0 0 1 2.647.993L18.56 8" /><path d="M6 10V8" /><path d="M6 14v1" /><path d="M6 19v2" /><rect x="2" y="8" width="20" height="13" rx="2" /></svg><span>Geprüfte Tickets</span></dt><dd class="val" id="kpi-total">–</dd><dd class="note" id="note-total">–</dd></div>
+        <div class="kpi kpi-ok"><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Ohne Auffällig&shy;keiten</span></dt><dd class="val" id="kpi-ok">–</dd><dd class="note" id="note-ok">–</dd></div>
+        <div class="kpi kpi-flagged"><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg><span>Mit Auffällig&shy;keiten</span></dt><dd class="val" id="kpi-flagged">–</dd><dd class="note" id="note-flagged">–</dd></div>
+        <div class="kpi kpi-findings"><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg><span>Prüfbefunde</span></dt><dd class="val" id="kpi-findings">–</dd><dd class="note" id="note-findings">–</dd></div>
+      </dl>
+      <svg class="split" id="split" aria-hidden="true"></svg>
+      <ul class="legend" id="legend"><li class="ok" id="legend-ok"></li><li class="warn" id="legend-flagged"></li></ul>
+      <p class="summary" id="summary"></p>
+
+      <h3 class="section-title" id="rules-title">Erkannte Prozessauffälligkeiten</h3>
+      <ul id="rule-bars" class="rule-bars" aria-labelledby="rules-title"></ul>
+      <p class="hint">Ein Ticket kann mehrere Auffälligkeiten aufweisen. Auffälligkeiten sind Hinweise auf mögliche Prozessschwachstellen, keine bestätigten Ursachen.</p>
+      <div class="buttons"><button type="button" class="btn-primary" id="show-flagged">Auffällige Tickets anzeigen</button></div>
+    </div>
+  </section>
+
+  <section class="panel example" aria-labelledby="example-title">
+    <h2 id="example-title" data-icon="settings">Auswirkung eines Grenzwerts testen</h2>
+    <p>Ein <strong>Grenzwert</strong> legt fest, ab wann ein Ticket markiert wird. Zwei Grenzwerte für die Wartezeit im Vergleich. Markiert wird, was länger wartet.</p>
+    <ul class="compare">
+      <li>Ausgangswert: mehr als <strong>24 Stunden</strong></li>
+      <li class="versus" aria-hidden="true" data-icon="chevron-down"></li>
+      <li>Testwert: mehr als <strong>48 Stunden</strong></li>
+    </ul>
+    <button type="button" id="run-example">Grenzwert auf 48 Stunden setzen</button>
+    <p id="example-result" class="example-result" role="status"></p>
+    <p class="hint">Die anderen Grenzwerte gehen dabei auf ihren Ausgangswert.<br>Ein geänderter Grenzwert verbessert den Arbeitsablauf nicht. Er ändert nur, was markiert wird.</p>
+  </section>
+
+  <div>
+    <details class="panel" id="limits">
+      <summary data-icon="settings">Prüfregeln konfigurieren</summary>
+      <p class="hint">Drei der vier Regeln haben einen einstellbaren Grenzwert.</p>
+      <div class="controls">
+        <label class="field">
+          <span class="field-name">Weiterleitungen</span>
+          <span class="field-rule">Mindestens</span>
+          <input id="th-forwards" data-key="forwards" type="text" inputmode="numeric" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-name">Wartezeit</span>
+          <span class="field-rule">Mehr als (Stunden)</span>
+          <input id="th-waitHours" data-key="waitHours" type="text" inputmode="decimal" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-name">Wiedereröffnungen</span>
+          <span class="field-rule">Mindestens</span>
+          <input id="th-reopens" data-key="reopens" type="text" inputmode="numeric" autocomplete="off">
+        </label>
+      </div>
+      <p class="hint">Mit der Eingabetaste bestätigen oder das Feld verlassen.</p>
+      <div class="buttons">
+        <button type="button" id="reset-thresholds">Grenzwerte zurücksetzen</button>
+      </div>
+    </details>
+    <p id="message" class="message" role="status"></p>
+  </div>
+
+  <section aria-labelledby="detail-title">
+    <h2 id="detail-title" data-icon="tickets" tabindex="-1">Tickets</h2>
+    <div class="controls filters">
+      <label>Anzeigen
+        <select id="f-flag">
+          <option value="flagged">Nur mit Auffälligkeit</option>
+          <option value="">Alle Tickets</option>
+          <option value="clean">Nur ohne Auffälligkeit</option>
+        </select>
+      </label>
+      <label>Art der Auffälligkeit <select id="f-rule"><option value="">Alle Arten</option></select></label>
+      <label>Aktuell zugewiesener Fachbereich <select id="f-team"><option value="">Alle Fachbereiche</option></select></label>
+      <label>Status <select id="f-status"><option value="">Alle Status</option></select></label>
+    </div>
+    <button type="button" id="reset-filters" class="reset-filters">Filter zurücksetzen</button>
+    <p class="hint">Sortiert nach Anzahl der Auffälligkeiten, <strong>nicht nach Dringlichkeit</strong>. Ticket auswählen für Details.</p>
+    <ul id="tickets" class="tickets"></ul>
+    <nav class="pager" aria-label="Seiten der Ticketliste">
+      <button type="button" id="prev">Zurück</button>
+      <p id="page-info" role="status"></p>
+      <button type="button" id="next">Weiter</button>
+    </nav>
+  </section>
+</main>
+
+<script src="icons.js"></script>
+<script src="data.js"></script>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

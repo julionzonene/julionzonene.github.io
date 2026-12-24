@@ -86,7 +86,10 @@ button,input,select{font:inherit;color:inherit}
 .back{align-self:flex-start;font-size:12.5px}.back a{display:inline-flex;align-items:center;gap:8px;min-height:24px;color:inherit;text-underline-offset:3px}
 .logo{width:40px;height:40px;border:1px solid var(--accent-ink);border-radius:6px;display:grid;place-items:center;flex:none}
 .top h1{margin:0;font-size:22px}
-.top p{margin:0;font-size:12.5px}
+.top p{margin:0;max-width:40rem}
+.top .subtitle{font-size:14px;font-weight:700}
+.top .desc{font-size:14px}
+.top .note{font-size:12.5px}
 
 /* Aufbau: eine Spalte, Einführung – Datenauswahl – Ergebnis */
 main{max-width:1280px;margin:0 auto;padding:16px 24px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
@@ -110,11 +113,18 @@ details[open]>summary.kopfzeile{border-bottom:1px solid var(--line)}
 .body{padding:16px}
 #card-res,#card-rules{scroll-margin:16px}
 
-.intro{text-align:center}
-.intro h2{font-size:17px;margin:0 0 4px}
-.intro p{margin:0 auto;max-width:80ch}
-.project{margin-top:8px}.project summary{font-weight:600;width:fit-content;max-width:100%;margin-inline:auto}
-.project p{margin:8px auto 0;text-align:left}
+/* Über das Projekt: in beiden Anwendungen gleich */
+.about{background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.about>summary.klapp{justify-content:center;padding:12px 16px;font:700 17px/1.3 var(--schrift-titel)}
+.about>summary:focus-visible{outline-offset:-2px;border-radius:6px}
+.about[open]>summary{border-bottom:1px solid var(--line)}
+.about-body{max-width:52rem;margin:0 auto;padding:16px}
+.about-body h3{margin:16px 0 4px;font-size:14px}
+.about-body p{margin:8px 0}
+.project-facts{margin:0}
+.project-facts>div{display:grid;grid-template-columns:14rem minmax(0,1fr);gap:0 16px;padding:4px 0}
+.project-facts dt{font-weight:700}.project-facts dd{margin:0}
+@media (max-width:600px){.project-facts>div{grid-template-columns:1fr}}
 
 /* Schaltflächen und Felder */
 .btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:36px;border:1px solid var(--accent);border-radius:4px;background:var(--surface);padding:4px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
@@ -300,7 +310,6 @@ td.hm .faint{display:block;padding:6px 12px;font-style:normal}
 details.tv{margin-top:12px}details.tv summary{font-size:12.5px;font-weight:600;margin-bottom:8px}
 
 /* Breit: Zurück-Link in der Titelzeile, Hinweise und Aufklapper nebeneinander */
-.intro{margin-bottom:-8px}
 .source-card .body{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px}
 .source-card .body>*{margin:0;min-width:0}
 .source-card .body>.foot{flex-basis:100%}
@@ -311,7 +320,6 @@ details.tv{margin-top:12px}details.tv summary{font-size:12.5px;font-weight:600;m
 @media (min-width:901px){
   .top-in{position:relative;padding-block:12px}
   .back{position:absolute;left:24px;top:12px}
-  .intro>p{max-width:none}
 }
 @media (max-width:600px){
   .record dl{grid-template-columns:1fr;gap:0}.record dd{margin-bottom:6px}
@@ -337,22 +345,35 @@ details.tv{margin-top:12px}details.tv summary{font-size:12.5px;font-weight:600;m
       </div>
       <h1>Datenqualitätsprüfung</h1>
     </div>
-    <p>Julio Nzonene · Entwickelt mit Claude · Dezember 2026</p>
+    <p class="subtitle">Datenlisten automatisch prüfen</p>
+    <p class="desc">Fehlende, doppelte und ungültige Werte in Listen und Tabellen frühzeitig erkennen.</p>
+    <p class="note">Ein Beispiel mit fiktiven Daten wird automatisch geprüft. Alternativ können Sie eine eigene Datei auswählen.</p>
   </div>
 </header>
 
 <main id="inhalt">
-  <section class="intro">
-      <h2>Datenlisten automatisch prüfen</h2>
-      <p>Fehlende, doppelte und ungültige Werte in Listen und Tabellen frühzeitig erkennen.</p>
-      <p>Ein Beispiel mit frei erfundenen Daten wird automatisch geprüft. Alternativ können Sie eine eigene Datei auswählen.</p>
-      <details class="project"><summary class="klapp"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>Über das Projekt</summary>
-        <p><b>Ziel:</b> Auffälligkeiten in Datenlisten finden, bevor diese in Berichten oder Geschäftsprozessen verwendet werden.</p>
-        <p><b>Entwicklung:</b> Julio Nzonene, entwickelt mit Claude im Rahmen einer Weiterbildung mit Claude und ChatGPT. Die öffentliche Fassung wurde mit ChatGPT aufbereitet und geprüft.</p>
-        <p><b>Meine Aufgaben:</b> Anforderungen und Prüfregeln festlegen, die Entwicklung mit KI steuern sowie Ergebnisse anhand festgelegter Sollwerte kontrollieren.</p>
-        <p><b>Umfang:</b> Das Beispiel enthält frei erfundene Daten. Die Anwendung wurde noch nicht im laufenden Betrieb eines Unternehmens eingesetzt. Der KI-Assistent der privaten Originalversion ist in der öffentlichen Fassung nicht enthalten.</p>
-      </details>
-  </section>
+  <details class="about">
+    <summary class="klapp">Über das Projekt<svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
+    <div class="about-body">
+      <dl class="project-facts">
+        <div><dt>Projektverantwortlicher</dt><dd>Julio Nzonene</dd></div>
+        <div><dt>Entwicklungszeitraum</dt><dd>Dezember 2026</dd></div>
+        <div><dt>Entwicklungswerkzeug</dt><dd>Claude Code</dd></div>
+        <div><dt>Projektart</dt><dd>Eigenständiges Praxisprojekt</dd></div>
+      </dl>
+      <h3>Zielsetzung</h3>
+      <p>Auffälligkeiten in Datenlisten finden, bevor diese in Berichten oder Geschäftsprozessen verwendet werden.</p>
+      <h3>Meine Aufgaben</h3>
+      <p>Anforderungen und Prüfregeln festlegen, die Entwicklung mit KI steuern sowie Ergebnisse anhand festgelegter Sollwerte kontrollieren.</p>
+      <h3>Entwicklungsmethodik</h3>
+      <p>KI-gestützte Entwicklung auf Basis selbst definierter fachlicher Anforderungen, strukturierter Arbeitsaufträge, kontrollierter Umsetzung, automatisierter Tests und fachlicher Ergebnisprüfung.</p>
+      <p>Entstanden im Rahmen einer Weiterbildung mit Claude und ChatGPT. Die öffentliche Fassung wurde mit ChatGPT aufbereitet und geprüft.</p>
+      <h3>Funktionsweise</h3>
+      <p>Die Datenprüfung erfolgt regelbasiert und ohne KI. Die KI wurde als Entwicklungswerkzeug eingesetzt und ist nicht Bestandteil der eigentlichen Prüflogik. Die Daten werden ausschließlich lokal im Browser verarbeitet.</p>
+      <h3>Umfang</h3>
+      <p>Das Beispiel enthält frei erfundene Daten. Die Anwendung wurde noch nicht im laufenden Betrieb eines Unternehmens eingesetzt. Der KI-Assistent der privaten Originalversion ist in der öffentlichen Fassung nicht enthalten.</p>
+    </div>
+  </details>
   <section class="card source-card" aria-labelledby="h1">
     <header><h2 id="h1">Daten auswählen</h2>
       <div class="right">
