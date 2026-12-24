@@ -127,15 +127,7 @@
 
   .card p { margin: 0.5rem 0 0; color: var(--ink-muted); }
 
-  .card .note {
-    margin-top: 0.875rem;
-    padding: 0.1875rem 0.625rem;
-    background: var(--accent-soft);
-    border-radius: 0.375rem;
-    color: var(--accent-dark);
-    font-size: 0.875rem;
-    font-weight: 550;
-  }
+  .card .note { margin-top: 0.875rem; font-size: 0.875rem; }
 
   .card .action { margin-top: auto; padding-top: 1.25rem; }
 
@@ -196,18 +188,21 @@
   }
 
   @media (max-width: 35rem) {
-    .intro { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; }
-    .intro > div { display: contents; }
-    .photo { grid-column: 1; grid-row: 1 / 3; width: 6rem; }
-    h1 { grid-column: 2; grid-row: 1; align-self: end; }
-    .motto { grid-column: 2; grid-row: 2; align-self: start; margin-bottom: 0; }
-    .role { grid-column: 1 / -1; }
-    .motto + .role { margin-top: 1rem; }
     header { padding-block: 1rem; }
+    .intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1rem; }
+    .intro > div { display: contents; }
+    .photo { grid-column: 1; grid-row: 1 / 3; width: 6.5rem; }
+    h1 { grid-column: 2; grid-row: 1; align-self: end; text-align: center; font-size: clamp(1.625rem, 7.5vw, 2rem); }
+    .motto { grid-column: 2; grid-row: 2; align-self: start; margin: 0.5rem 0 0; text-align: center; font-size: 1.1875rem; }
+    .motto span, .role span:not(.nowrap) { display: block; }
+    .role { grid-column: 1 / -1; text-align: center; font-size: 1rem; line-height: 1.5; }
+    .motto + .role { margin-top: 1rem; }
+    .role + .role { margin-top: 0.375rem; }
     main { padding-top: 1rem; }
     .about { margin-bottom: 1.25rem; }
     .card { padding: 1rem; }
-    .card .action { padding-top: 1rem; }
+    .card .note { align-self: stretch; text-align: center; }
+    .card .action { padding-top: 0.875rem; }
     .card .action, .button { width: 100%; }
   }
 </style>
@@ -218,8 +213,8 @@
   <div class="wrap intro">
     <div>
       <h1>Julio Nzonene</h1>
-      <p class="motto">Erst Klarheit. Dann Umsetzung.</p>
-      <p class="role">Fachinformatiker für Daten- und Prozessanalyse</p>
+      <p class="motto"><span>Erst Klarheit.</span> <span>Dann Umsetzung.</span></p>
+      <p class="role"><span>Fachinformatiker für</span> <span>Daten- und Prozessanalyse</span></p>
       <p class="role">Microsoft <span class="nowrap">PL-300</span> zertifiziert</p>
     </div>
     <img class="photo" src="profilfoto.webp" width="265" height="384" alt="Porträtfoto von Julio Nzonene">
@@ -243,7 +238,7 @@
         <article class="card">
           <h3 id="project-data-quality-checker">Data Quality Checker</h3>
           <p>Findet automatisch fehlende, doppelte und ungültige Einträge in Datenlisten.</p>
-          <p class="note">Entwickelt mithilfe von KI</p>
+          <p class="note">KI-gestützte Entwicklung</p>
           <div class="action">
             <a class="button" href="Data_Quality_Checker.html" aria-describedby="project-data-quality-checker">Anwendung ausprobieren</a>
           </div>
