@@ -73,6 +73,8 @@
 
   .role { margin: 0; color: var(--ink-muted); }
   .nowrap { white-space: nowrap; }
+  .cert { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 0.25rem; }
+  .award { flex: none; width: 19px; height: 19px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
   .photo {
     flex: none;
@@ -127,9 +129,9 @@
 
   .card p { margin: 0.5rem 0 0; color: var(--ink-muted); }
 
-  .card .note { margin-top: 0.875rem; font-size: 0.875rem; }
+  .card .note { align-self: stretch; margin-top: 0.875rem; font-size: 0.875rem; text-align: center; }
 
-  .card .action { margin-top: auto; padding-top: 1.25rem; }
+  .card .action { align-self: stretch; margin-top: auto; padding-top: 0.875rem; text-align: center; }
 
   .button {
     display: inline-block;
@@ -187,6 +189,20 @@
     border-radius: 0.5rem;
   }
 
+  @media (min-width: 64rem) {
+    body { font-size: 1.125rem; }
+    header { padding-block: 1.75rem; }
+    main { padding-top: 1.5rem; }
+    .intro { gap: 3rem; }
+    h1 { font-size: 3.25rem; }
+    .motto { font-size: 1.625rem; margin-bottom: 0.875rem; }
+    .photo { width: 11rem; }
+    h2 { font-size: 1.5rem; margin-bottom: 0.625rem; }
+    .about { margin-bottom: 1.5rem; }
+    .about p { max-width: 45rem; }
+    .card { padding: 1.25rem 1.75rem; }
+  }
+
   @media (max-width: 35rem) {
     header { padding-block: 1rem; }
     .intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1rem; }
@@ -201,8 +217,6 @@
     main { padding-top: 1rem; }
     .about { margin-bottom: 1.25rem; }
     .card { padding: 1rem; }
-    .card .note { align-self: stretch; text-align: center; }
-    .card .action { padding-top: 0.875rem; }
     .card .action, .button { width: 100%; }
   }
 </style>
@@ -215,7 +229,7 @@
       <h1>Julio Nzonene</h1>
       <p class="motto"><span>Erst Klarheit.</span> <span>Dann Umsetzung.</span></p>
       <p class="role"><span>Fachinformatiker für</span> <span>Daten- und Prozessanalyse</span></p>
-      <p class="role">Microsoft <span class="nowrap">PL-300</span> zertifiziert</p>
+      <p class="role cert"><svg class="award" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="6"/><path d="M8.5 13.5 7 21.5l5-3 5 3-1.5-8"/></svg><span>Microsoft <span class="nowrap">PL-300</span> zertifiziert</span></p>
     </div>
     <img class="photo" src="profilfoto.webp" width="265" height="384" alt="Porträtfoto von Julio Nzonene">
   </div>
