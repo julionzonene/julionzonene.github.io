@@ -6,223 +6,100 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Julio Nzonene · Portfolio</title>
 <meta name="description" content="Praxisprojekte von Julio Nzonene aus den Bereichen IT, Daten und KI.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23184a82'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EJN%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142b49'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EJN%3C/text%3E%3C/svg%3E">
 <style>
+  /* Personal Portfolio Design System V1.0.1: Variablen aus portfolio-design-system.css.
+     Als Inhaltsseite in größerer Schrift und mit mehr Luft als eine Fachanwendung. */
   :root {
     color-scheme: light;
-    --bg: #f7f8fa;
-    --surface: #ffffff;
-    --ink: #1a1d21;
-    --ink-muted: #4a525d;
-    --line: #dce1e8;
-    --accent: #184a82;
-    --accent-dark: #103661;
-    --accent-soft: #eaf1f9;
+    --pds-navy: #142b49; --pds-text: #000000; --pds-auf-navy: #ffffff; --pds-flaeche: #ffffff;
+    --pds-hell: #f4f6f9; --pds-linie: #d8dee8;
+    --pds-s1: 4px; --pds-s2: 8px; --pds-s3: 16px; --pds-s4: 24px;
+    --pds-radius: 6px; --pds-radius-klein: 4px;
+    --pds-schrift: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --pds-schrift-titel: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    --spalte: 13rem;
   }
 
   * { box-sizing: border-box; }
-
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--pds-flaeche); color: var(--pds-text); font: 1.0625rem/1.6 var(--pds-schrift); }
+  h1, h2, h3 { margin: 0; font-family: var(--pds-schrift-titel); font-weight: 700; }
+  p { margin: 0; }
+  .wrap { width: 100%; max-width: 56rem; margin: 0 auto; padding-inline: clamp(1.25rem, 5vw, 2rem); }
+  .sprung { position: absolute; left: -999em; }
+  .sprung:focus { left: var(--pds-s2); top: var(--pds-s2); padding: var(--pds-s2) var(--pds-s3); background: var(--pds-flaeche); color: var(--pds-text); border: 2px solid var(--pds-navy); outline: 3px solid var(--pds-auf-navy); }
 
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    background: var(--bg);
-    color: var(--ink);
-    font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
+  /* Kopfbereich: dunkelblau wie der Detailkopf des Designsystems */
+  header { background: var(--pds-navy); color: var(--pds-auf-navy); padding-block: var(--pds-s4); }
+  .intro { display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr); column-gap: 2rem; align-items: center; }
+  .intro > div { grid-column: 2; grid-row: 1; text-align: center; }
+  .photo { grid-column: 1; grid-row: 1; display: block; width: 10rem; height: auto; border-radius: var(--pds-radius); }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; letter-spacing: -0.01em; }
+  .motto { margin: var(--pds-s2) 0 var(--pds-s3); font-size: clamp(1.1875rem, 3.5vw, 1.5rem); font-weight: 600; line-height: 1.35; }
+  .role { line-height: 1.5; }
+  .cert { margin-top: var(--pds-s2); }
+  .cert span { display: inline-block; }
+  .badge { width: 1.15em; height: 1.15em; margin-right: var(--pds-s2); vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  .wrap {
-    width: 100%;
-    max-width: 52rem;
-    margin: 0 auto;
-    padding-inline: clamp(1.25rem, 5vw, 2rem);
-  }
+  /* Inhalt: Überschriften links, Inhalte auf einer gemeinsamen Achse */
+  main { flex: 1; padding-block: var(--pds-s2) var(--pds-s4); }
+  main section { display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr); column-gap: 2rem; row-gap: var(--pds-s3); align-items: start; padding-block: var(--pds-s4); }
+  main section + section { border-top: 1px solid var(--pds-linie); }
+  h2 { font-size: 1.25rem; line-height: 1.4; }
+  .projects { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--pds-s3); margin: 0; padding: 0; list-style: none; }
+  .card { height: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: var(--pds-s4); border: 1px solid var(--pds-linie); border-radius: var(--pds-radius); }
+  h3 { font-size: 1.25rem; line-height: 1.3; }
+  .card p { margin-top: var(--pds-s2); }
+  .card .action { margin-top: auto; padding-top: var(--pds-s4); }
+  .card .pds-btn { padding-inline: var(--pds-s3); }
 
-  /* Kopfbereich */
-  header {
-    background: var(--surface);
-    border-top: 4px solid var(--accent);
-    border-bottom: 1px solid var(--line);
-    padding-block: clamp(1.25rem, 4vw, 2rem);
-  }
-
-  .intro {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-  }
-
-  h1 {
-    margin: 0;
-    font-size: clamp(2rem, 6vw, 2.875rem);
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-  }
-
-  .motto {
-    margin: 0.5rem 0 1rem;
-    color: var(--accent);
-    font-size: clamp(1.1875rem, 3.5vw, 1.4375rem);
-    font-weight: 600;
-    line-height: 1.35;
-  }
-
-  .role { margin: 0; color: var(--ink-muted); }
-  .nowrap { white-space: nowrap; }
-  .cert { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 0.25rem; }
-  .award { flex: none; width: 19px; height: 19px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-  .photo {
-    flex: none;
-    display: block;
-    width: 10.5rem;
-    height: auto;
-    border-radius: 0.625rem;
-    box-shadow: 0 0 0 1px var(--line);
-  }
-
-  /* Inhalt */
-  main {
-    flex: 1;
-    padding-block: clamp(1.5rem, 4vw, 2rem) clamp(2rem, 5vw, 3rem);
-  }
-
-  h2 {
-    margin: 0 0 0.75rem;
-    font-size: clamp(1.25rem, 3.5vw, 1.4375rem);
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-  }
-
-  .about { margin-bottom: clamp(1.75rem, 4vw, 2.25rem); }
-  .about p { margin: 0; max-width: 42rem; color: var(--ink-muted); }
-
-  .projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    gap: 1.25rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .card {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: clamp(1.25rem, 4vw, 1.75rem);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
-  }
-
-  h3 {
-    margin: 0;
-    font-size: 1.25rem;
-    line-height: 1.3;
-  }
-
-  .card p { margin: 0.5rem 0 0; color: var(--ink-muted); }
-
-  .card .note { align-self: stretch; margin-top: 0.875rem; font-size: 0.875rem; text-align: center; }
-
-  .card .action { align-self: stretch; margin-top: auto; padding-top: 0.875rem; text-align: center; }
-
-  .button {
-    display: inline-block;
-    padding: 0.625rem 1.375rem;
-    background: var(--accent);
-    border-radius: 0.5rem;
-    color: #ffffff;
-    font-weight: 600;
-    text-align: center;
-    text-decoration: none;
-  }
-
-  .button:hover { background: var(--accent-dark); }
-
-  /* Fußbereich */
-  footer {
-    background: var(--surface);
-    border-top: 1px solid var(--line);
-    padding-block: 1rem;
-  }
-
-  footer ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 40px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  footer li { flex: 1 1 12rem; }
-
-  footer a {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 1px solid var(--line);
-    border-radius: 0.5rem;
-    gap: 0.5rem;
-    min-height: 44px;
-    min-width: 44px;
-    color: var(--accent);
-    font-weight: 550;
-    text-decoration: none;
-  }
-
+  /* Schaltflächen und Fußbereich */
+  .pds-btn { display: inline-flex; justify-content: center; align-items: center; gap: var(--pds-s2); min-height: 44px; padding: var(--pds-s2) var(--pds-s4); border: 1px solid var(--pds-navy); border-radius: var(--pds-radius-klein); background: var(--pds-flaeche); color: var(--pds-text); font-weight: 600; text-align: center; text-decoration: none; }
+  .pds-btn:hover { background: var(--pds-hell); text-decoration: underline; text-underline-offset: 0.25em; }
+  .pds-btn--primaer, .pds-btn--primaer:hover { background: var(--pds-navy); color: var(--pds-auf-navy); }
+  .pds-btn:focus-visible { outline: 3px solid var(--pds-text); outline-offset: 2px; }
+  .pds-btn--primaer:focus-visible { outline-color: var(--pds-navy); }
+  footer { background: var(--pds-hell); border-top: 1px solid var(--pds-linie); padding-block: var(--pds-s4); }
+  footer ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--pds-s3); margin: 0 0 0 calc(var(--spalte) + 2rem); padding: 0; list-style: none; }
+  footer .pds-btn { width: 100%; }
   footer svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
 
-  footer a:hover { color: var(--accent-dark); background: var(--accent-soft); border-color: var(--accent); }
-  footer a:hover span { text-decoration: underline; text-underline-offset: 0.25em; }
-
-  a:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 0.5rem;
-  }
-
-  @media (min-width: 64rem) {
-    body { font-size: 1.125rem; }
-    header { padding-block: 1.75rem; }
-    main { padding-top: 1.5rem; }
-    .intro { justify-content: center; align-items: center; gap: 3rem; }
-    .intro > div { text-align: center; }
-    h1 { font-size: 3.25rem; }
-    .motto { font-size: 1.625rem; margin-bottom: 0.875rem; }
-    .photo { width: 11rem; }
-    h2 { font-size: 1.5rem; margin-bottom: 0.625rem; }
-    .about { margin-bottom: 1.5rem; }
-    .about p { max-width: 45rem; }
-    .card { padding: 1.25rem 1.75rem; }
+  @media (max-width: 46rem) {
+    main section { grid-template-columns: minmax(0, 1fr); }
+    footer ul { margin-left: 0; }
+    :root { --spalte: 9rem; }
+    .intro { column-gap: var(--pds-s4); }
+    .photo { width: 9rem; }
   }
 
   @media (max-width: 35rem) {
-    header { padding-block: 1rem; }
-    .intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1rem; }
-    .intro > div { display: contents; }
-    .photo { grid-column: 1; grid-row: 1 / 3; width: 6.5rem; }
-    h1 { grid-column: 2; grid-row: 1; align-self: end; text-align: center; font-size: clamp(1.625rem, 7.5vw, 2rem); }
-    .motto { grid-column: 2; grid-row: 2; align-self: start; margin: 0.5rem 0 0; text-align: center; font-size: 1.1875rem; }
-    .motto span, .role span:not(.nowrap) { display: block; }
-    .role { grid-column: 1 / -1; text-align: center; font-size: 1rem; line-height: 1.5; }
-    .motto + .role { margin-top: 1rem; }
-    .role + .role { margin-top: 0.375rem; }
-    main { padding-top: 1rem; }
-    .about { margin-bottom: 1.25rem; }
-    .card { padding: 1rem; }
-    .card .action, .button { width: 100%; }
+    .intro { grid-template-columns: minmax(0, 1fr); row-gap: var(--pds-s3); justify-items: center; }
+    .photo { grid-column: 1; grid-row: 1; width: 6.5rem; }
+    .intro > div { grid-column: 1; grid-row: 2; }
+    h1 { font-size: clamp(1.625rem, 7.5vw, 2rem); }
+    .motto { margin: var(--pds-s2) 0 var(--pds-s3); font-size: 1.1875rem; }
+    .motto span, .role:not(.cert) span, .cert span + span { display: block; }
+    .role { font-size: 1rem; }
+    header { padding-block: var(--pds-s3); }
+    main { padding-block: 0 var(--pds-s2); }
+    main section { row-gap: var(--pds-s2); padding-block: var(--pds-s3); }
+    .card { padding: var(--pds-s3); }
+    .card .action, .card .pds-btn { width: 100%; }
+  }
+
+  /* Ausdruck: Hintergründe werden meist nicht gedruckt, deshalb schwarze Schrift */
+  @media print {
+    header { background: none; color: var(--pds-text); padding-block: var(--pds-s3); }
+    .pds-btn--primaer { background: none; color: var(--pds-text); }
+    footer { background: none; }
+    .sprung { display: none; }
   }
 </style>
 </head>
 <body>
+
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 
 <header>
   <div class="wrap intro">
@@ -230,19 +107,20 @@
       <h1>Julio Nzonene</h1>
       <p class="motto"><span>Erst Klarheit.</span> <span>Dann Umsetzung.</span></p>
       <p class="role"><span>Fachinformatiker für</span> <span>Daten- und Prozessanalyse</span></p>
-      <p class="role cert"><svg class="award" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="6"/><path d="M8.5 13.5 7 21.5l5-3 5 3-1.5-8"/></svg><span>Microsoft <span class="nowrap">PL-300</span> zertifiziert</span></p>
+      <!-- Icon: Lucide "badge-check" (ISC, Copyright Lucide Icons and Contributors) -->
+      <p class="role cert"><svg class="badge" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg><span>Microsoft zertifiziert:</span> <span>Power BI Data Analyst Associate</span></p>
     </div>
     <img class="photo" src="profilfoto.webp" width="265" height="384" alt="Porträtfoto von Julio Nzonene">
   </div>
 </header>
 
-<main>
-  <section class="wrap about" aria-labelledby="about-title">
+<main id="inhalt" class="wrap">
+  <section class="about" aria-labelledby="about-title">
     <h2 id="about-title">Über mich</h2>
     <p>Mich begeistert es, neue Technologien zu verstehen und herauszufinden, wie sie sich sinnvoll in der Praxis einsetzen lassen. Dabei ist mir wichtig, zunächst das eigentliche Problem zu verstehen, bevor ich eine technische Lösung entwickle. In meinen Praxisprojekten verbinde ich analytisches Denken, kontinuierliches Lernen und die Freude daran, eigene Ideen umzusetzen.</p>
   </section>
 
-  <section class="wrap" aria-labelledby="projects-title">
+  <section aria-labelledby="projects-title">
     <h2 id="projects-title">Meine Praxisprojekte</h2>
 
     <ul class="projects">
@@ -251,11 +129,20 @@
            und Titel, id, Beschreibung und Link anpassen. -->
       <li>
         <article class="card">
-          <h3 id="project-data-quality-checker">Data Quality Checker</h3>
-          <p>Findet automatisch fehlende, doppelte und ungültige Einträge in Datenlisten.</p>
-          <p class="note">KI-gestützte Entwicklung</p>
+          <h3 id="project-data-quality-checker">Datenqualitätsprüfung</h3>
+          <p>Erkennt automatisch fehlende, doppelte und ungültige Einträge in Datenlisten.</p>
           <div class="action">
-            <a class="button" href="Data_Quality_Checker.html" aria-describedby="project-data-quality-checker">Anwendung ausprobieren</a>
+            <a class="pds-btn pds-btn--primaer" href="Data_Quality_Checker.html" aria-describedby="project-data-quality-checker">Anwendung ausprobieren</a>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="card">
+          <h3 id="project-service-process-analyzer">Serviceprozessanalyse</h3>
+          <p>Erkennt anhand definierter Regeln mögliche Schwachstellen bei der Bearbeitung von Servicetickets.</p>
+          <div class="action">
+            <a class="pds-btn pds-btn--primaer" href="service-process-analyzer/index.html" aria-describedby="project-service-process-analyzer">Anwendung ausprobieren</a>
           </div>
         </article>
       </li>
@@ -267,8 +154,8 @@
 <footer>
   <div class="wrap">
     <ul>
-      <li><a href="https://www.linkedin.com/in/julio-nzonene-848921352/"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg><span>LinkedIn</span></a></li>
-      <li><a href="https://github.com/julionzonene"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a></li>
+      <li><a class="pds-btn" href="https://www.linkedin.com/in/julio-nzonene-848921352/"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg><span>LinkedIn</span></a></li>
+      <li><a class="pds-btn" href="https://github.com/julionzonene"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a></li>
     </ul>
   </div>
 </footer>
