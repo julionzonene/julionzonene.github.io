@@ -196,7 +196,7 @@
 
     var summary = el("summary");
     summary.appendChild(el("span", t.subject, "subject"));
-    summary.appendChild(el("span", t.id + " · Fachbereich: " + t.team + " · " + t.status, "meta"));
+    summary.appendChild(el("span", t.id + " · Aktuell zugewiesener Fachbereich: " + t.team + " · " + t.status, "meta"));
     var tags = el("span", undefined, "tags");
     if (findings.length) {
       tags.appendChild(el("span", findings.length + (findings.length === 1 ? " Auffälligkeit" : " Auffälligkeiten"), "tag count-tag"));

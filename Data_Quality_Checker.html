@@ -50,7 +50,7 @@ SOFTWARE.
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TR/12fOR+i05YEtDKXi1yD7wtYZm5a51+CUx6XWcexQ='; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1qLXwf64sxJsf22g4EWl7CY/TfrR84vz9wwHjzjK0nQ='; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'">
 <title>Datenqualitätsprüfung | Julio Nzonene</title>
 <style>
 /* Personal Portfolio Design System V1.0.1 (DESIGN.md). Die Variablennamen der Anwendung
@@ -256,7 +256,7 @@ td.hm .faint{display:block;padding:6px 12px;font-style:normal}
 .rules input.mm{display:block;width:100%;max-width:160px;min-width:0;min-height:36px}
 .rules .incl{gap:6px;margin-top:2px;font-size:12.5px}
 .rules .incl input{width:18px;height:18px}
-#res-suspect,#res-stale{margin:0 0 12px}
+#res-suspect,#res-stale,#res-format{margin:0 0 12px}
 .rules input.negative{border:2px dashed var(--ink,#000)}
 .rules input.invalid{border:2px solid var(--crit);background:var(--crit-bg)}
 .fold>summary .chev{margin:0}
@@ -412,6 +412,7 @@ details.tv{margin-top:12px}details.tv summary{font-size:12.5px;font-weight:600;m
       <div id="res-body" hidden><div class="msg err" id="res-alert" role="alert" hidden></div>
         <div class="msg warn" id="res-stale" role="status" hidden></div>
         <div class="msg warn" id="res-suspect" hidden></div>
+        <div class="msg warn" id="res-format" role="status" hidden></div>
         <div class="msg warn" id="auto-note" hidden>Bei eigenen Dateien sind die Regeln automatisch vorbelegt. Auffälligkeiten sind deshalb zunächst Hinweise.</div>
         <div class="kpis" id="kpis" aria-live="polite"></div>
         <div id="bar-wrap"></div>
@@ -797,7 +798,13 @@ function* checkSteps(headers, records, cols, opt) {
   const total = records.length, bad = recViol.size;
   /* Verwerfen die Grenzen fast alle Zahlen, liegt der Fehler meist in der Regel, nicht in den Daten */
   const suspect = numCols.filter(c => c.checked >= 5 && (c.out || 0) / c.checked >= 0.9).map(c => ({ field: headers[c.i], out: c.out, checked: c.checked }));
-  return { suspect, total, bad, ok: total - bad, vTotal: V.length, byType, viol: V, recViol, badRecs: [...recViol.keys()] };
+  /* „1.234“ liest die Automatik als 1,234. In deutschen Dateien ist oft 1234 gemeint: darauf wird hingewiesen. */
+  const unclear = v => /^[+-]?[1-9]\d{0,2}\.\d{3}$/.test(String(v ?? '').trim());
+  const ambiguous = opt.decimal !== 'auto' ? [] : numCols.map(c => {
+    const values = records.map(r => r.cells[c.i]).filter(unclear), limits = [c.minTxt, c.maxTxt].filter(unclear);
+    return { field: headers[c.i], count: values.length, limit: limits.length > 0, example: String(values[0] ?? limits[0] ?? '').trim() };
+  }).filter(x => x.count || x.limit);
+  return { suspect, ambiguous, total, bad, ok: total - bad, vTotal: V.length, byType, viol: V, recViol, badRecs: [...recViol.keys()] };
 }
 
 /* ---------- Testdaten (seeded, reproduzierbar) ---------- */
@@ -1250,8 +1257,19 @@ function showSuspect(r) {
   const text = list.length ? 'Fast alle Werte liegen außerhalb der Grenzen: ' + list.map(x => x.field + ' (' + fmtN(x.out) + ' von ' + fmtN(x.checked) + ')').join(', ') + '. Bitte prüfen Sie Minimum und Maximum.' : '';
   for (const id of ['#suspect-note', '#res-suspect']) { $(id).textContent = text; $(id).hidden = !text; }
 }
+function showAmbiguous(r) {
+  const list = r && r.ambiguous || [];
+  let text = '';
+  if (list.length) {
+    const raw = list[0].example, read = parseNumber(raw, 'auto').toLocaleString('de-DE', { maximumFractionDigits: 3 });
+    const where = list.map(x => x.field + ' (' + [x.count ? fmtN(x.count) + (x.count === 1 ? ' Wert' : ' Werte') : '', x.limit ? 'Grenze' : ''].filter(Boolean).join(', ') + ')').join(', ');
+    text = 'Bitte prüfen: „' + raw + '“ wurde als ' + read + ' gelesen, nicht als ' + raw.replace('.', '') + '. Betroffen: ' + where + '. Trennt der Punkt Tausender, wählen Sie unter „Prüfeinstellungen“, „Weitere Einstellungen“ beim Dezimaltrennzeichen „Komma“. Ist er das Dezimalzeichen, wählen Sie „Punkt“.';
+  }
+  $('#res-format').textContent = text; $('#res-format').hidden = !text;
+}
 function renderResults() {
   showSuspect(S.result);
+  showAmbiguous(S.result);
   const r = S.result;
   $('#auto-note').hidden = S.demoMode !== false;
   $('#res-empty').textContent = 'Noch keine Prüfung durchgeführt. Regeln festlegen und „Prüfung starten“ wählen.'; $('#res-empty').hidden = !!r; $('#res-body').hidden = !r;
