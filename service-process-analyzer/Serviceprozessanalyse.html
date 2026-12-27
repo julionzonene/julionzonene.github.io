@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>Serviceprozessanalyse · Demo</title>
+<title>Serviceprozessanalyse | Julio Nzonene</title>
 <meta name="description" content="Automatisierte Erkennung von Auffälligkeiten in Serviceprozessen. Portfolio-Demo mit frei erfundenen Daten.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142b49'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EJN%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -60,6 +60,7 @@
     <details class="panel">
       <summary>Datengrundlage</summary>
       <p>20 erfundene Servicetickets aus verschiedenen Fachbereichen, mit und ohne Auffälligkeiten.</p>
+      <p>Die Wartezeit ist je Ticket als Stundenzahl vorgegeben. Arbeitszeiten und Wochenenden berücksichtigt die Anwendung nicht.</p>
       <p>Die Grenzwerte sind Beispiele. In einem Unternehmen müssten sie an die eigenen Abläufe angepasst werden.</p>
     </details>
     </div>
@@ -85,70 +86,77 @@
     </div>
   </section>
 
-  <section class="panel example" aria-labelledby="example-title">
-    <h2 id="example-title" data-icon="settings">Auswirkung eines Grenzwerts testen</h2>
-    <p>Ein <strong>Grenzwert</strong> legt fest, ab wann ein Ticket markiert wird. Hier vergleichen Sie zwei Grenzwerte für die Wartezeit. Markiert wird ein Ticket, das länger wartet als der gewählte Grenzwert.</p>
-    <ul class="compare">
-      <li>Ausgangswert: mehr als <strong>24 Stunden</strong></li>
-      <li class="versus" aria-hidden="true" data-icon="chevron-down"></li>
-      <li>Testwert: mehr als <strong>48 Stunden</strong></li>
-    </ul>
-    <button type="button" id="run-example">Grenzwert auf 48 Stunden setzen</button>
-    <p id="example-result" class="example-result" role="status"></p>
-    <p class="hint">Die anderen Grenzwerte gehen dabei auf ihren Ausgangswert.<br>Ein geänderter Grenzwert verbessert den Arbeitsablauf nicht. Er ändert nur, was markiert wird.</p>
+  <!-- 2 AUFFÄLLIGE TICKETS -->
+  <section class="card" id="card-list" aria-labelledby="detail-title">
+    <header><h2 id="detail-title" tabindex="-1">Auffällige Tickets</h2></header>
+    <div class="body">
+      <div class="controls filters">
+        <label>Anzeigen
+          <select id="f-flag">
+            <option value="flagged">Nur mit Auffälligkeit</option>
+            <option value="">Alle Tickets</option>
+            <option value="clean">Nur ohne Auffälligkeit</option>
+          </select>
+        </label>
+        <label>Art der Auffälligkeit <select id="f-rule"><option value="">Alle Arten</option></select></label>
+        <label>Bearbeitender Fachbereich <select id="f-team"><option value="">Alle Fachbereiche</option></select></label>
+        <label>Status <select id="f-status"><option value="">Alle Status</option></select></label>
+      </div>
+      <button type="button" id="reset-filters" class="reset-filters">Filter zurücksetzen</button>
+      <p class="hint">Sortiert nach Anzahl der Auffälligkeiten, <strong>nicht nach Dringlichkeit</strong>. Ticket auswählen für Details.</p>
+      <ul id="tickets" class="tickets"></ul>
+      <nav class="pager" aria-label="Seiten der Ticketliste">
+        <button type="button" id="prev">Zurück</button>
+        <p id="page-info" role="status"></p>
+        <button type="button" id="next">Weiter</button>
+      </nav>
+    </div>
   </section>
 
-  <div>
-    <details class="panel" id="limits">
-      <summary>Prüfeinstellungen</summary>
-      <p class="hint">Drei der vier Regeln haben einen einstellbaren Grenzwert.</p>
-      <div class="controls">
-        <label class="field">
-          <span class="field-name">Weiterleitungen</span>
-          <span class="field-rule">Mindestens</span>
-          <input id="th-forwards" data-key="forwards" type="text" inputmode="numeric" autocomplete="off">
-        </label>
-        <label class="field">
-          <span class="field-name">Wartezeit</span>
-          <span class="field-rule">Mehr als (Stunden)</span>
-          <input id="th-waitHours" data-key="waitHours" type="text" inputmode="decimal" autocomplete="off">
-        </label>
-        <label class="field">
-          <span class="field-name">Wiedereröffnungen</span>
-          <span class="field-rule">Mindestens</span>
-          <input id="th-reopens" data-key="reopens" type="text" inputmode="numeric" autocomplete="off">
-        </label>
+  <!-- 3 SELBST TESTEN -->
+  <section class="card" aria-labelledby="test-title">
+    <header><h2 id="test-title">Selbst testen</h2></header>
+    <div class="body">
+      <div class="example">
+        <h3 id="example-title">Auswirkung eines Grenzwerts testen</h3>
+        <p>Ein <strong>Grenzwert</strong> legt fest, ab wann ein Ticket markiert wird. Hier vergleichen Sie zwei Grenzwerte für die Wartezeit. Markiert wird ein Ticket, das länger wartet als der gewählte Grenzwert.</p>
+        <ul class="compare">
+          <li>Ausgangswert: mehr als <strong>24 Stunden</strong></li>
+          <li class="versus" aria-hidden="true" data-icon="chevron-down"></li>
+          <li>Testwert: mehr als <strong>48 Stunden</strong></li>
+        </ul>
+        <button type="button" id="run-example">Grenzwert auf 48 Stunden setzen</button>
+        <p id="example-result" class="example-result" role="status"></p>
+        <p class="hint">Die anderen Grenzwerte gehen dabei auf ihren Ausgangswert.<br>Ein geänderter Grenzwert verbessert den Arbeitsablauf nicht. Er ändert nur, was markiert wird.</p>
       </div>
-      <p class="hint">Mit der Eingabetaste bestätigen oder das Feld verlassen.</p>
-      <div class="buttons">
-        <button type="button" id="reset-thresholds">Grenzwerte zurücksetzen</button>
-      </div>
-    </details>
-    <p id="message" class="message" role="status"></p>
-  </div>
 
-  <section aria-labelledby="detail-title">
-    <h2 id="detail-title" data-icon="tickets" tabindex="-1">Tickets</h2>
-    <div class="controls filters">
-      <label>Anzeigen
-        <select id="f-flag">
-          <option value="flagged">Nur mit Auffälligkeit</option>
-          <option value="">Alle Tickets</option>
-          <option value="clean">Nur ohne Auffälligkeit</option>
-        </select>
-      </label>
-      <label>Art der Auffälligkeit <select id="f-rule"><option value="">Alle Arten</option></select></label>
-      <label>Bearbeitender Fachbereich <select id="f-team"><option value="">Alle Fachbereiche</option></select></label>
-      <label>Status <select id="f-status"><option value="">Alle Status</option></select></label>
+      <details class="fold" id="limits">
+        <summary>Prüfeinstellungen</summary>
+        <p class="hint">Drei der vier Regeln haben einen einstellbaren Grenzwert.</p>
+        <div class="controls">
+          <label class="field">
+            <span class="field-name">Weiterleitungen</span>
+            <span class="field-rule">Mindestens</span>
+            <input id="th-forwards" data-key="forwards" type="text" inputmode="numeric" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-name">Wartezeit</span>
+            <span class="field-rule">Mehr als (Stunden)</span>
+            <input id="th-waitHours" data-key="waitHours" type="text" inputmode="decimal" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-name">Wiedereröffnungen</span>
+            <span class="field-rule">Mindestens</span>
+            <input id="th-reopens" data-key="reopens" type="text" inputmode="numeric" autocomplete="off">
+          </label>
+        </div>
+        <p class="hint">Mit der Eingabetaste bestätigen oder das Feld verlassen.</p>
+        <div class="buttons">
+          <button type="button" id="reset-thresholds">Grenzwerte zurücksetzen</button>
+        </div>
+      </details>
+      <p id="message" class="message" role="status"></p>
     </div>
-    <button type="button" id="reset-filters" class="reset-filters">Filter zurücksetzen</button>
-    <p class="hint">Sortiert nach Anzahl der Auffälligkeiten, <strong>nicht nach Dringlichkeit</strong>. Ticket auswählen für Details.</p>
-    <ul id="tickets" class="tickets"></ul>
-    <nav class="pager" aria-label="Seiten der Ticketliste">
-      <button type="button" id="prev">Zurück</button>
-      <p id="page-info" role="status"></p>
-      <button type="button" id="next">Weiter</button>
-    </nav>
   </section>
 </main>
 

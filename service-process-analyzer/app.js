@@ -7,6 +7,7 @@
   var Icons = window.SPAIcons;
   var PAGE_SIZE = 5;
   var EXAMPLE_HOURS = 48;
+  var LIST_TITLES = { flagged: "Auffällige Tickets", "": "Alle Tickets", clean: "Tickets ohne Auffälligkeit" };
 
   var thresholds = Object.assign({}, Rules.DEFAULTS);
   var tickets = [];
@@ -247,6 +248,8 @@
     var matching = Rules.sortByFindings(Rules.filterResults(evaluation.results, filters));
     var view = Rules.paginate(matching, page, PAGE_SIZE);
     page = view.page;
+    /* Die Überschrift nennt, was die Liste gerade zeigt. */
+    byId("detail-title").textContent = LIST_TITLES[filters.flag];
 
     var list = byId("tickets");
     list.replaceChildren();
@@ -293,7 +296,7 @@
 
   /* Springt zur Ticketliste und setzt den Tastaturfokus auf ihre Überschrift. */
   function jumpToList() {
-    byId("detail-title").scrollIntoView();
+    byId("card-list").scrollIntoView();
     byId("detail-title").focus({ preventScroll: true });
   }
 
@@ -311,7 +314,7 @@
     /* Tastaturfokus erhalten, wenn der gedrückte Knopf deaktiviert wurde. */
     var used = byId(step > 0 ? "next" : "prev");
     if (used.disabled) byId(step > 0 ? "prev" : "next").focus();
-    byId("detail-title").scrollIntoView();
+    byId("card-list").scrollIntoView();
   }
 
   addOptions(byId("f-rule"), Rules.RULES.map(function (r) { return [r.id, r.name]; }));

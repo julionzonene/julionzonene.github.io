@@ -135,12 +135,12 @@ button:disabled, select:disabled { border: 1px dashed var(--control-line); backg
 .btn-primary:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
 .buttons { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
 
-/* Grenzwert testen: die eine Hauptschaltfläche der Seite */
-.example { background: var(--hell); border-color: var(--navy); }
+/* Selbst testen: Vergleich zweier Grenzwerte, mittig */
 .compare { display: flex; align-items: stretch; gap: var(--s2); margin: var(--s2) 0; padding: 0; list-style: none; }
 .compare li { flex: 0 1 12rem; display: flex; flex-direction: column; padding: var(--s2); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-small); font-size: var(--small); text-align: center; }
 .compare strong { font: 700 22px/1.3 var(--font-title); }
 .compare li.versus { flex: 0 0 auto; justify-content: center; padding: 0; background: none; border: 0; }
+.example h3 { margin-bottom: var(--s1); }
 .example button, .example button:hover:not(:disabled) { background: var(--navy); color: var(--on-dark); }
 .example button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
 .example button:focus-visible { outline-color: var(--navy); }
@@ -149,7 +149,8 @@ button:disabled, select:disabled { border: 1px dashed var(--control-line); backg
 .example-result:empty { display: none; }
 
 /* Prüfeinstellungen */
-#limits > summary { font: 700 17px/1.3 var(--font-title); }
+.fold { margin-top: var(--s3); padding-top: 12px; border-top: 1px solid var(--line); }
+.fold > summary { font-weight: 700; }
 #limits .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); max-width: 40rem; margin: var(--s2) 0; }
 .field { display: grid; grid-template-rows: auto auto auto; gap: var(--s1); }
 .field-name { font-weight: 600; }
@@ -159,14 +160,15 @@ button:disabled, select:disabled { border: 1px dashed var(--control-line); backg
 .message.error { color: var(--error); font-weight: 600; }
 .message.error:not(:empty)::before { content: "▲ "; content: "▲ " / ""; }
 
-/* Grenzwert testen: Inhalt mittig. Prüfeinstellungen linksbündig wie bei der Datenqualitätsprüfung. */
+/* Vergleich mittig. Prüfeinstellungen linksbündig wie bei der Datenqualitätsprüfung. */
 .example { text-align: center; }
-.example h2, .compare { justify-content: center; }
+.compare { justify-content: center; }
 .example .hint, .example-result { margin-inline: auto; }
 #limits > summary .icon-chevron-down { order: -1; margin: 0; }
 .field { justify-items: stretch; }
 
 /* Ticketliste */
+#card-list { scroll-margin-top: var(--s3); }
 .controls { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); }
 .filters label { display: grid; align-content: end; flex: 1 1 10rem; min-width: 0; gap: var(--s1); font-weight: 600; }
 .filters select { font-weight: 400; }
