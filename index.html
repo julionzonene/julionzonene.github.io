@@ -51,7 +51,10 @@
   .card { height: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: var(--pds-s4); border: 1px solid var(--pds-linie); border-radius: var(--pds-radius); }
   h3 { font-size: 1.25rem; line-height: 1.3; }
   .card p { margin-top: var(--pds-s2); }
-  .card .action { margin-top: auto; padding-top: var(--pds-s4); }
+  .card .action { margin-top: auto; padding-top: var(--pds-s4); display: flex; flex-direction: column; align-items: flex-start; gap: var(--pds-s2); }
+  .code { display: inline-flex; align-items: center; min-height: 32px; color: var(--pds-text); font-weight: 600; text-underline-offset: 0.25em; }
+  .code:hover { background: var(--pds-hell); }
+  .code:focus-visible { outline: 3px solid var(--pds-text); outline-offset: 2px; }
   .card .pds-btn { padding-inline: var(--pds-s3); }
 
   /* Schaltflächen und Fußbereich */
@@ -133,6 +136,7 @@
           <p>Erkennt automatisch fehlende, doppelte und ungültige Einträge in Datenlisten.</p>
           <div class="action">
             <a class="pds-btn pds-btn--primaer" href="Data_Quality_Checker.html" aria-describedby="project-data-quality-checker">Anwendung ausprobieren</a>
+            <a class="code" href="https://github.com/julionzonene/julionzonene.github.io/blob/main/Data_Quality_Checker.html" aria-describedby="project-data-quality-checker">Quellcode auf GitHub</a>
           </div>
         </article>
       </li>
@@ -143,6 +147,7 @@
           <p>Erkennt anhand definierter Regeln mögliche Schwachstellen bei der Bearbeitung von Servicetickets.</p>
           <div class="action">
             <a class="pds-btn pds-btn--primaer" href="service-process-analyzer/Serviceprozessanalyse.html" aria-describedby="project-service-process-analyzer">Anwendung ausprobieren</a>
+            <a class="code" href="https://github.com/julionzonene/julionzonene.github.io/tree/main/service-process-analyzer" aria-describedby="project-service-process-analyzer">Quellcode auf GitHub</a>
           </div>
         </article>
       </li>

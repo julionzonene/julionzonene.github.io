@@ -19,7 +19,7 @@
 
   --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px;
   --radius: 6px; --radius-small: 4px;
-  --small: 12.5px;
+  --small: 13px;
   --body: 14px;
   --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --font-title: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
@@ -268,4 +268,20 @@ h2 .icon { width: 24px; height: 24px; }
 @media (forced-colors: active) {
   .bar rect { fill: CanvasText; }
   .split, .legend li::before { forced-color-adjust: none; }
+}
+
+/* Schmal: Anzahl immer unter dem Namen, damit alle Balken gleich aussehen */
+@media (max-width: 640px) {
+  .bar-head { flex-direction: column; align-items: flex-start; }
+}
+
+/* Touch-Geräte: Felder mit 16 px, sonst vergrößert iOS Safari beim Antippen die Ansicht */
+@media (pointer: coarse) {
+  input, select, textarea, .filters select { font-size: 16px; }
+  .filters label { flex-basis: calc(50% - 16px); }
+}
+
+/* Schmal mit 16 px: Filter einzeln untereinander, damit kein Text abgeschnitten wird */
+@media (pointer: coarse) and (max-width: 35rem) {
+  .filters label { flex-basis: 100%; }
 }
