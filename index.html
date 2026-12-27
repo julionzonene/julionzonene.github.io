@@ -89,6 +89,9 @@
     main section { row-gap: var(--pds-s2); padding-block: var(--pds-s3); }
     .card { padding: var(--pds-s3); }
     .card .action, .card .pds-btn { width: 100%; }
+    /* Handy: jede Karte nur so hoch wie ihr Inhalt, kleinerer Abstand über der Schaltfläche */
+    .projects { grid-auto-rows: auto; }
+    .card .action { padding-top: var(--pds-s3); }
   }
 
   /* Ausdruck: Hintergründe werden meist nicht gedruckt, deshalb schwarze Schrift */
