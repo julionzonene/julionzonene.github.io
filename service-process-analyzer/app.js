@@ -103,7 +103,7 @@
     byId("note-total").textContent = "Servicetickets";
     byId("note-ok").textContent = percent.format(o.okShare) + " der Tickets";
     byId("note-flagged").textContent = percent.format(o.flaggedShare) + " der Tickets";
-    byId("note-findings").textContent = "Festgestellte Auffälligkeiten";
+    byId("note-findings").textContent = "Mehrere je Ticket möglich";
     splitBar(o);
     byId("legend-ok").textContent = "Ohne Auffälligkeiten: " + percent.format(o.okShare);
     byId("legend-flagged").textContent = "Mit Auffälligkeiten: " + percent.format(o.flaggedShare);
@@ -118,7 +118,15 @@
       var row = el("li");
       row.dataset.rule = rule.id;
       var head = el("div", undefined, "bar-head");
-      head.appendChild(labelled("h4", RULE_ICONS[rule.id], rule.name));
+      var title = el("h4");
+      var pick = el("button", rule.name, "rule-link");
+      pick.type = "button";
+      pick.disabled = !entry.count;
+      pick.title = "Zeigt die betroffenen Tickets.";
+      pick.addEventListener("click", function () { showRule(rule.id); });
+      title.appendChild(icon(RULE_ICONS[rule.id]));
+      title.appendChild(pick);
+      head.appendChild(title);
       head.appendChild(el("span", entry.count + " von " + o.total + " Tickets (" + percent.format(part) + ")", "count"));
       row.appendChild(head);
       row.appendChild(bar(part));
@@ -196,7 +204,7 @@
 
     var summary = el("summary");
     summary.appendChild(el("span", t.subject, "subject"));
-    summary.appendChild(el("span", t.id + " · Aktuell zugewiesener Fachbereich: " + t.team + " · " + t.status, "meta"));
+    summary.appendChild(el("span", t.id + " · Bearbeitung: " + t.team + " · " + t.status, "meta"));
     var tags = el("span", undefined, "tags");
     if (findings.length) {
       tags.appendChild(el("span", findings.length + (findings.length === 1 ? " Auffälligkeit" : " Auffälligkeiten"), "tag count-tag"));
@@ -212,9 +220,6 @@
       var grid = el("div", undefined, "findings-grid");
       findings.forEach(function (f) { grid.appendChild(findingBlock(f)); });
       details.appendChild(grid);
-      details.appendChild(el("p", "Empfohlene organisatorische Klärung: " + (has("owner")
-        ? "Mit der Ticketkoordination oder Teamleitung des aktuell zugewiesenen Fachbereichs klären, ob das Ticket richtig zugeordnet wurde und wer die Bearbeitung übernehmen kann."
-        : "Bei Bedarf mit der Ticketkoordination oder Teamleitung des aktuell zugewiesenen Fachbereichs abstimmen."), "contact"));
     } else {
       details.appendChild(labelled("p", "circle-check", "Keine Prüfregel ausgelöst.", "all-clear"));
     }
@@ -223,7 +228,7 @@
     var people = [
       ["Anfragesteller", t.requester],
       ["Anfragender Fachbereich", t.requesterTeam],
-      ["Aktuell zugewiesener Fachbereich", t.team]
+      ["Bearbeitender Fachbereich", t.team]
     ];
     if (!has("owner")) people.push(["Zuständiger Bearbeiter", t.owner || "Kein Bearbeiter zugewiesen"]);
     var values = [];
@@ -284,6 +289,20 @@
     syncRuleFilter();
     page = 1;
     renderList();
+  }
+
+  /* Springt zur Ticketliste und setzt den Tastaturfokus auf ihre Überschrift. */
+  function jumpToList() {
+    byId("detail-title").scrollIntoView();
+    byId("detail-title").focus({ preventScroll: true });
+  }
+
+  /* Balken einer Auffälligkeit gewählt: Liste zeigt genau diese Tickets. */
+  function showRule(id) {
+    resetFilters();
+    byId("f-rule").value = id;
+    renderList();
+    jumpToList();
   }
 
   function turnPage(step) {
@@ -370,8 +389,7 @@
   /* Nutzt die vorhandene Startansicht der Liste: nur Tickets mit Auffälligkeiten, ohne weitere Filter. */
   byId("show-flagged").addEventListener("click", function () {
     resetFilters();
-    byId("detail-title").scrollIntoView();
-    byId("detail-title").focus({ preventScroll: true });
+    jumpToList();
   });
 
   tickets = Data.demoTickets();

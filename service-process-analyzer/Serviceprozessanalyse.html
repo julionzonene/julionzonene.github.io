@@ -19,8 +19,8 @@
       <div class="logo" aria-hidden="true"><svg class="icon icon-24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3.173 8.18 11-5a2 2 0 0 1 2.647.993L18.56 8" /><path d="M6 10V8" /><path d="M6 14v1" /><path d="M6 19v2" /><rect x="2" y="8" width="20" height="13" rx="2" /></svg></div>
       <h1>Serviceprozessanalyse</h1>
     </div>
-    <p class="subtitle">Automatisierte Erkennung von Auffälligkeiten in Serviceprozessen</p>
-    <p class="desc">Die Anwendung prüft Servicetickets anhand definierter Geschäftsregeln und erkennt mögliche Schwachstellen bei deren Bearbeitung.</p>
+    <p class="subtitle">Servicetickets automatisch prüfen</p>
+    <p class="desc">Lange Wartezeiten, häufige Weiterleitungen, fehlende Bearbeiter und Wiedereröffnungen frühzeitig erkennen.</p>
     <p class="note">Alle Personen, Vorgänge und Unternehmensdaten sind fiktiv. Die Grenzwerte dienen der Demonstration.</p>
   </div>
 </header>
@@ -38,17 +38,13 @@
         <div><dt>Projektart</dt><dd>Eigenständiges Praxisprojekt</dd></div>
       </dl>
       <h3>Zielsetzung</h3>
-      <p>Entwicklung einer Anwendung zur systematischen Erkennung möglicher Schwachstellen in betrieblichen Serviceprozessen.</p>
-      <h3>Meine Aufgaben</h3>
-      <p>Anforderungsanalyse, Prozessanalyse, Definition fachlicher Prüfregeln und Kennzahlen, Testfallentwicklung und Qualitätssicherung.</p>
-      <h3>Entwicklungsmethodik</h3>
-      <p>KI-gestützte Entwicklung auf Basis selbst definierter fachlicher Anforderungen, strukturierter Arbeitsaufträge, kontrollierter Umsetzung, automatisierter Tests und fachlicher Ergebnisprüfung.</p>
+      <p>Mögliche Schwachstellen bei der Bearbeitung von Servicetickets sichtbar machen, damit sie gezielt untersucht werden können.</p>
+      <h3>Meine Aufgaben und Vorgehen</h3>
+      <p>Ich habe die Anforderungen, Prüfregeln und Kennzahlen festgelegt, die Entwicklung mit KI gesteuert und die Ergebnisse mit Testfällen und automatisierten Tests kontrolliert.</p>
       <p>Entstanden im Rahmen einer Weiterbildung.</p>
-      <h3>Funktionsweise und Abgrenzung</h3>
-      <p>Die Ticketanalyse erfolgt regelbasiert und ohne KI. Die KI wurde als Entwicklungswerkzeug eingesetzt und ist nicht Bestandteil der eigentlichen Prüflogik. Identische Eingaben führen bei unveränderten Prüfregeln zu identischen Ergebnissen.</p>
-      <p>Die Anwendung automatisiert die regelbasierte Prüfung von Ticketdaten, die Erkennung von Auffälligkeiten und die Bereitstellung vordefinierter Untersuchungsempfehlungen. Sie ermittelt keine tatsächlichen Ursachen, überprüft keine organisatorischen Zuständigkeiten und weist keine Mitarbeiter zu.</p>
-      <p>Die Datenverarbeitung erfolgt ausschließlich lokal im Browser. Es werden keine Ticketdaten übertragen.</p>
-      <p>Die Anwendung ist ein Analyseprototyp und kein eigenständiges Ticketsystem.</p>
+      <h3>Funktionsweise</h3>
+      <p>Die Prüfung folgt festen Regeln und läuft ohne KI. KI habe ich nur für die Entwicklung genutzt. Die Daten werden ausschließlich lokal im Browser verarbeitet.</p>
+      <p>Die Anwendung zeigt Auffälligkeiten und schlägt vor, was geprüft werden sollte. Sie nennt keine Ursachen und verteilt keine Aufgaben. Sie ist ein Prototyp, kein Ticketsystem.</p>
 
     <details class="panel">
       <summary>Praxisbeispiel: Von der Anfrage zur Prozessanalyse</summary>
@@ -62,33 +58,9 @@
     </details>
 
     <details class="panel">
-      <summary>Rollen und Zuständigkeiten</summary>
-      <div class="role-group">
-        <h3 data-icon="user-round-search">Anfragende Seite</h3>
-        <dl class="roles">
-          <div><dt>Anfragesteller</dt><dd>Person, die eine Anfrage oder Störung meldet.</dd></div>
-          <div><dt>Anfragender Fachbereich</dt><dd>Fachbereich, aus dem die Meldung stammt.</dd></div>
-        </dl>
-      </div>
-      <div class="role-group">
-        <h3 data-icon="workflow">Bearbeitende Seite</h3>
-        <dl class="roles">
-          <div><dt>Aktuell zugewiesener Fachbereich</dt><dd>Fachbereich, dem das Ticket derzeit zugeordnet ist.</dd></div>
-          <div><dt>Zuständiger Bearbeiter</dt><dd>Person, der das Ticket zur Bearbeitung zugewiesen wurde.</dd></div>
-        </dl>
-      </div>
-      <div class="role-group">
-        <h3 data-icon="chart-no-axes-combined">Servicekoordination</h3>
-        <p>Die Servicekoordination behält den Überblick über die Ticketbearbeitung, untersucht Auffälligkeiten und unterstützt die Abstimmung zwischen den beteiligten Fachbereichen.</p>
-      </div>
-      <p><strong>Ticketnummer:</strong> Eindeutige Kennung eines Servicetickets.</p>
-    </details>
-
-    <details class="panel">
       <summary>Datengrundlage</summary>
-      <p>Die Anwendung verwendet 20 fiktive Servicetickets aus verschiedenen betrieblichen Bereichen, beispielsweise IT, Personal, Logistik und Einkauf.</p>
-      <p>Die Beispieldaten bilden sowohl unauffällige Bearbeitungsverläufe als auch lange Wartezeiten, häufige Weiterleitungen, fehlende Zuweisungen und Wiedereröffnungen ab.</p>
-      <p>Sie dienen ausschließlich der Demonstration aller vier Prüfregeln. Für einen betrieblichen Einsatz müssen die Grenzwerte an die jeweiligen Prozesse und Anforderungen angepasst werden.</p>
+      <p>20 erfundene Servicetickets aus verschiedenen Fachbereichen, mit und ohne Auffälligkeiten.</p>
+      <p>Die Grenzwerte sind Beispiele. In einem Unternehmen müssten sie an die eigenen Abläufe angepasst werden.</p>
     </details>
     </div>
   </details>
@@ -106,7 +78,7 @@
       <ul class="legend" id="legend"><li class="ok" id="legend-ok"></li><li class="warn" id="legend-flagged"></li></ul>
       <p class="summary" id="summary"></p>
 
-      <h3 class="section-title" id="rules-title">Erkannte Prozessauffälligkeiten</h3>
+      <h3 class="section-title" id="rules-title">Auffälligkeiten nach Art</h3>
       <ul id="rule-bars" class="rule-bars" aria-labelledby="rules-title"></ul>
       <p class="hint">Ein Ticket kann mehrere Auffälligkeiten aufweisen. Auffälligkeiten sind Hinweise auf mögliche Prozessschwachstellen, keine bestätigten Ursachen.</p>
       <div class="buttons"><button type="button" class="btn-primary" id="show-flagged">Auffällige Tickets anzeigen</button></div>
@@ -128,7 +100,7 @@
 
   <div>
     <details class="panel" id="limits">
-      <summary data-icon="settings">Prüfregeln konfigurieren</summary>
+      <summary>Prüfeinstellungen</summary>
       <p class="hint">Drei der vier Regeln haben einen einstellbaren Grenzwert.</p>
       <div class="controls">
         <label class="field">
@@ -166,7 +138,7 @@
         </select>
       </label>
       <label>Art der Auffälligkeit <select id="f-rule"><option value="">Alle Arten</option></select></label>
-      <label>Aktuell zugewiesener Fachbereich <select id="f-team"><option value="">Alle Fachbereiche</option></select></label>
+      <label>Bearbeitender Fachbereich <select id="f-team"><option value="">Alle Fachbereiche</option></select></label>
       <label>Status <select id="f-status"><option value="">Alle Status</option></select></label>
     </div>
     <button type="button" id="reset-filters" class="reset-filters">Filter zurücksetzen</button>

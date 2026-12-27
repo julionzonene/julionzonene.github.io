@@ -9,10 +9,10 @@ Automatisierte Erkennung von Auffälligkeiten in Serviceprozessen. Prototyp, kei
 ## Aufbau der Seite
 
 1. Kopfbereich mit „Zurück zum Portfolio“ (relativ: `../index.html`)
-2. Ergebnis der Analyse: vier Kennzahlen (geprüft, ohne, mit Auffälligkeiten, Prüfbefunde), gestapelter Balken, Zusammenfassung, Prozessauffälligkeiten absteigend nach betroffenen Tickets (Skala: alle Tickets), Schaltfläche „Auffällige Tickets anzeigen“ (setzt die Listenfilter auf die Startansicht)
-3. Auswirkung eines Grenzwerts testen (24 → 48 Stunden; die anderen Grenzwerte gehen auf ihren Ausgangswert), Prüfregeln konfigurieren, „Grenzwerte zurücksetzen“
-4. Ticketliste (fünf je Seite, Details aufklappbar): je Auffälligkeit Ticketwert, geltende Prüfgrenze und „Empfohlene Untersuchung“, dazu einmal die „Empfohlene organisatorische Klärung“
-5. „Über das Projekt“ steht eingeklappt direkt unter dem Kopfbereich: Projektangaben, Methodik, Funktionsweise, darin Praxisbeispiel, Rollen und Zuständigkeiten, Datengrundlage
+2. Ergebnis der Analyse: vier Kennzahlen (geprüft, ohne, mit Auffälligkeiten, Prüfbefunde), gestapelter Balken, Zusammenfassung, Auffälligkeiten nach Art absteigend nach betroffenen Tickets (Skala: alle Tickets; ein Klick auf eine Art zeigt die betroffenen Tickets), Schaltfläche „Auffällige Tickets anzeigen“ (setzt die Listenfilter auf die Startansicht)
+3. Auswirkung eines Grenzwerts testen (24 → 48 Stunden; die anderen Grenzwerte gehen auf ihren Ausgangswert), Prüfeinstellungen, „Grenzwerte zurücksetzen“
+4. Ticketliste (fünf je Seite, Details aufklappbar): je Auffälligkeit Ticketwert, geltende Prüfgrenze und „Empfohlene Untersuchung“
+5. „Über das Projekt“ steht eingeklappt direkt unter dem Kopfbereich: Projektangaben, Methodik, Funktionsweise, darin Praxisbeispiel und Datengrundlage
 
 Die Liste zeigt beim Start auffällige Tickets, sortiert nach Anzahl der Auffälligkeiten, **nicht nach Dringlichkeit**. Filter ändern nie die Kennzahlen. Bei „Nur ohne Auffälligkeit“ ist der Filter „Art der Auffälligkeit“ gesperrt. „Filter zurücksetzen“ stellt die Startansicht der Liste her; Grenzwerte bleiben.
 
@@ -35,9 +35,8 @@ Die Anwendung erkennt Auffälligkeiten und bereitet deren Untersuchung vor. Sie 
 | Ticketnummer | eindeutige sechsstellige Kennung |
 | Anfragesteller | Person, die das Anliegen meldet |
 | Anfragender Fachbereich | Fachbereich, aus dem die Meldung stammt |
-| Aktuell zugewiesener Fachbereich | Fachbereich, dem das Ticket derzeit zugeordnet ist |
+| Bearbeitender Fachbereich | Fachbereich, dem das Ticket derzeit zugeordnet ist |
 | Zuständiger Bearbeiter | konkret zugewiesene Person dieser Abteilung |
-| Servicekoordination | beispielhafte Nutzerrolle der Anwendung |
 
 Alle Namen stehen in einem Verzeichnis in `data.js`; jede Person gehört zu genau einem Fachbereich.
 

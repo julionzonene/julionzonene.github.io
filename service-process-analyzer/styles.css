@@ -107,6 +107,9 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); pad
 .bar-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--s3); }
 .bar-head h4 { display: flex; align-items: center; gap: var(--s2); font-size: var(--body); }
 .bar-head h4 .icon { color: var(--amber); }
+.bar-head .rule-link, .bar-head .rule-link:hover:not(:disabled), .bar-head .rule-link:disabled { width: auto; min-height: 24px; padding: 0; border: 0; background: none; color: inherit; text-align: left; text-underline-offset: 3px; }
+.bar-head .rule-link { font-weight: 700; text-decoration: underline; }
+.bar-head .rule-link:disabled { text-decoration: none; cursor: default; }
 .count { font-weight: 700; font-variant-numeric: tabular-nums; }
 .bar { display: block; width: 100%; height: 12px; margin: var(--s1) 0; border-radius: var(--radius-small); background: var(--amber-soft); }
 .bar rect { fill: var(--amber-mark); }
@@ -145,7 +148,7 @@ button:disabled, select:disabled { border: 1px dashed var(--control-line); backg
 .example-result { max-width: 40rem; font-weight: 600; }
 .example-result:empty { display: none; }
 
-/* Prüfregeln */
+/* Prüfeinstellungen */
 #limits > summary { font: 700 17px/1.3 var(--font-title); }
 #limits .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); max-width: 40rem; margin: var(--s2) 0; }
 .field { display: grid; grid-template-rows: auto auto auto; gap: var(--s1); }
@@ -156,14 +159,11 @@ button:disabled, select:disabled { border: 1px dashed var(--control-line); backg
 .message.error { color: var(--error); font-weight: 600; }
 .message.error:not(:empty)::before { content: "▲ "; content: "▲ " / ""; }
 
-/* Grenzwert testen und Prüfregeln: Inhalt mittig, links und rechts gleich viel Platz */
-.example, #limits { text-align: center; }
-.example h2, .compare, #limits .buttons { justify-content: center; }
+/* Grenzwert testen: Inhalt mittig. Prüfeinstellungen linksbündig wie bei der Datenqualitätsprüfung. */
+.example { text-align: center; }
+.example h2, .compare { justify-content: center; }
 .example .hint, .example-result { margin-inline: auto; }
-#limits > summary { position: relative; justify-content: center; padding-inline: 28px; }
-#limits > summary .icon-chevron-down { position: absolute; right: 0; margin: 0; }
-#limits .controls { margin-inline: auto; justify-content: center; }
-#limits input { text-align: center; }
+#limits > summary .icon-chevron-down { order: -1; margin: 0; }
 .field { justify-items: stretch; }
 
 /* Ticketliste */

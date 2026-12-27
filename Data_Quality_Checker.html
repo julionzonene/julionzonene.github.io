@@ -50,7 +50,7 @@ SOFTWARE.
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1qLXwf64sxJsf22g4EWl7CY/TfrR84vz9wwHjzjK0nQ='; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LdkshKtc9KJ5cpg5v1eWfLWwSAp2xRCeQMhL+WAQhSA='; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'">
 <title>Datenqualitätsprüfung | Julio Nzonene</title>
 <meta name="description" content="Prüft Datenlisten regelbasiert auf fehlende, doppelte und ungültige Werte. Die Verarbeitung erfolgt lokal im Browser.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142b49'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EJN%3C/text%3E%3C/svg%3E">
@@ -284,7 +284,7 @@ td.hm .faint{display:block;padding:6px 12px;font-style:normal}
 .icon{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.icon-16{width:16px;height:16px}.icon-24{width:24px;height:24px}
 #integrity .icon,.recon .icon{margin-right:4px}
 #integrity{margin:4px 0}
-.recon{margin:0;padding:0;list-style:none}.recon li{margin:4px 0}
+#rules-table th,#format-table th{overflow-wrap:normal;word-break:normal}.steps{margin:0;padding-left:20px}.steps li{margin:4px 0}.swipe{margin:4px 0 0;font-size:13px}.recon{margin:0;padding:0;list-style:none}.recon li{margin:4px 0}
 .gloss{display:grid;grid-template-columns:minmax(150px,max-content) 1fr;gap:6px 16px;margin:0}.gloss dt{font-weight:700}.gloss dd{margin:0}
 @media (max-width:700px){.gloss{grid-template-columns:1fr}}
 .bars{display:grid;gap:8px}.brow{display:grid;grid-template-columns:minmax(90px,220px) minmax(60px,1fr) minmax(130px,auto);gap:12px;align-items:center}
@@ -299,17 +299,12 @@ td.hm .faint{display:block;padding:6px 12px;font-style:normal}
 .bars .brow{grid-template-columns:minmax(90px,220px) minmax(60px,1fr) 190px}
 .counts .brow,.counts .scale{grid-template-columns:minmax(90px,220px) minmax(60px,1fr) minmax(56px,max-content)}
 .caption{margin:-4px 0 8px;font-size:13px}
-.multi{margin:0;padding-left:16px}
 #tech-body .sect{margin:0;padding:16px 0}#tech-body .sect+.sect{border-top:1px solid var(--line)}
 @media (max-width:600px){.bars .brow,.counts .brow{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}.btrack{grid-column:1/-1;grid-row:2}.scale,.counts .scale{grid-template-columns:1fr}.scale>span:not(:nth-child(2)){display:none}
   table.compact th,table.compact td{padding:6px;font-size:13px}}
 @media (max-width:360px){table.compact th,table.compact td{padding:6px 2px}table.compact td.ln{padding-left:4px}}
 @media (max-width:480px){.brow{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}.btrack{grid-column:1/-1;grid-row:2}}
-.colchart{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:1px solid var(--line);padding-top:16px}
-.cw{flex:1;min-width:6px;height:100%;display:flex;align-items:flex-end}.cw .col{width:100%;min-height:0;position:relative;border-radius:4px 4px 0 0;background:var(--c1)}
-.cw .col.hot{background:var(--crit)}.cw .col.hot::after{content:"▲";position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--ink)}
 .axis{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;margin:4px 0 8px}
-details.tv{margin-top:12px}details.tv summary{font-size:13px;font-weight:600;margin-bottom:8px}
 
 /* Breit: Zurück-Link in der Titelzeile, Hinweise und Aufklapper nebeneinander */
 .source-card .body{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px}
@@ -333,7 +328,7 @@ details.tv{margin-top:12px}details.tv summary{font-size:13px;font-weight:600;mar
   .btn{white-space:normal}
 }
 @media print{.top{background:none;color:#000}.logo{border-color:#000}.sprung{display:none}}
-@media (forced-colors:active){.bar .seg,.bfill,.cw .col,.dot{forced-color-adjust:none}}
+@media (forced-colors:active){.bar .seg,.bfill,.dot{forced-color-adjust:none}}
 /* Touch-Geräte: Felder mit 16 px, sonst vergrößert iOS Safari beim Antippen die Ansicht */
 @media (pointer:coarse){input,select,textarea{font-size:16px}}
 </style>
@@ -367,15 +362,13 @@ details.tv{margin-top:12px}details.tv summary{font-size:13px;font-weight:600;mar
       </dl>
       <h3>Zielsetzung</h3>
       <p>Auffälligkeiten in Datenlisten finden, bevor diese in Berichten oder Geschäftsprozessen verwendet werden.</p>
-      <h3>Meine Aufgaben</h3>
-      <p>Anforderungen und Prüfregeln festlegen, die Entwicklung mit KI steuern sowie Ergebnisse anhand festgelegter Sollwerte kontrollieren.</p>
-      <h3>Entwicklungsmethodik</h3>
-      <p>KI-gestützte Entwicklung auf Basis selbst definierter fachlicher Anforderungen, strukturierter Arbeitsaufträge, kontrollierter Umsetzung, automatisierter Tests und fachlicher Ergebnisprüfung.</p>
+      <h3>Meine Aufgaben und Vorgehen</h3>
+      <p>Ich habe die Anforderungen und Prüfregeln festgelegt, die Entwicklung mit KI gesteuert und die Ergebnisse mit vorher festgelegten erwarteten Werten und automatisierten Tests kontrolliert.</p>
       <p>Entstanden im Rahmen einer Weiterbildung.</p>
       <h3>Funktionsweise</h3>
-      <p>Die Datenprüfung erfolgt regelbasiert und ohne KI. Die KI wurde als Entwicklungswerkzeug eingesetzt und ist nicht Bestandteil der eigentlichen Prüflogik. Die Daten werden ausschließlich lokal im Browser verarbeitet.</p>
+      <p>Die Prüfung folgt festen Regeln und läuft ohne KI. KI habe ich nur für die Entwicklung genutzt. Die Daten werden ausschließlich lokal im Browser verarbeitet.</p>
       <h3>Umfang</h3>
-      <p>Das Beispiel enthält frei erfundene Daten. Die Anwendung wurde noch nicht im laufenden Betrieb eines Unternehmens eingesetzt. Der KI-Assistent der privaten Originalversion ist in der öffentlichen Fassung nicht enthalten.</p>
+      <p>Das Beispiel enthält frei erfundene Daten. Die Anwendung wurde noch nicht in einem Unternehmen eingesetzt.</p>
     </div>
   </details>
   <section class="card source-card" aria-labelledby="h1">
@@ -394,7 +387,7 @@ details.tv{margin-top:12px}details.tv summary{font-size:13px;font-weight:600;mar
         <li>Maximale Spalten: 100</li>
         <li>Ein Datensatz pro Zeile</li>
         <li>Höchstens 1.000 Zeichen je Feld und 200.000 Prüfbefunde je Prüfung</li>
-        <li>Kennungsspalten (id, …_id) gelten zunächst als eindeutig, änderbar unter „Prüfeinstellungen“</li>
+        <li>In Spalten mit dem Namen „ID“ oder der Endung „_id“ darf zunächst kein Wert doppelt vorkommen (änderbar unter „Prüfeinstellungen“)</li>
       </ul></details>
       <div class="msg err" id="msg-err" role="alert" hidden></div>
       <div class="msg warn" id="msg-warn" role="status" hidden></div>
@@ -438,7 +431,7 @@ details.tv{margin-top:12px}details.tv summary{font-size:13px;font-weight:600;mar
         <div class="filters">
           <label class="inl"><span>Spalte</span>
             <select id="f-field" aria-label="Nach Spalte filtern"></select></label>
-          <div class="grow"><label for="f-q">Volltextsuche</label><input type="search" id="f-q" placeholder="Suchen (Werte, Meldungen) …" aria-label="Volltextsuche"></div>
+          <div class="grow"><label for="f-q">Suche</label><input type="search" id="f-q" placeholder="Suchbegriff" aria-label="Suche"></div>
           <button class="btn sm" id="f-reset" type="button">Filter zurücksetzen</button>
         </div>
         </details>
@@ -459,7 +452,7 @@ details.tv{margin-top:12px}details.tv summary{font-size:13px;font-weight:600;mar
 
         <details class="fold" id="sec-more"><summary class="klapp" id="sum-more"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>Weitere Auswertungen</summary><div id="more-body"></div></details>
         <details class="fold" id="sec-rules"><summary class="klapp" id="sum-rules"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>Angewendete Prüfregeln</summary><div id="rules-body"></div></details>
-        <details class="fold" id="sec-tech"><summary class="klapp" id="sum-tech"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>Technische Prüfdetails</summary><div id="tech-body"></div></details>
+        <details class="fold" id="sec-tech"><summary class="klapp" id="sum-tech"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>Kontrolle der Zahlen</summary><div id="tech-body"></div></details>
       </div>
     </div>
   </section>
@@ -495,17 +488,17 @@ details.tv{margin-top:12px}details.tv summary{font-size:13px;font-weight:600;mar
       <details class="fold" id="sec-profile"><summary class="klapp"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>Spaltenübersicht</summary><div>
         <p>Zeigt die Eigenschaften der vorhandenen Daten und unterstützt Sie bei der Auswahl geeigneter Prüfregeln. Die Anforderungen an die Daten legen Sie oben fest.</p>
         <div class="tablewrap" style="max-width:760px"><table class="rules" id="profile-table" aria-label="Spaltenübersicht"></table></div>
-        <div class="foot">Befüllungsgrad: Anteil aller Datensätze mit Wert (leere Felder und aktive Platzhalter zählen als fehlend). Anteil Zahlen: bezogen nur auf die befüllten Werte.</div>
+        <div class="foot">Ausgefüllt: Anteil aller Datensätze mit Wert. Leere Felder und Platzhalter zählen als fehlend. Davon Zahlen: Anteil der ausgefüllten Werte, die eine Zahl sind.</div>
       </div></details>
 
       <details class="fold" id="sec-options"><summary class="klapp"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>Weitere Einstellungen</summary><div class="opts">
-        <fieldset><legend>Eindeutigkeit und Duplikate</legend>
-          <label class="opt"><span>Schlüsselprüfung</span>
-            <select id="o-keymode"><option value="single">Jede Spalte einzeln eindeutig</option><option value="composite">Spalten gemeinsam eindeutig</option></select></label>
-          <label class="opt"><span>Duplikate markieren</span>
-            <select id="o-scope"><option value="all">Alle betroffenen Datensätze</option><option value="repeat">Nur Wiederholungen (erstes Vorkommen gültig)</option></select></label>
+        <fieldset><legend>Doppelte Werte</legend>
+          <label class="opt"><span>Eindeutigkeit prüfen</span>
+            <select id="o-keymode"><option value="single">Jede Spalte einzeln</option><option value="composite">Spalten gemeinsam</option></select></label>
+          <label class="opt"><span>Bei Doppelten markieren</span>
+            <select id="o-scope"><option value="all">Alle Vorkommen</option><option value="repeat">Nur Wiederholungen</option></select></label>
           <label class="inl"><input type="checkbox" id="o-rowdup"> Identische Zeilen als Duplikat melden</label>
-          <label class="inl"><input type="checkbox" id="o-ci"> Groß-/Kleinschreibung beim Schlüsselvergleich ignorieren</label>
+          <label class="inl"><input type="checkbox" id="o-ci"> Groß- und Kleinschreibung bei eindeutigen Spalten ignorieren</label>
         </fieldset>
         <fieldset><legend>Fehlende Werte</legend>
           <label class="inl"><input type="checkbox" id="o-ph" checked> Platzhalter als fehlend werten</label>
@@ -551,7 +544,7 @@ const TYPES = {
   range:     { label: 'Außerhalb des Wertebereichs', color: 'var(--c5)' },
   email:     { label: 'Ungültige E-Mail-Adresse', color: 'var(--c3)', optional: true },
   date:      { label: 'Ungültiges Datum', color: 'var(--c3)', optional: true },
-  structure: { label: 'Strukturabweichung', color: 'var(--c7)' }
+  structure: { label: 'Falsche Spaltenanzahl', color: 'var(--c7)' }
 };
 const TYPE_ORDER = Object.keys(TYPES);
 /* E-Mail- und Datumsprüfung erscheinen nur, wenn sie für mindestens eine Spalte aktiv sind */
@@ -1062,9 +1055,9 @@ function renderRules() {
     profiles.push(el('tr', { id: 'p' + i }, rowHead(c), ['fill', 'num', 'dist'].map(k => el('td', { class: 'num', 'data-p': k }, '–'))));
   });
   $('#rules-table').replaceChildren(head(['Spalte'], ['Pflicht\u00adfeld', 'c'], ['Ein\u00addeutig', 'c'], ['Zahlen\u00adprüfung', 'c']), el('tbody', null, rows));
-  $('#format-table').replaceChildren(head(['Spalte'], ['E-Mail', 'c'], ['Datum', 'c']), el('tbody', null, formats));
+  $('#format-table').replaceChildren(head(['Spalte'], ['E\u2011Mail', 'c'], ['Datum', 'c']), el('tbody', null, formats));
   $('#ranges-table').replaceChildren(head(['Spalte'], ['Minimum'], ['Maximum']), el('tbody', null, ranges));
-  $('#profile-table').replaceChildren(head(['Spalte'], ['Befüllungs\u00adgrad', 'num'], ['Anteil Zahlen', 'num'], ['Unterschied\u00adliche Werte', 'num']), el('tbody', null, profiles));
+  $('#profile-table').replaceChildren(head(['Spalte'], ['Ausgefüllt', 'num'], ['Davon Zahlen', 'num'], ['Unterschied\u00adliche Werte', 'num']), el('tbody', null, profiles));
   S.cols.forEach((c, i) => {
     $('#r' + i + 'required').checked = c.required; $('#r' + i + 'key').checked = c.key; $('#r' + i + 'numeric').checked = c.numeric;
     $('#r' + i + 'email').checked = c.email; $('#r' + i + 'date').checked = c.date;
@@ -1206,7 +1199,7 @@ function ic(name) {
   return s.firstChild;
 }
 
-const PLURAL = { missing: 'Fehlende Werte', duplicate: 'Duplikate', numeric: 'Ungültige Zahlenwerte', range: 'Außerhalb des Wertebereichs', email: 'Ungültige E-Mail-Adressen', date: 'Ungültige Datumswerte', structure: 'Strukturabweichungen' };
+const PLURAL = { missing: 'Fehlende Werte', duplicate: 'Duplikate', numeric: 'Ungültige Zahlenwerte', range: 'Außerhalb des Wertebereichs', email: 'Ungültige E-Mail-Adressen', date: 'Ungültige Datumswerte', structure: 'Falsche Spaltenanzahl' };
 
 function setRecords(open) {
   $('#sec-records').hidden = !open;
@@ -1223,7 +1216,7 @@ function closeDetails() {
 function summaryText(r) {
   if (!r.total) return 'Es wurden keine Datensätze geprüft.';
   const columnRules = r.snap.cols.some(c => c.required || c.key || c.numeric || c.email || c.date) || r.snap.opt.rowDup;
-  if (!r.bad && !columnRules) return 'Die Zeilenstruktur ist unauffällig. Spaltenregeln waren nicht aktiv.';
+  if (!r.bad && !columnRules) return 'Alle Zeilen haben die richtige Anzahl an Feldern. Spaltenregeln waren nicht aktiv.';
   if (r.total === 1) return 'Der geprüfte Datensatz weist ' + (r.bad ? '' : 'keine ') + 'Auffälligkeiten auf.';
   if (!r.bad) return 'Keiner der ' + fmtN(r.total) + ' Datensätze weist Auffälligkeiten auf.';
   return fmtN(r.bad) + ' von ' + fmtN(r.total) + ' Datensätzen ' + (r.bad === 1 ? 'weist' : 'weisen') + ' Auffälligkeiten auf.';
@@ -1308,12 +1301,12 @@ function renderResults() {
   const problems = [];
   if (r.fpAfter !== S.fp) problems.push('Die Eingangsdaten wurden während der Prüfung verändert.');
   if (S.model.recon.some(c => !c.ok)) problems.push('Die Kontrollsummen der Kennzahlen stimmen nicht überein.');
-  $('#res-alert').textContent = problems.length ? problems.join(' ') + ' Einzelheiten unter „Technische Prüfdetails“.' : '';
+  $('#res-alert').textContent = problems.length ? problems.join(' ') + ' Einzelheiten unter „Kontrolle der Zahlen“.' : '';
   $('#res-alert').hidden = !problems.length;
 }
 function renderChips() {
   const r = S.result;
-  $('#chips').replaceChildren(el('span', { class: 'lab' }, 'Prüfbefunde nach Art (Klick filtert):'),
+  $('#chips').replaceChildren(el('span', { class: 'lab' }, 'Nach Art filtern:'),
     ...activeTypes(r.snap).map(t => el('button', {
       type: 'button', class: 'chip', 'aria-pressed': S.f.types.has(t) ? 'true' : 'false', disabled: r.byType[t] === 0, title: 'Filter: zeigt nur Befunde der Art „' + TYPES[t].label + '“. Erneuter Klick hebt den Filter auf; mehrere Arten sind kombinierbar.',
       'data-type': t,
@@ -1393,7 +1386,7 @@ function findingRow(v) {
   const value = cellView(v.type === 'structure' ? v.msg : v.value);
   if (v.type !== 'structure' && String(v.value ?? '').trim() === '') value.replaceChildren(el('span', { class: 'faint' }, 'Leer'));
   value.title = v.msg;
-  const tr = el('tr', null, el('td', { class: 'ln' }, btn), el('td', null, v.field), value, el('td', { title: v.msg }, TYPES[v.type].label.replace('Wertebereichs', 'Werte\u00adbereichs').replace('abweichung', '\u00adabweichung')));
+  const tr = el('tr', null, el('td', { class: 'ln' }, btn), el('td', null, v.field), value, el('td', { title: v.msg }, TYPES[v.type].label.replace('Wertebereichs', 'Werte\u00adbereichs').replace('Spaltenanzahl', 'Spalten\u00adanzahl')));
   btn.addEventListener('click', () => {
     if (btn.getAttribute('aria-expanded') === 'true') { tr.nextElementSibling.remove(); btn.setAttribute('aria-expanded', 'false'); return; }
     const all = S.result.recViol.get(v.ri), bad = new Set(all.flatMap(x => x.fis));
@@ -1440,40 +1433,11 @@ function init() {
 }
 /* ===================== ERWEITERUNGEN ===================== */
 /* ============================================================
-   ERWEITERUNG 1 · Hilfetexte (jede Schaltfläche und Einstellung)
+   ERWEITERUNG 1 · Kurze Erklärungen zu den Prüfregeln
    ============================================================ */
-const HELP_ITEMS = [
-  // [Gruppe, Element-ID, Bezeichnung, Hilfetext]
-  ['Daten auswählen', 'pick-file', 'Eigene Datei auswählen', 'Öffnet eine CSV-Datei von Ihrem Gerät (Grenzen siehe „Dateianforderungen“). Sie wird nur im Browser verarbeitet und sofort mit empfohlenen Regeln geprüft.'],
-  ['Daten auswählen', 'btn-test', 'Beispiel wiederherstellen', 'Lädt das Beispiel mit 120 frei erfundenen Datensätzen. Die passenden Regeln werden automatisch angewendet.'],
-  ['Prüfeinstellungen', 'btn-recommended', 'Beispiel- bzw. vorgeschlagene Prüfregeln wiederherstellen', 'Stellt die Beispielregeln bzw. bei eigenen Dateien die vorgeschlagenen Regeln wieder her und prüft erneut.'],
-  ['Prüfeinstellungen', 'btn-allreq', 'Alle Spalten als Pflichtfeld', 'Setzt für jede Spalte das Häkchen „Pflichtfeld“. Fehlende Werte werden dann in jeder Spalte als Auffälligkeit gezählt.'],
-  ['Prüfeinstellungen', 'btn-reset', 'Regeln zurücksetzen', 'Setzt alle Regeln und Optionen auf den Ausgangszustand (keine Spaltenregeln aktiv). Die Daten bleiben unverändert.'],
-  ['Prüfeinstellungen', 'btn-run', 'Prüfung starten', 'Führt die Prüfung mit den aktuellen Regeln aus. Danach wird bei jeder Regeländerung automatisch neu geprüft. Die Eingangsdaten werden dabei nie verändert.'],
-  ['Prüfeinstellungen', 'o-keymode', 'Schlüsselprüfung', 'Einzeln: Jede Schlüsselspalte muss für sich eindeutig sein. Kombination: Nur die Wertekombination aller Schlüsselspalten muss eindeutig sein (z. B. Vorgangsnummer + Position).'],
-  ['Prüfeinstellungen', 'o-scope', 'Duplikate markieren', 'Alle betroffenen Datensätze: Jeder Datensatz mit einem mehrfach vorkommenden Schlüssel gilt als auffällig, auch das erste Vorkommen. Nur Wiederholungen: Das erste Vorkommen bleibt gültig.'],
-  ['Prüfeinstellungen', 'o-dec', 'Dezimaltrennzeichen', 'Legt fest, wie Zahlen gelesen werden. Automatisch: Ein einzelnes „.“ oder „,“ ist das Dezimaltrennzeichen, mehrfache sind Tausendertrennzeichen; kommen beide vor, gilt das letzte als Dezimaltrennzeichen. Komma: 1.234,56. Punkt: 1,234.56.'],
-  ['Prüfeinstellungen', 'o-ph', 'Platzhalter als fehlend werten', 'Wenn aktiv, gelten die Einträge der Platzhalterliste (z. B. N/A) wie leere Felder als fehlend. Leere Felder und reine Leerzeichen gelten immer als fehlend.'],
-  ['Prüfeinstellungen', 'o-phlist', 'Platzhalterliste', 'Durch Komma getrennte Liste von Texten, die als fehlender Wert gelten, z. B. NULL, N/A, -. Groß-/Kleinschreibung spielt keine Rolle.'],
-  ['Prüfeinstellungen', 'o-rowdup', 'Identische Zeilen als Duplikat melden', 'Meldet Datensätze als Duplikat, wenn alle Spalten mit einem anderen Datensatz übereinstimmen (unabhängig von Schlüsseln).'],
-  ['Prüfeinstellungen', 'o-ci', 'Groß-/Kleinschreibung beim Schlüsselvergleich ignorieren', 'Beim Vergleich der Schlüssel wird „AB-17“ wie „ab-17“ behandelt. Führende und nachgestellte Leerzeichen werden immer ignoriert.'],
-  ['Ergebnis der Prüfung', 'btn-records', 'Auffällige Datensätze anzeigen', 'Öffnet die einzelnen Prüfbefunde in einer filterbaren Tabelle.'],
-  ['Ergebnis der Prüfung', 'sum-more', 'Weitere Auswertungen', 'Besonders betroffene Spalten, Prüfbefunde nach Art und Spalte und Datensätze mit mehreren Auffälligkeiten.'],
-  ['Ergebnis der Prüfung', 'sum-rules', 'Angewendete Prüfregeln', 'Die Anforderungen, die bei der letzten Prüfung tatsächlich angewendet wurden.'],
-  ['Ergebnis der Prüfung', 'sum-tech', 'Technische Prüfdetails', 'Kontrollsummen, Prüfsumme, Einstellungen, vollständige Regeldefinitionen, Verteilung über die Datei und Begriffe.'],
-  ['Ergebnis der Prüfung', 'v-vio', 'Einzelne Prüfbefunde', 'Eine Tabellenzeile je Prüfbefund mit Zeile, Spalte, Wert und Art der Auffälligkeit.'],
-  ['Ergebnis der Prüfung', 'v-rec', 'Vollständige Datensätze', 'Eine Tabellenzeile je auffälligem Datensatz mit allen Spalten; betroffene Zellen sind markiert.'],
-  ['Ergebnis der Prüfung', 'f-field', 'Spaltenfilter', 'Zeigt nur Befunde einer bestimmten Spalte. „(ganze Zeile)“ betrifft zeilenweite Regeln wie Strukturfehler oder identische Zeilen.'],
-  ['Ergebnis der Prüfung', 'f-q', 'Volltextsuche', 'Filtert nach Text in den Werten und Meldungen, in der Ansicht „Einzelne Prüfbefunde“ auch in den Feldnamen. Groß-/Kleinschreibung spielt keine Rolle.'],
-  ['Ergebnis der Prüfung', 'f-reset', 'Filter zurücksetzen', 'Hebt Befundart-, Spalten- und Textfilter auf.'],
-  ['Ergebnis der Prüfung', 'pg-size', 'Zeilen/Seite', 'Legt fest, wie viele Zeilen die Tabelle je Seite anzeigt.'],
-  ['Ergebnis der Prüfung', 'pg-prev', '‹ Zurück', 'Wechselt zur vorherigen Tabellenseite.'],
-  ['Ergebnis der Prüfung', 'pg-next', 'Weiter ›', 'Wechselt zur nächsten Tabellenseite.'],
-];
-const HELP = Object.fromEntries(HELP_ITEMS.map(([g, id, label, text]) => [id, { g, label, text }]));
 const RULE_HELP = {
   required: 'Pflichtfeld: Ist der Wert leer oder ein Platzhalter, gilt der Datensatz als auffällig („Fehlender Wert“).',
-  key: 'Eindeutig: Der Wert darf nur einmal vorkommen und nicht fehlen. Kommt er mehrfach vor, werden die betroffenen Datensätze gemäß Einstellung „Duplikate markieren“ als auffällig gezählt.',
+  key: 'Eindeutig: Der Wert darf nur einmal vorkommen und nicht fehlen. Kommt er mehrfach vor, werden die betroffenen Datensätze gemäß Einstellung „Bei Doppelten markieren“ als auffällig gezählt.',
   email: 'E-Mail-Format: Der Wert muss wie name@domain.endung aufgebaut sein. Ob das Postfach existiert, wird nicht geprüft. Fehlende Werte werden hier nicht geprüft.',
   date: 'Datum: Der Wert muss ein existierendes Datum im Format TT.MM.JJJJ oder JJJJ-MM-TT sein. Vergangenheit oder Zukunft wird nicht bewertet. Fehlende Werte werden hier nicht geprüft.',
   numeric: 'Zahlenprüfung: Der Wert muss eine Zahl sein. Mit Minimum und/oder Maximum wird zusätzlich der Wertebereich geprüft. Fehlende Werte werden hier nicht geprüft.',
@@ -1482,85 +1446,17 @@ const RULE_HELP = {
   minIncl: 'Minimum einschließen: Ist das Häkchen gesetzt, gilt der Grenzwert selbst noch als gültig (Wert ≥ Minimum). Sonst muss der Wert größer sein.',
   maxIncl: 'Maximum einschließen: Ist das Häkchen gesetzt, gilt der Grenzwert selbst noch als gültig (Wert ≤ Maximum). Sonst muss der Wert kleiner sein.'
 };
-function applyHelp() {
-  for (const [id, h] of Object.entries(HELP)) {
-    const e = document.getElementById(id);
-    if (!e) continue;
-    e.title = h.text;
-    if (!e.getAttribute('aria-label') && !e.textContent.trim()) e.setAttribute('aria-label', h.label);
-  }
-}
-function helpText() { return HELP_ITEMS.map(([g, id, label, text]) => '- [' + g + '] ' + label + ': ' + text).join('\n'); }
 const GLOSSARY = [
   ['Datensatz', 'Eine Datenzeile unterhalb der Kopfzeile.'],
-  ['Prüfbefund', 'Eine festgestellte Abweichung von einer Prüfregel, nicht zwingend ein fachlicher Fehler. Ein Datensatz kann mehrere Prüfbefunde haben.'],
-  ['Auffälliger Datensatz', 'Datensatz mit mindestens einem Prüfbefund. Datensätze ohne und mit Auffälligkeiten ergeben die Gesamtzahl.'],
-  ['Anzahl der Befunde', 'Zahl der einzelnen Prüfbefunde, nicht der Datensätze.'],
-  ['Anteil aller Befunde', 'n ÷ Gesamtzahl aller Prüfbefunde.'],
-  ['Anteil betroffener Datensätze', 'Betroffene Datensätze ÷ alle Datensätze. Bei Spalten/Befundarten zählt jeder Datensatz höchstens einmal.'],
-  ['Auffälliger Abschnitt', 'Abschnitt der Datei (gleich große Gruppen aufeinanderfolgender Datensätze), der alle Kriterien erfüllt: Anteil auffälliger Datensätze ≥ 1,5 × Gesamtquote, mindestens 2 auffällige Datensätze und einseitiger Binomialtest p ≤ 5 %. Ein Hinweis auf eine Häufung, kein Beweis für eine Ursache; bei 20 Abschnitten ist gelegentlich ein zufälliger Treffer zu erwarten.'],
-  ['Prüfsumme', 'Fingerabdruck der Eingangsdaten. Eine gleiche Prüfsumme vor und nach der Prüfung dient als Integritätskontrolle (kein kryptografischer Nachweis).']
+  ['Prüfbefund', 'Eine einzelne Abweichung von einer Prüfregel. Das muss kein fachlicher Fehler sein.'],
+  ['Auffälliger Datensatz', 'Ein Datensatz mit mindestens einem Prüfbefund.']
 ];
 
 /* ============================================================
    ERWEITERUNG 2 · Auswertung (deterministisch, liest nur S.result)
    ============================================================ */
-const HOTSPOT_FACTOR = 1.5, HOTSPOT_MIN_BAD = 2, HOTSPOT_ALPHA = 0.05, MAX_SEGMENTS = 20, ROW_LABEL = '(ganze Zeile)';
-const HOTSPOT_TEXT = 'Anteil auffälliger Datensätze ≥ 1,5 × Gesamtquote, mindestens 2 auffällige Datensätze und einseitiger Binomialtest p ≤ 5 % (wie wahrscheinlich wären so viele Fehler im Abschnitt, wenn die Fehler gleichmäßig verteilt wären)';
-/* P(X ≥ k) für X ~ Binomial(n, p), numerisch stabil im Log-Raum */
-function binomTail(n, k, p) {
-  if (k <= 0) return 1; if (k > n) return 0; if (p <= 0) return 0; if (p >= 1) return 1;
-  const lr = Math.log(p / (1 - p)); let lp = n * Math.log(1 - p), terms = [];
-  for (let i = 0; i < n; i++) { if (i >= k) terms.push(lp); lp += Math.log((n - i) / (i + 1)) + lr; }
-  terms.push(lp);                                   // i = n
-  if (k === n) return Math.exp(lp);
-  const m = Math.max(...terms); return Math.min(1, Math.exp(m) * terms.reduce((a, t) => a + Math.exp(t - m), 0));
-}
+const ROW_LABEL = '(ganze Zeile)';
 const frac = (n, d) => d ? n / d : 0;
-const round4 = x => Math.round(x * 10000) / 10000;
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-function rangeText(c) {
-  const mn = c.min.trim(), mx = c.max.trim(), a = c.minIncl !== false, b = c.maxIncl !== false;
-  let t;
-  if (mn && mx) t = mn + (a ? ' ≤ ' : ' < ') + 'Wert' + (b ? ' ≤ ' : ' < ') + mx;
-  else if (mn) t = 'Wert' + (a ? ' ≥ ' : ' > ') + mn;
-  else if (mx) t = 'Wert' + (b ? ' ≤ ' : ' < ') + mx;
-  else t = 'Wert muss eine Zahl sein';
-  const grenzen = (mn || mx) ? '; Grenzwerte: ' + [mn ? 'Minimum ' + (a ? 'eingeschlossen' : 'ausgeschlossen') : '', mx ? 'Maximum ' + (b ? 'eingeschlossen' : 'ausgeschlossen') : ''].filter(Boolean).join(', ') : '';
-  return t + grenzen + '; fehlende Werte werden hier nicht geprüft und zählen nie als Wertebereichsverletzung';
-}
-function settingsList(snap) {
-  const o = snap.opt;
-  return [
-    ['Schlüsselprüfung', o.keyMode === 'composite' ? 'Kombination aller Schlüsselspalten' : 'Jede Schlüsselspalte einzeln'],
-    ['Duplikate markieren', o.dupScope === 'all' ? 'Alle Datensätze einer doppelten ID' : 'Nur Wiederholungen (erstes Vorkommen bleibt gültig)'],
-    ['Platzhalter als fehlend', o.placeholders ? 'ja: ' + [...parsePh(o.phList)].join(', ') : 'nein'],
-    ['Zahlenformat', { auto: 'Automatisch', comma: 'Komma als Dezimaltrennzeichen', dot: 'Punkt als Dezimaltrennzeichen' }[o.decimal]],
-    ['Schlüsselvergleich', o.ci ? 'ohne Beachtung der Groß-/Kleinschreibung' : 'mit Beachtung der Groß-/Kleinschreibung'],
-    ['Identische Zeilen melden', o.rowDup ? 'ja' : 'nein'],
-    ['Fehlende Werte und Wertebereich', 'Fehlende Werte zählen nie zusätzlich als Zahlen- oder Wertebereichsverletzung (fest im Verfahren)']
-  ];
-}
-function describeRules(snap, headers, mat) {
-  const o = snap.opt, cnt = (l, ts) => { const c = mat.get(l); return c ? ts.reduce((a, t) => a + c[t], 0) : 0; };
-  const ph = o.placeholders ? 'Platzhalter (' + [...parsePh(o.phList)].join(', ') + ') gelten ebenfalls als fehlend' : 'Platzhalter werden nicht als fehlend gewertet';
-  const rules = [];
-  snap.cols.forEach(c => {
-    if (c.key) {
-      if (o.keyMode === 'single') rules.push({ typ: 'Eindeutiger Schlüssel', spalte: c.name, n: cnt(c.name, ['missing', 'duplicate']), bedingung: 'Wert muss vorhanden und eindeutig sein; ' + ph + '; ' + (o.dupScope === 'all' ? 'alle Datensätze einer doppelten ID werden als auffällig markiert' : 'nur Wiederholungen werden markiert, das erste Vorkommen bleibt gültig') + (o.ci ? '; Groß-/Kleinschreibung wird ignoriert' : '') });
-      else rules.push({ typ: 'Pflichtfeld (Schlüsselbestandteil)', spalte: c.name, n: cnt(c.name, ['missing']), bedingung: 'Wert muss vorhanden sein; ' + ph });
-    } else if (c.required) rules.push({ typ: 'Pflichtfeld', spalte: c.name, n: cnt(c.name, ['missing']), bedingung: 'Wert darf nicht leer sein; ' + ph });
-    if (c.email) rules.push({ typ: 'E-Mail-Format', spalte: c.name, n: cnt(c.name, ['email']), bedingung: 'Vorhandene Werte müssen wie eine E-Mail-Adresse aufgebaut sein (name@domain.endung)' });
-    if (c.date) rules.push({ typ: 'Datum', spalte: c.name, n: cnt(c.name, ['date']), bedingung: 'Vorhandene Werte müssen ein existierendes Datum im Format TT.MM.JJJJ oder JJJJ-MM-TT sein' });
-    if (c.numeric) rules.push({ typ: 'Wertebereich', spalte: c.name, n: cnt(c.name, ['numeric', 'range']), bedingung: rangeText(c) });
-  });
-  const keys = snap.cols.filter(c => c.key).map(c => c.name);
-  if (keys.length && o.keyMode === 'composite') rules.push({ typ: 'Eindeutiger Schlüssel (Kombination)', spalte: keys.join(' + '), n: cnt(keys.join(' + '), ['duplicate']), bedingung: 'Die Wertekombination muss eindeutig sein; ' + (o.dupScope === 'all' ? 'alle Datensätze einer doppelten Kombination werden als auffällig markiert' : 'nur Wiederholungen werden markiert') + (o.ci ? '; Groß-/Kleinschreibung wird ignoriert' : '') });
-  if (o.rowDup) rules.push({ typ: 'Identische Zeilen', spalte: ROW_LABEL, n: cnt(ROW_LABEL, ['duplicate']), bedingung: 'Keine zwei Datensätze dürfen in allen Spalten übereinstimmen' });
-  rules.push({ typ: 'Struktur (immer aktiv)', spalte: ROW_LABEL, n: cnt(ROW_LABEL, ['structure']), bedingung: 'Jede Zeile muss genau ' + headers.length + ' Felder haben (Spaltenanzahl der Kopfzeile)' });
-  return rules;
-}
 function analyze(r, snap, headers, records) {
   const total = r.total, V = r.viol, seen = new Set(V.map(v => v.field));
   const labels = headers.filter(h => seen.has(h));
@@ -1576,30 +1472,15 @@ function analyze(r, snap, headers, records) {
   const byType = activeTypes(snap).map(t => ({ type: t, label: TYPES[t].label, n: r.byType[t], shareOfViol: frac(r.byType[t], r.vTotal), recs: recsByType[t].size, recRate: frac(recsByType[t].size, total) }));
   const multi = { one: 0, two: 0, three: 0, max: 0 };
   for (const [, a] of r.recViol) { const k = a.length; if (k === 1) multi.one++; else if (k === 2) multi.two++; else multi.three++; if (k > multi.max) multi.max = k; }
-  const overall = frac(r.bad, total), nb = total ? Math.min(MAX_SEGMENTS, total) : 0, segs = [];
-  for (let i = 0; i < nb; i++) {
-    const a = Math.floor(i * total / nb), b = Math.floor((i + 1) * total / nb) - 1;
-    let bad = 0, vio = 0;
-    for (let ri = a; ri <= b; ri++) { const x = r.recViol.get(ri); if (x) { bad++; vio += x.length; } }
-    const n = b - a + 1, rate = frac(bad, n);
-    segs.push({ from: a, to: b, lineFrom: records[a].line, lineTo: records[b].line, n, bad, vio, rate, hot: overall > 0 && bad >= HOTSPOT_MIN_BAD && rate >= HOTSPOT_FACTOR * overall && binomTail(n, bad, overall) <= HOTSPOT_ALPHA });
-  }
-  const cells = [];
-  for (const row of rows) for (const t of TYPE_ORDER) if (row.counts[t]) cells.push({ label: row.label, type: t, n: row.counts[t] });
-  cells.sort((x, y) => y.n - x.n || TYPE_ORDER.indexOf(x.type) - TYPE_ORDER.indexOf(y.type));
-  const topCols = rows.filter(x => x.idx >= 0).slice().sort((x, y) => y.recs - x.recs || x.idx - y.idx).slice(0, 3);
-  const rules = describeRules(snap, headers, mat);
   const sum = a => a.reduce((x, y) => x + y, 0);
+  /* Kontrollen: Die Zahlen müssen aus verschiedenen Richtungen zusammenpassen */
   const recon = [
-    ['Σ Befunde (Spalte × Befundart) = Kennzahl „Prüfbefunde“', r.vTotal, sum(rows.map(x => x.n))],
-    ['Σ Befunde nach Befundart = Kennzahl „Prüfbefunde“', r.vTotal, sum(byType.map(x => x.n))],
-    ['Σ Befunde je Regel = Kennzahl „Prüfbefunde“', r.vTotal, sum(rules.map(x => x.n))],
-    ['Ohne Auffälligkeiten + auffällig = Geprüfte Datensätze', r.total, r.ok + r.bad],
-    ['Σ auffällige Datensätze je Abschnitt = Kennzahl „Mit Auffälligkeiten“', r.bad, sum(segs.map(x => x.bad))],
-    ['Σ Befunde je Abschnitt = Kennzahl „Prüfbefunde“', r.vTotal, sum(segs.map(x => x.vio))],
-    ['Datensätze mit 1, 2 und ≥ 3 Befunden = Kennzahl „Mit Auffälligkeiten“', r.bad, multi.one + multi.two + multi.three]
-  ].map(([name, expected, actual]) => ({ name, expected, actual, ok: expected === actual }));
-  return { rows, byType, multi, segs, overall, cells, topCols, rules, settings: settingsList(snap), recon, mat, nHot: segs.filter(s => s.hot).length };
+    [r.total, r.ok + r.bad],
+    [r.vTotal, sum(byType.map(x => x.n))],
+    [r.vTotal, sum(rows.map(x => x.n))],
+    [r.bad, multi.one + multi.two + multi.three]
+  ].map(([expected, actual]) => ({ ok: expected === actual }));
+  return { rows, byType, multi, recon, mat };
 }
 
 /* ---------- Anzeige: Auswertungen ---------- */
@@ -1624,23 +1505,15 @@ function renderGroupTab() {
   const m = S.model, r = S.result, root = $('#more-body');
   if (!m) { root.replaceChildren(); return; }
   const maxShare = Math.max(0, ...m.rows.flatMap(x => TYPE_ORDER.map(t => frac(x.counts[t], r.total))));
-  const th = h => h;
-  // 1. nach Befundart
-  const t1 = tbl(['Befundart', 'Anzahl der Befunde', 'Anteil aller Befunde', 'Betroffene Datensätze', 'Anteil betroffener Datensätze'],
-    m.byType.map(x => el('tr', null,
-      el('td', null, el('button', { type: 'button', class: 'linkbtn', title: 'Zeigt unter „Auffällige Datensätze“ nur Befunde der Art „' + x.label + '“.', disabled: !x.n, onclick: () => goFilter(x.type, null) }, x.label)),
-      el('td', { class: 'num' }, fmtN(x.n)), el('td', { class: 'num' }, pct(x.shareOfViol)), el('td', { class: 'num' }, fmtN(x.recs)), el('td', { class: 'num' }, pct(x.recRate)))),
-    el('tr', null, el('td', null, 'Gesamt'), el('td', { class: 'num' }, fmtN(r.vTotal)), el('td', { class: 'num' }, r.vTotal ? pct(1) : pct(0)), el('td', { class: 'num' }, fmtN(r.bad)), el('td', { class: 'num' }, pct(frac(r.bad, r.total)))), 'Befunde nach Befundart');
-  // 2. Spalte × Befundart
-  const head2 = ['Spalte', 'Anzahl der Befunde', 'Betroffene Datensätze'].concat(m.byType.map(x => TYPES[x.type].label), ['Anteil aller Befunde', 'Anteil betroffener Datensätze']);
+  // Spalte × Befundart
+  const head2 = ['Spalte'].concat(m.byType.map(x => TYPES[x.type].label), ['Gesamt']);
   const body2 = m.rows.map(x => el('tr', null,
-    el('td', null, el('button', { type: 'button', class: 'linkbtn', title: 'Zeigt unter „Auffällige Datensätze“ nur Befunde der Spalte „' + x.label + '“.', onclick: () => goFilter(null, x.label) }, x.label)),
-    el('td', { class: 'num' }, fmtN(x.n)), el('td', { class: 'num' }, fmtN(x.recs)),
+    el('td', null, el('button', { type: 'button', class: 'linkbtn', title: 'Zeigt die Befunde der Spalte „' + x.label + '“.', onclick: () => goFilter(null, x.label) }, x.label)),
     m.byType.map(x => x.type).map(t => el('td', { class: 'num hm', style: shade(frac(x.counts[t], r.total), maxShare) },
-      x.counts[t] ? el('button', { type: 'button', class: 'hmbtn', 'data-type': t, 'data-label': x.label, title: x.label + ' × ' + TYPES[t].label + ' · Befunde: ' + fmtN(x.counts[t]) + ' (' + pct(frac(x.counts[t], r.total)) + ' der Datensätze). Klick zeigt die Details.', onclick: () => goFilter(t, x.label) }, fmtN(x.counts[t])) : el('span', { class: 'faint', 'aria-label': '0' }, '–'))),
-    el('td', { class: 'num' }, pct(x.shareOfViol)), el('td', { class: 'num' }, pct(x.recRate))));
-  const foot2 = el('tr', null, el('td', null, 'Gesamt'), el('td', { class: 'num' }, fmtN(r.vTotal)), el('td', { class: 'num' }, fmtN(r.bad)), m.byType.map(x => el('td', { class: 'num' }, fmtN(x.n))), el('td', { class: 'num' }, r.vTotal ? pct(1) : pct(0)), el('td', { class: 'num' }, pct(frac(r.bad, r.total))));
-  const t2 = m.rows.length ? tbl(head2, body2, foot2, 'Befunde nach Spalte und Befundart') : el('div', { class: 'empty' }, 'Keine Prüfbefunde · nichts zu gruppieren.');
+      x.counts[t] ? el('button', { type: 'button', class: 'hmbtn', 'data-type': t, 'data-label': x.label, title: x.label + ' · ' + TYPES[t].label + ': ' + fmtN(x.counts[t]), onclick: () => goFilter(t, x.label) }, fmtN(x.counts[t])) : el('span', { class: 'faint', 'aria-label': '0' }, '–'))),
+    el('td', { class: 'num' }, fmtN(x.n))));
+  const foot2 = el('tr', null, el('td', null, 'Gesamt'), m.byType.map(x => el('td', { class: 'num' }, fmtN(x.n))), el('td', { class: 'num' }, fmtN(r.vTotal)));
+  const t2 = m.rows.length ? tbl(head2, body2, foot2, 'Befunde je Spalte und Art') : el('div', { class: 'empty' }, 'Keine Prüfbefunde.');
   const colsWithout = S.headers.length - m.rows.filter(x => x.idx >= 0).length;
   /* Besonders betroffene Spalten: gemeinsame Skala ab 0, auf den nächsten runden Wert */
   const colItems = m.rows.filter(x => x.idx >= 0).slice().sort((a, b) => b.recRate - a.recRate || a.idx - b.idx);
@@ -1655,24 +1528,12 @@ function renderGroupTab() {
       el('span', { class: 'bval' }, pct(x.recRate) + ' (' + anz(x.recs, 'Datensatz', 'Datensätze') + ')')))),
     axisRow(axis, tick),
     colItems.length > shown.length ? el('div', { class: 'foot' }, 'Weitere Spalten in der Tabelle darunter.') : null) : el('div', { class: 'empty' }, 'Keine Spalten mit Befunden.');
-  /* Erklärt, warum eine Art mehr Befunde als betroffene Datensätze haben kann */
-  const dupPerRec = new Map();
-  for (const v of r.viol) if (v.type === 'duplicate') (dupPerRec.get(v.ri) || dupPerRec.set(v.ri, new Set()).get(v.ri)).add(v.field);
-  const twice = [...dupPerRec.values()].filter(f => f.size > 1);
-  const dupFields = [...new Set(twice.flatMap(f => [...f]))].map(f => f === ROW_LABEL ? 'identische Zeile' : f);
-  const differs = m.byType.some(x => x.n > x.recs);
-  const why = [differs ? 'Ein Datensatz mit mehreren Befunden derselben Art zählt bei „Betroffene Datensätze“ nur einmal.' : '',
-    twice.length ? 'Duplikate: ' + anz(twice.length, 'Datensatz verletzt', 'Datensätze verletzen') + ' mehrere Duplikatregeln zugleich (' + dupFields.join(', ') + ').' : ''].filter(Boolean).join(' ');
+  /* Erklärt, warum es mehr Prüfbefunde als auffällige Datensätze geben kann */
+  const several = m.multi.two + m.multi.three;
   root.replaceChildren(
     section('Besonders betroffene Spalten', chart),
-    section('Prüfbefunde nach Art', t1, why ? el('div', { class: 'foot' }, why) : null),
-    section('Prüfbefunde nach Spalte und Art', t2,
-      el('div', { class: 'foot' }, 'Je dunkler ein Feld, desto mehr Prüfbefunde dieser Art hat die Spalte. Ein Klick auf eine Zahl oder einen Spaltennamen zeigt die Befunde. Aufgeführt sind nur Spalten mit Befunden (' + colsWithout + ' ohne Befund).')),
-    section('Datensätze mit mehreren Auffälligkeiten', el('ul', { class: 'multi' },
-      el('li', null, 'Mit genau 1 Prüfbefund: ' + fmtN(m.multi.one)),
-      el('li', null, 'Mit 2 Prüfbefunden: ' + fmtN(m.multi.two)),
-      el('li', null, 'Mit 3 oder mehr Prüfbefunden: ' + fmtN(m.multi.three)),
-      el('li', null, 'Höchste Zahl je Datensatz: ' + fmtN(m.multi.max)))));
+    section('Befunde je Spalte und Art', t2,
+      el('div', { class: 'foot' }, 'Wählen Sie eine Zahl oder einen Spaltennamen, um die Befunde zu sehen.' + (several ? ' ' + anz(several, 'Datensatz hat', 'Datensätze haben') + ' mehr als einen Prüfbefund.' : ''))));
 }
 
 /* Anforderungen je Spalte, aus dem Stand der letzten Prüfung */
@@ -1698,7 +1559,7 @@ function requirementRows(r, m) {
   if (keys.length && o.keyMode === 'composite') rows.push([keys.join(' + '), 'Kombination eindeutig', sum(keys.join(' + '))]);
   const whole = m.mat.get(ROW_LABEL) || {};
   if (o.rowDup) rows.push(['Gesamte Zeile', 'Keine identischen Zeilen', whole.duplicate || 0]);
-  rows.push(['Dateistruktur', 'Genau ' + r.headers.length + ' Felder je Zeile', whole.structure || 0]);
+  rows.push(['Jede Zeile', 'Genau ' + r.headers.length + ' Felder je Zeile', whole.structure || 0]);
   return rows;
 }
 function renderRulesSection() {
@@ -1718,59 +1579,60 @@ function renderRulesSection() {
   if (cols.some(c => c.key) || o.rowDup) notes.push(o.dupScope === 'all' ? 'Bei Duplikaten zählt jeder betroffene Datensatz, auch das erste Vorkommen.' : 'Bei Duplikaten bleibt das erste Vorkommen gültig.');
   if (o.ci && cols.some(c => c.key)) notes.push('Bei Kennungen wird Groß- und Kleinschreibung nicht beachtet.');
   root.replaceChildren(...[
-    active ? null : el('div', { class: 'msg warn' }, 'Es sind keine Spaltenregeln aktiv. Geprüft wurde nur die Zeilenstruktur. Regeln können unter „Prüfeinstellungen“ festgelegt werden.'),
+    active ? null : el('div', { class: 'msg warn' }, 'Es sind keine Spaltenregeln aktiv. Geprüft wurde nur die Anzahl der Felder je Zeile. Regeln können unter „Prüfeinstellungen“ festgelegt werden.'),
     el('div', { class: 'sect', style: 'margin:0' },
       el('div', { class: 'tablewrap' }, el('table', { class: 'compact', 'aria-label': 'Angewendete Prüfregeln' },
         el('thead', null, el('tr', null, el('th', { scope: 'col' }, 'Spalte'), el('th', { scope: 'col' }, 'Anforderung'), el('th', { scope: 'col', class: 'num' }, 'Befunde'))),
         el('tbody', null, requirementRows(r, m).map(([a, b, n]) => el('tr', null, el('td', null, a), el('td', null, b), el('td', { class: 'num' }, fmtN(n))))))),
       el('div', { class: 'foot' }, notes.join(' ')),
-      el('div', { class: 'foot' }, 'Stand der letzten Prüfung. Änderbar unter „Prüfeinstellungen“; vollständige Definitionen unter „Technische Prüfdetails“.'))
+      el('div', { class: 'foot' }, 'Stand der letzten Prüfung. Änderbar unter „Prüfeinstellungen“.'))
   ].filter(Boolean));
 }
 function renderTechSection() {
   const m = S.model, r = S.result, root = $('#tech-body');
   if (!m) { root.replaceChildren(); return; }
-  const ok = r.fpAfter === S.fp, ru = r.rules;
-  const maxRate = Math.max(0, ...m.segs.map(s => s.rate));
-  const chartC = m.segs.length ? el('div', null,
-    el('div', { class: 'colchart', role: 'img', 'aria-label': 'Anteil auffälliger Datensätze je Abschnitt der Datei; Tabellenansicht darunter' },
-      m.segs.map(s => el('div', { class: 'cw', title: 'Zeilen ' + s.lineFrom + '–' + s.lineTo + ': ' + fmtN(s.bad) + ' von ' + fmtN(s.n) + ' Datensätzen auffällig (' + pct(s.rate) + ')' + (s.hot ? ' · auffälliger Abschnitt' : '') },
-        el('div', { class: 'col' + (s.hot ? ' hot' : ''), style: 'height:' + (maxRate ? s.rate / maxRate * 100 : 0) + '%' })))),
-    el('div', { class: 'axis' }, el('span', null, 'Zeile ' + m.segs[0].lineFrom), el('span', null, 'Skala: 0 % bis ' + pct(maxRate) + ' je Abschnitt'), el('span', null, 'Zeile ' + m.segs[m.segs.length - 1].lineTo)),
-    el('div', { class: 'legend' }, el('span', null, el('i', { class: 'dot', style: 'background:var(--c1)' }), 'Abschnitt'), el('span', null, el('i', { class: 'dot', style: 'background:var(--crit)' }), '▲ auffälliger Abschnitt (Kriterium siehe unten; Gesamtquote ' + pct(m.overall) + ')')),
-    el('details', { class: 'tv' }, el('summary', { class: 'klapp' }, chevron(), 'Tabellenansicht der Abschnitte'),
-      tbl(['Zeilen (Datei)', 'Datensätze', 'Auffällig', 'Anteil auffälliger Datensätze', 'Befunde', 'Auffälliger Abschnitt'], m.segs.map(s => el('tr', null, el('td', null, s.lineFrom + '–' + s.lineTo), el('td', { class: 'num' }, fmtN(s.n)), el('td', { class: 'num' }, fmtN(s.bad)), el('td', { class: 'num' }, pct(s.rate)), el('td', { class: 'num' }, fmtN(s.vio)), el('td', { class: 'num' }, s.hot ? 'ja' : '–'))), null, 'Abschnitte der Datei'))) : el('div', { class: 'empty' }, 'Keine Datensätze.');
-  const hotTxt = m.nHot ? 'Kriterium „auffällig“: ' + HOTSPOT_TEXT + '. Ergebnis: ' + m.nHot + ' auffällige(r) Abschnitt(e): ' + m.segs.filter(s => s.hot).map(s => 'Zeilen ' + s.lineFrom + '–' + s.lineTo + ' (' + pct(s.rate) + ')').join('; ') + '.' : 'Kein Abschnitt erfüllt das Kriterium „auffällig“: ' + HOTSPOT_TEXT + '. Die Fehler sind nach dieser Definition nicht auffällig gehäuft.';
+  const line = (ok, text) => el('li', null, ic(ok ? 'circle-check' : 'circle-x'), el('span', { class: 'sr' }, ok ? 'Stimmt: ' : 'Abweichung: '), text);
+  const parts = m.byType.filter(x => x.n).map(x => x.n), total = parts.reduce((a, n) => a + n, 0);
   root.replaceChildren(
-    section('Kontrollprüfungen',
-      el('ul', { class: 'recon' }, m.recon.map(c => el('li', null, ic(c.ok ? 'circle-check' : 'circle-x'), el('span', { class: 'sr' }, c.ok ? 'Stimmt: ' : 'Abweichung: '), c.name + ': ' + fmtN(c.expected) + (c.ok ? ' = ' : ' ≠ ') + fmtN(c.actual)))),
-      el('p', { class: 'plain', id: 'integrity' }, ic(ok ? 'circle-check' : 'triangle-alert'), (ok ? 'Eingangsdaten unverändert' : 'Eingangsdaten verändert') + ' (Prüfsumme ' + S.fp + ')'),
-      el('div', { class: 'foot' }, 'Diese Kontrollen zeigen, dass die Zahlen zueinander passen und die Eingangsdaten unverändert sind. Sie belegen nicht, dass die Prüfregeln fachlich richtig sind.')),
-    section('Prüfparameter', el('dl', { class: 'gloss' }, m.settings.flatMap(([k, v]) => [el('dt', null, k), el('dd', null, v)])),
-      el('div', { class: 'foot', id: 'res-sub' }, 'Angewendet: ' + ru.req + ' Pflichtfeld(er), ' + ru.key + ' Schlüssel, ' + ru.num + ' Zahlenprüfung(en)' + (ru.fmt ? ', ' + ru.fmt + ' Formatprüfung(en)' : '') + (ru.rowDup ? ', Zeilenduplikate' : '') + ' · Prüfdauer ' + r.ms + ' ms')),
-    section('Vollständige Regeldefinitionen',
-      tbl(['Regeltyp', 'Spalte', 'Bedingung', 'Befunde', 'Anteil betroffener Datensätze'], m.rules.map(x => el('tr', null, el('td', null, x.typ), el('td', null, x.spalte), el('td', { class: 'wrap' }, x.bedingung), el('td', { class: 'num' }, fmtN(x.n)), el('td', { class: 'num' }, pct(frac(x.n, r.total))))), null, 'Vollständige Regeldefinitionen')),
-    section('Verteilung über die Datei', el('p', { class: 'plain' }, 'Anteil auffälliger Datensätze je Abschnitt in Dateireihenfolge. Aussagekräftig ist das nur, wenn die Reihenfolge fachlich etwas bedeutet, zum Beispiel eine zeitliche Sortierung.'), chartC, el('div', { class: 'foot' }, hotTxt)),
-    section('Begriffe', el('dl', { class: 'gloss' }, GLOSSARY.flatMap(([t, d]) => [el('dt', null, t), el('dd', null, d)]))));
+    el('ul', { class: 'recon' },
+      line(r.ok + r.bad === r.total, 'Datensätze ohne und mit Auffälligkeiten ergeben zusammen alle: ' + fmtN(r.ok) + ' + ' + fmtN(r.bad) + ' = ' + fmtN(r.total)),
+      parts.length > 1 ? line(total === r.vTotal, 'Die Befunde je Art ergeben zusammen alle Prüfbefunde: ' + parts.map(fmtN).join(' + ') + ' = ' + fmtN(r.vTotal)) : null,
+      line(r.fpAfter === S.fp, r.fpAfter === S.fp ? 'Ihre Daten wurden bei der Prüfung nicht verändert.' : 'Die Daten wurden bei der Prüfung verändert.')),
+    el('div', { class: 'foot' }, 'Die Kontrolle zeigt, dass die Zahlen zueinander passen. Ob die Prüfregeln fachlich passen, entscheiden Sie.'));
 }
 function renderExtras() {
   S.model = S.result ? analyze(S.result, S.result.snap, S.result.headers, S.records) : null;
   renderGroupTab(); renderRulesSection(); renderTechSection();
-  applyHelp();
 }
 
 /* ---------- Hilfe-Karte ---------- */
 function renderHelpCard() {
-  const groups = [...new Set(HELP_ITEMS.map(x => x[0]))];
+  const steps = [
+    ['Daten auswählen', 'Ein Beispiel ist bereits geladen. Sie können auch eine eigene CSV-Datei öffnen.'],
+    ['Regeln festlegen', 'Unter „Prüfeinstellungen“ bestimmen Sie, was geprüft wird.'],
+    ['Ergebnis ansehen', '„Auffällige Datensätze anzeigen“ listet jede Abweichung mit Zeile und Spalte.']
+  ];
   $('#help-body').replaceChildren(
-    ...groups.map(g => el('div', { class: 'sect' }, el('h3', null, g), el('dl', { class: 'gloss' }, HELP_ITEMS.filter(x => x[0] === g).flatMap(([, , label, text]) => [el('dt', null, label), el('dd', null, text)])))),
-    el('div', { class: 'sect' }, el('h3', null, 'Regeln je Spalte (Tabelle unter „Prüfeinstellungen“)'), el('dl', { class: 'gloss' }, [['Pflichtfeld', RULE_HELP.required], ['Eindeutig', RULE_HELP.key], ['Zahlenprüfung', RULE_HELP.numeric], ['E-Mail-Format', RULE_HELP.email], ['Datum', RULE_HELP.date], ['Minimum / Maximum', RULE_HELP.min + ' ' + RULE_HELP.max], ['einschl.', RULE_HELP.minIncl + ' ' + RULE_HELP.maxIncl]].flatMap(([a, b]) => [el('dt', null, a), el('dd', null, b)]))),
+    el('div', { class: 'sect' }, el('h3', null, 'So funktioniert die Prüfung'), el('ol', { class: 'steps' }, steps.map(([a, b]) => el('li', null, el('b', null, a + ': '), b)))),
     el('div', { class: 'sect' }, el('h3', null, 'Begriffe'), el('dl', { class: 'gloss' }, GLOSSARY.flatMap(([t, d]) => [el('dt', null, t), el('dd', null, d)]))));
+}
+
+/* ---------- Hinweis bei breiten Tabellen ---------- */
+function swipeHints() {
+  for (const w of document.querySelectorAll('.tablewrap')) {
+    let h = w.nextElementSibling;
+    if (!h || !h.classList.contains('swipe')) { h = el('p', { class: 'swipe', hidden: true }, 'Weitere Spalten: seitlich verschieben.'); w.after(h); }
+    const over = w.clientWidth > 0 && w.scrollWidth > w.clientWidth + 1;
+    if (h.hidden === over) h.hidden = !over;
+    if (over) w.setAttribute('tabindex', '0'); else w.removeAttribute('tabindex');
+  }
 }
 
 /* ---------- Verdrahtung der Erweiterungen ---------- */
 function initExtras() {
-  renderHelpCard(); applyHelp();
+  renderHelpCard();
+  let frame;
+  new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(swipeHints); }).observe($('#inhalt'));
 }
 init();
 initExtras();
