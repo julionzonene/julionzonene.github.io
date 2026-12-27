@@ -50,7 +50,7 @@ SOFTWARE.
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LdkshKtc9KJ5cpg5v1eWfLWwSAp2xRCeQMhL+WAQhSA='; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eKEVwGdWjDKdgv7NqgihKJ6WutpvA0Yx7Ltz1eUJ9ww='; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'">
 <title>Datenqualitätsprüfung | Julio Nzonene</title>
 <meta name="description" content="Prüft Datenlisten regelbasiert auf fehlende, doppelte und ungültige Werte. Die Verarbeitung erfolgt lokal im Browser.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142b49'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23fff'%3EJN%3C/text%3E%3C/svg%3E">
@@ -60,12 +60,10 @@ SOFTWARE.
 :root{
   color-scheme: light;
   --bg:#ffffff; --surface:#ffffff; --ink:#000000; --ink2:#000000; --line:#d8dee8; --line2:#f4f6f9;
-  --accent:#142b49; --accent-ink:#ffffff; --accent-soft:#e6edf7; --feld:#6b7586;
+  --accent:#142b49; --accent-ink:#ffffff; --feld:#6b7586;
   /* Status und Warnung: Farbtöne des Systems */
   --good:#2f7f42; --crit:#a50e1c; --warn:#a9660d;
-  --good-bg:#e6f4e9; --crit-bg:#fdecec; --cell-bad:rgba(165,14,28,.10);
-  /* Befundarten: unverändert */
-  --c1:#257de0; --c2:#f47230; --c3:#00b894; --c5:#ee7fac; --c7:#6a4ce2;
+  --crit-bg:#fdecec; --cell-bad:rgba(165,14,28,.10);
   --schrift:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
   --schrift-titel:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
 }
@@ -98,10 +96,9 @@ main{max-width:1280px;margin:0 auto;padding:16px 24px 48px;display:grid;grid-tem
 main>*{min-width:0}
 /* lange Spaltennamen aus eigenen Dateien umbrechen statt die Seite zu verbreitern */
 main{overflow-wrap:break-word}
-.filters label.inl{min-width:0;max-width:100%}
 .card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:6px}
 .card>header{display:flex;align-items:center;gap:8px 16px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.card>header h2,summary.kopfzeile{margin:0;font:700 17px/1.3 var(--schrift-titel)}
+.card>header h2{margin:0;font:700 17px/1.3 var(--schrift-titel)}
 .card>header .sub{font-size:13px}
 .card>header .right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 summary{cursor:pointer;min-height:24px}
@@ -109,11 +106,8 @@ summary{cursor:pointer;min-height:24px}
 summary.klapp{display:flex;align-items:center;gap:8px;list-style:none}
 summary.klapp::-webkit-details-marker{display:none}
 details[open]>summary .chev{transform:rotate(180deg)}
-summary.kopfzeile:focus-visible{outline-offset:-2px;border-radius:6px}
-summary.kopfzeile{padding:14px 16px}
-details[open]>summary.kopfzeile{border-bottom:1px solid var(--line)}
 .body{padding:16px}
-#card-res,#card-rules{scroll-margin:16px}
+#card-res,#card-list,#card-rules{scroll-margin:16px}
 
 /* Über das Projekt: in beiden Anwendungen gleich */
 .about{background:var(--surface);border:1px solid var(--line);border-radius:6px}
@@ -138,16 +132,9 @@ details[open]>summary.kopfzeile{border-bottom:1px solid var(--line)}
 .btn.sm{min-height:32px;padding:4px 12px}
 select,input[type=text],input[type=search]{min-height:36px;min-width:0;max-width:100%;border:1px solid var(--feld);border-radius:4px;background:var(--surface);padding:4px 10px}
 input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
-label.inl{display:inline-flex;align-items:center;gap:8px;min-height:24px}
 
-/* Datenauswahl */
 .foot{font-size:13px;margin-top:8px}
-.source-card .body{padding-top:8px}.source-card .body>.foot:first-child{margin-top:0}
-.file-requirements summary{font-size:13px;font-weight:600;width:fit-content}.reqs{margin:8px 0;padding-left:16px;font-size:13px}.reqs li{margin:4px 0}
-#data-info{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
-#data-info summary{font-weight:600}
-.meta{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;margin:12px 0 8px}
-.meta b{font-weight:700}
+.plain{margin:0;font-size:13px}
 
 /* Meldungen */
 .msg{margin:12px 0 0;padding:12px 16px;border:1px solid var(--accent);border-left-width:4px;border-radius:4px;background:var(--line2)}
@@ -178,35 +165,25 @@ label.inl{display:inline-flex;align-items:center;gap:8px;min-height:24px}
 /* Ergebnisbereich */
 .summary-text{margin:0 0 4px;font-size:16px;font-weight:600}
 .findings{margin-top:20px}
-.findings h3,#sec-records h3{margin:0 0 8px;font-size:14px}
-.findings .foot{margin-top:8px}
-#res-alert{margin:0 0 12px}
+.findings h3{margin:0 0 12px;font-size:14px}
 .level2{margin-top:16px}
-#sec-records{margin-top:16px}
 .fold{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
 .fold>summary{font-weight:700}
-.fold>div{margin-top:16px}
-.filterbox{margin:0 0 12px}.filterbox>summary{font-weight:600;width:fit-content;max-width:100%}
-.filterbox[open]>summary{margin-bottom:12px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center}
-.chips .lab{font-size:13px;font-weight:600}
-.chip{display:inline-flex;align-items:center;gap:8px;min-height:32px;border:1px solid var(--feld);border-radius:99px;background:var(--surface);padding:4px 12px;font-weight:600;cursor:pointer}
-.chip b{font-variant-numeric:tabular-nums}
-.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
-.chip:disabled{border-style:dashed;background:var(--line2);cursor:default}
-.seg-ctl{display:inline-flex;flex-wrap:wrap;border:1px solid var(--accent);border-radius:4px;overflow:hidden}
-.seg-ctl button{min-height:34px;border:0;background:var(--surface);padding:6px 12px;font-weight:600;cursor:pointer}
-.seg-ctl button{flex:1 1 auto}
-.seg-ctl button+button{border-left:1px solid var(--accent)}
-.seg-ctl button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
-.seg-ctl button:focus-visible{outline-offset:-3px}
-.seg-ctl button[aria-pressed=true]:focus-visible{outline-color:var(--accent-ink)}
-.filters{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.filters .grow{flex:1;min-width:180px}
-.filters .grow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.filters input[type=search]{flex:1;width:auto;min-width:160px}
-.pager{display:flex;gap:8px 12px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.pager .sp{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fold>div{margin-top:12px}
+/* Balken je Art mit kurzer Regel, aufgebaut wie in der Serviceprozessanalyse */
+.type-bars{display:grid;gap:16px;margin:0;padding:0;list-style:none}
+.bar-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px}
+.bar-head .linkbtn,.count{font-weight:700}
+.count{font-variant-numeric:tabular-nums}
+.btrack{display:block;height:12px;margin:4px 0;overflow:hidden;background:var(--crit-bg);border-radius:4px}
+.bfill{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--crit)}
+@media (max-width:640px){.bar-head{flex-direction:column;align-items:flex-start}}
+.filters{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:flex-end}
+.filters .field{display:grid;gap:4px;flex:1 1 12rem;min-width:0;font-weight:600}
+.filters .field>*{width:100%;font-weight:400}
+.filters .field>span{font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:8px}
+.pager span{font-size:13px;text-align:center}
 .empty{padding:32px 16px;text-align:center}
 
 /* Tabellen: eigene Daten können viele Spalten haben, deshalb scrollt die Tabelle in ihrem Rahmen */
@@ -220,14 +197,11 @@ tfoot td{font-weight:700;border-top:1px solid var(--accent);border-bottom:0}
 td.num,th.num,td.ln{text-align:right;font-variant-numeric:tabular-nums}
 td.cell{max-width:260px;overflow:hidden;text-overflow:ellipsis}
 td.cell.bad{background:var(--cell-bad);box-shadow:inset 3px 0 0 var(--crit)}
-td.wrap{white-space:normal;min-width:240px}
-#res-table td.cell{max-width:320px;white-space:normal;overflow-wrap:break-word;overflow:visible}
 table.compact td{white-space:normal}
 #res-table.compact td.cell{max-width:none;min-width:0;overflow-wrap:anywhere}
 #res-table.compact td:not(.cell){overflow-wrap:break-word;hyphens:auto}
-.sect thead th,table.compact thead th{white-space:normal;vertical-align:bottom}
+table.compact thead th{white-space:normal;vertical-align:bottom}
 table.compact th.num:first-child,table.compact td.ln{width:1%}
-table[aria-label="Vollständige Regeldefinitionen"] th:nth-child(-n+3){text-align:left}
 .rowbtn{min-width:32px;min-height:28px;border:1px solid var(--feld);border-radius:4px;background:var(--surface);font-variant-numeric:tabular-nums;cursor:pointer}
 .rowbtn[aria-expanded=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 tr.record td,tr.record:hover td{background:var(--line2);white-space:normal}
@@ -235,14 +209,8 @@ tr.record td,tr.record:hover td{background:var(--line2);white-space:normal}
 .record dt{font-weight:700}.record dd{margin:0}.record dd.bad{box-shadow:inset 3px 0 0 var(--crit);padding-left:8px}
 .record p{margin:8px 0 4px}
 .faint{font-style:italic}
-.tag{max-width:100%;display:inline-flex;align-items:center;gap:6px;margin:0 4px 4px 0;padding:1px 8px;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:13px}
 .linkbtn{min-width:24px;min-height:24px;border:0;background:none;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
 .linkbtn:disabled{cursor:default;text-decoration:none}
-td.hm{padding:0}td.hm .hmbtn{display:block;width:100%;border:0;background:none;padding:6px 12px;cursor:pointer;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-td.hm .hmbtn{text-decoration:underline;text-underline-offset:3px}
-td.hm .hmbtn:hover,td.hm .hmbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-td.hm .faint{display:block;padding:6px 12px;font-style:normal}
-
 /* Prüfeinstellungen */
 .settings h3{margin:24px 0 4px;font-size:14px}
 .settings p{margin:0 0 8px}
@@ -253,67 +221,26 @@ td.hm .faint{display:block;padding:6px 12px;font-style:normal}
 .rules th.c,.rules td.c{text-align:center;width:1%}
 .rules input[type=checkbox]{width:22px;height:22px}
 .hit{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:32px;cursor:pointer}
-#rules-table,#ranges-table,#profile-table,#format-table{max-width:760px}
-#profile-table th,#profile-table td{white-space:normal}
+#rules-table,#ranges-table{max-width:760px}
 .rules input.mm{display:block;width:100%;max-width:160px;min-width:0;min-height:36px}
-.rules .incl{gap:6px;margin-top:2px;font-size:13px}
-.rules .incl input{width:18px;height:18px}
 #res-suspect,#res-stale,#res-format{margin:0 0 12px}
 .rules input.negative{border:2px dashed var(--ink,#000)}
 .rules input.invalid{border:2px solid var(--crit);background:var(--crit-bg)}
 .fold>summary .chev{margin:0}
-.settings .fold>div{margin-top:12px}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;align-items:start}
-.opts fieldset{display:flex;flex-direction:column;gap:8px;min-width:0;margin:0;padding:12px 16px 16px;border:1px solid var(--line);border-radius:6px}
-.opts legend{font-weight:700;padding:0 4px}
-.opt{display:flex;flex-direction:column;gap:4px}
+.opt{display:flex;flex-direction:column;gap:4px;max-width:20rem;margin-top:16px}
 .opt>span{font-weight:600}
-.opts .hint{font-size:13px;margin:0}
-.opts input:disabled{background:var(--line2);border-style:dashed}
-.actions{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);background:var(--surface)}
-.actions .primary{margin-left:auto}
+.actions{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:16px}
 .rule-status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
-.many .actions{position:sticky;bottom:0;padding-bottom:12px;z-index:3}
-.many input,.many summary{scroll-margin-bottom:140px}
-@media (max-width:600px){.rules th,.rules td{padding:6px 4px;font-size:13px}.rules .hit{min-width:32px}.actions .btn{width:100%}.many .actions{position:static}}
+@media (max-width:600px){.rules th,.rules td{padding:6px 4px;font-size:13px}.rules .hit{min-width:32px}.actions .btn{width:100%}}
 @media (max-width:360px){.rules th,.rules td{padding:6px 2px;font-size:12px}.rules tbody th,.rules thead th:first-child{padding-left:6px;overflow-wrap:anywhere}}
 
-/* Auswertungen und Hilfe */
-.sect{margin:0 0 24px}.sect h3{margin:0 0 8px;font-size:14px}
-.plain{margin:0}
+/* Symbole und Hinweis bei breiten Tabellen */
 .icon{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.icon-16{width:16px;height:16px}.icon-24{width:24px;height:24px}
-#integrity .icon,.recon .icon{margin-right:4px}
-#integrity{margin:4px 0}
-#rules-table th,#format-table th{overflow-wrap:normal;word-break:normal}.steps{margin:0;padding-left:20px}.steps li{margin:4px 0}.swipe{margin:4px 0 0;font-size:13px}.recon{margin:0;padding:0;list-style:none}.recon li{margin:4px 0}
-.gloss{display:grid;grid-template-columns:minmax(150px,max-content) 1fr;gap:6px 16px;margin:0}.gloss dt{font-weight:700}.gloss dd{margin:0}
-@media (max-width:700px){.gloss{grid-template-columns:1fr}}
-.bars{display:grid;gap:8px}.brow{display:grid;grid-template-columns:minmax(90px,220px) minmax(60px,1fr) minmax(130px,auto);gap:12px;align-items:center}
-.blabel{overflow-wrap:anywhere}.btrack{display:block;height:14px;overflow:hidden;background:var(--line2);border-radius:4px}
-.bfill{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--accent)}.bval{font-variant-numeric:tabular-nums}
-.scale{display:grid;grid-template-columns:minmax(90px,220px) minmax(60px,1fr) 190px;gap:12px;font-size:13px;margin-top:4px}
-.ticks{position:relative;height:24px;border-top:1px solid var(--feld)}
-.ticks span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
-.ticks span::before{content:"";position:absolute;left:50%;top:-4px;height:4px;border-left:1px solid var(--feld)}
-.ticks span:first-child{transform:none}.ticks span:first-child::before{left:0}
-.ticks span:last-child{transform:translateX(-100%)}.ticks span:last-child::before{left:auto;right:0}
-.bars .brow{grid-template-columns:minmax(90px,220px) minmax(60px,1fr) 190px}
-.counts .brow,.counts .scale{grid-template-columns:minmax(90px,220px) minmax(60px,1fr) minmax(56px,max-content)}
-.caption{margin:-4px 0 8px;font-size:13px}
-#tech-body .sect{margin:0;padding:16px 0}#tech-body .sect+.sect{border-top:1px solid var(--line)}
-@media (max-width:600px){.bars .brow,.counts .brow{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}.btrack{grid-column:1/-1;grid-row:2}.scale,.counts .scale{grid-template-columns:1fr}.scale>span:not(:nth-child(2)){display:none}
-  table.compact th,table.compact td{padding:6px;font-size:13px}}
+#rules-table th{overflow-wrap:normal;word-break:normal}.swipe{margin:4px 0 0;font-size:13px}
+@media (max-width:600px){table.compact th,table.compact td{padding:6px;font-size:13px}}
 @media (max-width:360px){table.compact th,table.compact td{padding:6px 2px}table.compact td.ln{padding-left:4px}}
-@media (max-width:480px){.brow{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}.btrack{grid-column:1/-1;grid-row:2}}
-.axis{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;margin:4px 0 8px}
 
-/* Breit: Zurück-Link in der Titelzeile, Hinweise und Aufklapper nebeneinander */
-.source-card .body{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px}
-.source-card .body>*{margin:0;min-width:0}
-.source-card .body>.foot{flex-basis:100%}
-.source-card .body>.msg{flex-basis:100%;order:1}
-.source-card .body>details{order:2;margin-top:4px}
-.source-card .body>details[open]{flex-basis:100%}
-#data-info{border-top:0;padding-top:0}
+/* Breit: Zurück-Link in der Titelzeile */
 @media (min-width:901px){
   .top-in{position:relative;padding-block:12px}
   .back{position:absolute;left:24px;top:12px}
@@ -346,7 +273,7 @@ td.hm .faint{display:block;padding:6px 12px;font-style:normal}
     </div>
     <p class="subtitle">Datenlisten automatisch prüfen</p>
     <p class="desc">Fehlende, doppelte und ungültige Werte in Listen und Tabellen frühzeitig erkennen.</p>
-    <p class="note">Ein Beispiel mit fiktiven Daten wird automatisch geprüft. Alternativ können Sie eine eigene Datei auswählen.</p>
+    <p class="note">Ein Beispiel mit fiktiven Daten wird automatisch geprüft. Weiter unten können Sie eine eigene Datei prüfen.</p>
   </div>
 </header>
 
@@ -371,42 +298,13 @@ td.hm .faint{display:block;padding:6px 12px;font-style:normal}
       <p>Das Beispiel enthält frei erfundene Daten. Die Anwendung wurde noch nicht in einem Unternehmen eingesetzt.</p>
     </div>
   </details>
-  <section class="card source-card" aria-labelledby="h1">
-    <header><h2 id="h1">Daten auswählen</h2>
-      <div class="right">
-        <button class="btn primary" id="pick-file" type="button">Eigene Datei auswählen</button><input id="csv-file" type="file" aria-label="CSV-Datei auswählen" accept=".csv,text/csv" class="sr" tabindex="-1">
-        <button class="btn" id="btn-test" type="button">Beispiel wiederherstellen</button>
-      </div>
-    </header>
-    <div class="body">
-      <p class="foot">Die Daten werden ausschließlich lokal im Browser verarbeitet. Bitte verwenden Sie nur fiktive oder ausdrücklich freigegebene, nicht vertrauliche Daten.</p>
-      <details class="file-requirements"><summary class="klapp"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>Dateianforderungen</summary><ul class="reqs">
-        <li>Dateiformat: CSV mit Spaltenüberschriften</li>
-        <li>Maximale Dateigröße: 10 MB</li>
-        <li>Maximale Datenzeilen: 50.000</li>
-        <li>Maximale Spalten: 100</li>
-        <li>Ein Datensatz pro Zeile</li>
-        <li>Höchstens 1.000 Zeichen je Feld und 200.000 Prüfbefunde je Prüfung</li>
-        <li>In Spalten mit dem Namen „ID“ oder der Endung „_id“ darf zunächst kein Wert doppelt vorkommen (änderbar unter „Prüfeinstellungen“)</li>
-      </ul></details>
-      <div class="msg err" id="msg-err" role="alert" hidden></div>
-      <div class="msg warn" id="msg-warn" role="status" hidden></div>
-      <div class="msg" id="msg-busy" role="status" hidden></div>
-      <details id="data-info" hidden>
-        <summary class="klapp"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg><span id="data-summary">Datenvorschau</span></summary>
-        <div class="meta"><span><span class="k">Quelle:</span> <b id="i-name"></b></span><span><span class="k">Datensätze:</span> <b id="i-rows"></b></span><span><span class="k">Spalten:</span> <b id="i-cols"></b></span><span><span class="k">Kodierung:</span> <b id="i-enc"></b></span></div>
-        <div class="tablewrap"><table id="preview" aria-label="Vorschau der ersten Datensätze"></table></div>
-        <div class="foot">Die ersten fünf Datensätze. Die Eingabedaten bleiben unverändert.</div>
-      </details>
-    </div>
-  </section>
-
-  <!-- 3 ERGEBNIS -->
+  <!-- 1 ERGEBNIS -->
   <section class="card" aria-labelledby="h3" id="card-res" hidden>
     <header><h2 id="h3" tabindex="-1">Ergebnis der Prüfung</h2><span class="sub" id="result-source"></span></header>
     <div class="body">
-      <div id="res-empty" class="empty">Noch keine Prüfung durchgeführt. Regeln festlegen und „Prüfung starten“ wählen.</div>
-      <div id="res-body" hidden><div class="msg err" id="res-alert" role="alert" hidden></div>
+      <div class="msg warn" id="msg-warn" role="status" hidden></div>
+      <div id="res-empty" class="empty" hidden></div>
+      <div id="res-body" hidden>
         <div class="msg warn" id="res-stale" role="status" hidden></div>
         <div class="msg warn" id="res-suspect" hidden></div>
         <div class="msg warn" id="res-format" role="status" hidden></div>
@@ -414,118 +312,76 @@ td.hm .faint{display:block;padding:6px 12px;font-style:normal}
         <div class="kpis" id="kpis" aria-live="polite"></div>
         <div id="bar-wrap"></div>
         <p class="summary-text" id="summary-text"></p>
-        <p class="foot" id="res-note"></p>
         <div class="findings" id="findings"></div>
-        <div class="level2"><button class="btn primary" id="btn-records" type="button" aria-expanded="false" aria-controls="sec-records">Auffällige Datensätze anzeigen</button></div>
-
-        <div id="sec-records" hidden>
-        <h3 id="rec-title" tabindex="-1">Auffällige Datensätze</h3>
-        <div class="filters">
-          <div class="seg-ctl" role="group" aria-label="Ansicht">
-            <button type="button" id="v-vio" aria-pressed="true">Einzelne Prüfbefunde</button>
-            <button type="button" id="v-rec" aria-pressed="false">Vollständige Datensätze</button>
-          </div>
-        </div>
-        <details class="filterbox" id="filterbox"><summary class="klapp"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg><span id="filter-label">Filtern und suchen</span></summary>
-        <div class="chips" id="chips"></div>
-        <div class="filters">
-          <label class="inl"><span>Spalte</span>
-            <select id="f-field" aria-label="Nach Spalte filtern"></select></label>
-          <div class="grow"><label for="f-q">Suche</label><input type="search" id="f-q" placeholder="Suchbegriff" aria-label="Suche"></div>
-          <button class="btn sm" id="f-reset" type="button">Filter zurücksetzen</button>
-        </div>
-        </details>
-        <p class="foot" id="view-note"></p>
-        <div class="tablewrap"><table id="res-table"></table></div>
-        <div class="pager">
-          <span id="pg-info" role="status"></span>
-          <div class="sp">
-            <label class="inl">Zeilen/Seite
-              <select id="pg-size"><option selected>25</option><option>50</option><option>100</option><option>250</option></select></label>
-            <button class="btn sm" id="pg-prev" type="button">‹ Zurück</button>
-            <span id="pg-num"></span>
-            <button class="btn sm" id="pg-next" type="button">Weiter ›</button>
-          </div>
-        </div>
-        <div class="foot">Die Zeilennummer bezieht sich auf die Originaldatei. Zeile 1 enthält die Spaltenüberschriften.</div>
-        </div>
-
-        <details class="fold" id="sec-more"><summary class="klapp" id="sum-more"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>Weitere Auswertungen</summary><div id="more-body"></div></details>
-        <details class="fold" id="sec-rules"><summary class="klapp" id="sum-rules"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>Angewendete Prüfregeln</summary><div id="rules-body"></div></details>
-        <details class="fold" id="sec-tech"><summary class="klapp" id="sum-tech"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>Kontrolle der Zahlen</summary><div id="tech-body"></div></details>
+        <p class="foot" id="res-note"></p>
+        <div class="level2"><button class="btn primary" id="btn-records" type="button">Auffällige Datensätze anzeigen</button></div>
       </div>
     </div>
   </section>
-  <!-- 2 REGELN -->
-  <details class="card" id="card-rules" hidden><summary class="kopfzeile klapp" id="h2"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>Prüfeinstellungen</summary>
-    <div class="body settings" id="rules-body-box">
-      <div class="lead"><p>Legen Sie fest, welche Anforderungen Ihre Daten erfüllen müssen.</p><p id="rule-count"></p></div>
-      <div class="msg warn" id="suggest-note" hidden>Die vorgeschlagenen Prüfregeln basieren auf den Eigenschaften Ihrer Daten. Bitte prüfen Sie, ob diese Ihren fachlichen Anforderungen entsprechen. Bei vorgeschlagenen Zahlenspalten ist 0 als Minimum eingetragen; sind negative Werte erlaubt (etwa Gutschriften), passen Sie es an.</div>
 
-      <h3>Prüfregeln festlegen</h3>
-      <dl class="kinds">
-        <div><dt>Pflichtfeld:</dt> <dd>Ein Wert muss vorhanden sein.</dd></div>
-        <div><dt>Eindeutig:</dt> <dd id="key-explain"></dd></div>
-        <div><dt>Zahlenprüfung:</dt> <dd>Vorhandene Werte müssen gültige Zahlen sein.</dd></div>
-      </dl>
-      <div class="tablewrap" style="max-width:760px"><table class="rules" id="rules-table" aria-label="Prüfregeln je Spalte"></table></div>
-
-      <div id="ranges">
-        <h3>Zulässige Wertebereiche</h3>
-        <p>Optional können Sie für Zahlenwerte eine Unter- und Obergrenze festlegen. Mit „einschl.“ ist der Grenzwert selbst gültig.</p>
-        <div class="tablewrap" style="max-width:760px"><table class="rules" id="ranges-table" aria-label="Zulässige Wertebereiche"></table></div>
-        <div class="msg warn" id="neg-note" role="status" hidden></div>
-        <div class="msg warn" id="share-note" role="status" hidden></div>
-        <div class="msg warn" id="suspect-note" role="status" hidden></div>
-        <div class="msg err" id="rule-err" role="alert" hidden></div>
+  <!-- 2 AUFFÄLLIGE DATENSÄTZE -->
+  <section class="card" id="card-list" aria-labelledby="rec-title" hidden>
+    <header><h2 id="rec-title" tabindex="-1">Auffällige Datensätze</h2></header>
+    <div class="body">
+      <div class="filters">
+        <label class="field"><span>Art der Auffälligkeit</span><select id="f-type"></select></label>
+        <label class="field"><span>Spalte</span><select id="f-field"></select></label>
+        <label class="field"><span>Suche</span><input type="search" id="f-q" placeholder="Suchbegriff"></label>
+        <button class="btn" id="f-reset" type="button">Filter zurücksetzen</button>
       </div>
+      <p class="foot">Die Zeilennummer bezieht sich auf die Datei. Wählen Sie eine Nummer, um den ganzen Datensatz zu sehen.</p>
+      <div class="tablewrap"><table id="res-table" class="compact" aria-label="Prüfbefunde"></table></div>
+      <div class="pager">
+        <button class="btn sm" id="pg-prev" type="button">Zurück</button>
+        <span id="pg-info" role="status"></span>
+        <button class="btn sm" id="pg-next" type="button">Weiter</button>
+      </div>
+    </div>
+  </section>
 
-      <details class="fold" id="sec-format"><summary class="klapp"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>E-Mail- und Datumsformat</summary><div>
-        <p>Optional: Vorhandene Werte müssen eine gültig aufgebaute E-Mail-Adresse oder ein existierendes Datum (TT.MM.JJJJ oder JJJJ-MM-TT) sein.</p>
-        <div class="tablewrap" style="max-width:760px"><table class="rules" id="format-table" aria-label="Formatprüfungen je Spalte"></table></div>
-      </div></details>
+  <!-- 3 SELBST TESTEN -->
+  <section class="card" aria-labelledby="h1">
+    <header><h2 id="h1">Selbst testen</h2>
+      <div class="right">
+        <button class="btn primary" id="pick-file" type="button">Eigene Datei auswählen</button><input id="csv-file" type="file" aria-label="CSV-Datei auswählen" accept=".csv,text/csv" class="sr" tabindex="-1">
+        <button class="btn" id="btn-test" type="button">Beispiel wiederherstellen</button>
+      </div>
+    </header>
+    <div class="body">
+      <p class="plain">CSV-Datei mit Spaltenüberschriften, höchstens 10 MB. Die Datei bleibt in Ihrem Browser. Bitte verwenden Sie nur fiktive oder freigegebene Daten.</p>
+      <div class="msg err" id="msg-err" role="alert" hidden></div>
+      <div class="msg" id="msg-busy" role="status" hidden></div>
+      <details class="fold" id="card-rules" hidden><summary class="klapp" id="h2"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>Prüfeinstellungen</summary>
+        <div class="settings" id="rules-body-box">
+          <div class="lead"><p>Änderungen werden sofort geprüft.</p><p id="rule-count"></p></div>
+          <div class="msg warn" id="suggest-note" hidden>Die vorgeschlagenen Prüfregeln basieren auf den Eigenschaften Ihrer Daten. Bitte prüfen Sie, ob diese Ihren fachlichen Anforderungen entsprechen. Bei vorgeschlagenen Zahlenspalten ist 0 als Minimum eingetragen; sind negative Werte erlaubt (etwa Gutschriften), passen Sie es an.</div>
+          <dl class="kinds">
+            <div><dt>Pflichtfeld:</dt> <dd>Ein Wert muss vorhanden sein.</dd></div>
+            <div><dt>Eindeutig:</dt> <dd>Kein Wert darf doppelt vorkommen oder fehlen.</dd></div>
+            <div><dt>Zahlenprüfung:</dt> <dd>Der Wert muss eine Zahl sein.</dd></div>
+          </dl>
+          <p class="plain">Doppelte Zeilen und die Anzahl der Felder je Zeile werden immer geprüft.</p>
+          <div class="tablewrap" style="max-width:760px"><table class="rules" id="rules-table" aria-label="Prüfregeln je Spalte"></table></div>
 
-      <details class="fold" id="sec-profile"><summary class="klapp"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>Spaltenübersicht</summary><div>
-        <p>Zeigt die Eigenschaften der vorhandenen Daten und unterstützt Sie bei der Auswahl geeigneter Prüfregeln. Die Anforderungen an die Daten legen Sie oben fest.</p>
-        <div class="tablewrap" style="max-width:760px"><table class="rules" id="profile-table" aria-label="Spaltenübersicht"></table></div>
-        <div class="foot">Ausgefüllt: Anteil aller Datensätze mit Wert. Leere Felder und Platzhalter zählen als fehlend. Davon Zahlen: Anteil der ausgefüllten Werte, die eine Zahl sind.</div>
-      </div></details>
+          <div id="ranges">
+            <h3>Grenzwerte</h3>
+            <p>Der Grenzwert selbst ist noch gültig. Ein leeres Feld bedeutet: keine Grenze.</p>
+            <div class="tablewrap" style="max-width:760px"><table class="rules" id="ranges-table" aria-label="Grenzwerte"></table></div>
+            <div class="msg warn" id="neg-note" role="status" hidden></div>
+            <div class="msg warn" id="share-note" role="status" hidden></div>
+            <div class="msg warn" id="suspect-note" role="status" hidden></div>
+            <div class="msg err" id="rule-err" role="alert" hidden></div>
+          </div>
 
-      <details class="fold" id="sec-options"><summary class="klapp"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>Weitere Einstellungen</summary><div class="opts">
-        <fieldset><legend>Doppelte Werte</legend>
-          <label class="opt"><span>Eindeutigkeit prüfen</span>
-            <select id="o-keymode"><option value="single">Jede Spalte einzeln</option><option value="composite">Spalten gemeinsam</option></select></label>
-          <label class="opt"><span>Bei Doppelten markieren</span>
-            <select id="o-scope"><option value="all">Alle Vorkommen</option><option value="repeat">Nur Wiederholungen</option></select></label>
-          <label class="inl"><input type="checkbox" id="o-rowdup"> Identische Zeilen als Duplikat melden</label>
-          <label class="inl"><input type="checkbox" id="o-ci"> Groß- und Kleinschreibung bei eindeutigen Spalten ignorieren</label>
-        </fieldset>
-        <fieldset><legend>Fehlende Werte</legend>
-          <label class="inl"><input type="checkbox" id="o-ph" checked> Platzhalter als fehlend werten</label>
-          <label class="opt"><span>Platzhalterliste</span>
-            <input type="text" id="o-phlist" placeholder="NULL, N/A, …"></label>
-          <p class="hint">Durch Komma getrennt, Groß-/Kleinschreibung egal. Leere Felder und reine Leerzeichen gelten immer als fehlend.</p>
-        </fieldset>
-        <fieldset><legend>Zahlenformat</legend>
           <label class="opt"><span>Dezimaltrennzeichen</span>
             <select id="o-dec"><option value="auto">Automatisch erkennen</option><option value="comma">Komma (1.234,56)</option><option value="dot">Punkt (1,234.56)</option></select></label>
-          <p class="hint">Automatisch: Ein einzelnes Komma oder ein einzelner Punkt gilt als Dezimaltrennzeichen, „1.234“ wird also als 1,234 gelesen. Bei Tausendertrennzeichen bitte Komma oder Punkt fest wählen.</p>
-        </fieldset>
-      </div></details>
 
-      <div class="actions">
-        <button class="btn sm" id="btn-recommended" type="button">Beispielregeln wiederherstellen</button>
-        <button class="btn sm" id="btn-reset" type="button">Regeln zurücksetzen</button>
-        <button class="btn sm" id="btn-allreq" type="button">Alle Spalten als Pflichtfeld</button>
-        <button class="btn primary" id="btn-run" type="button">Prüfung starten</button>
-      </div>
-      <div class="rule-status"><span id="rule-status" role="status"></span><button class="btn sm" id="to-result" type="button" hidden>Zum Ergebnis</button></div>
+          <div class="actions"><button class="btn sm" id="btn-recommended" type="button">Beispielregeln wiederherstellen</button></div>
+          <div class="rule-status"><span id="rule-status" role="status"></span><button class="btn sm" id="to-result" type="button" hidden>Zum Ergebnis</button></div>
+        </div>
+      </details>
     </div>
-  </details>
-
-  <!-- HILFE -->
-  <details class="card" id="card-help"><summary class="kopfzeile klapp"><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>Hilfe zur Anwendung</summary>
-    <div class="body" id="help-body"></div></details>
+  </section>
 
 </main>
 
@@ -538,17 +394,13 @@ td.hm .faint{display:block;padding:6px 12px;font-style:normal}
 
 /* ---------- Konstanten ---------- */
 const TYPES = {
-  missing:   { label: 'Fehlender Wert', color: 'var(--c1)' },
-  duplicate: { label: 'Duplikat',       color: 'var(--c2)' },
-  numeric:   { label: 'Ungültiger Zahlenwert',     color: 'var(--c3)' },
-  range:     { label: 'Außerhalb des Wertebereichs', color: 'var(--c5)' },
-  email:     { label: 'Ungültige E-Mail-Adresse', color: 'var(--c3)', optional: true },
-  date:      { label: 'Ungültiges Datum', color: 'var(--c3)', optional: true },
-  structure: { label: 'Falsche Spaltenanzahl', color: 'var(--c7)' }
+  missing:   { label: 'Fehlender Wert' },
+  duplicate: { label: 'Duplikat' },
+  numeric:   { label: 'Ungültiger Zahlenwert' },
+  range:     { label: 'Außerhalb des Wertebereichs' },
+  structure: { label: 'Falsche Spaltenanzahl' }
 };
 const TYPE_ORDER = Object.keys(TYPES);
-/* E-Mail- und Datumsprüfung erscheinen nur, wenn sie für mindestens eine Spalte aktiv sind */
-const activeTypes = snap => TYPE_ORDER.filter(t => !TYPES[t].optional || snap.cols.some(c => c[t]));
 /* Technische Grenzen (Nachweis: dqc-tests/TESTBERICHT.md). MB = 1.048.576 Byte. */
 const LIMITS = { bytes: 10 * 1024 * 1024, rows: 50000, cols: 100, cell: 1000, findings: 200000 };
 const DEFAULT_PH = 'NULL, N/A, NaN, None, nil, #N/A, -, --';   // nur Voreinstellung · in der Oberfläche änderbar
@@ -658,27 +510,6 @@ function parseNumber(s, mode) {
   return Number.isFinite(num) ? num : null;
 }
 
-/* Nur das Format: ob das Postfach existiert, lässt sich lokal nicht prüfen */
-function isEmail(s) { return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(String(s).trim()); }
-/* TT.MM.JJJJ oder JJJJ-MM-TT; der Tag muss im Kalender existieren */
-function isDate(s) {
-  const t = String(s).trim();
-  let m = t.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/), y, mo, d;
-  if (m) [, d, mo, y] = m.map(Number);
-  else if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})$/))) [, y, mo, d] = m.map(Number);
-  else return false;
-  const leap = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
-  return mo >= 1 && mo <= 12 && d >= 1 && d <= [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1];
-}
-
-/* Prüfsumme (FNV-1a) über die Eingangsdaten · belegt, dass sie unverändert bleiben */
-function checksum(records) {
-  let h = 0x811c9dc5;
-  const mix = s => { for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } h ^= 0x1f; h = Math.imul(h, 0x01000193); };
-  for (const r of records) { mix(String(r.line)); for (const c of r.cells) mix(c); h ^= 0xff; h = Math.imul(h, 0x01000193); }
-  return (h >>> 0).toString(16).padStart(8, '0');
-}
-
 /* ---------- Prüf-Engine (rein, ohne DOM) ---------- */
 function runChecks(headers, records, cols, opt) {
   const g = checkSteps(headers, records, cols, opt);
@@ -696,16 +527,10 @@ function* checkSteps(headers, records, cols, opt) {
     if (c.required || c.key) reqIdx.push(i);
     if (c.key) keyIdx.push(i);
     if (c.numeric) numCols.push({
-      i, minTxt: c.min.trim(), maxTxt: c.max.trim(), minIncl: c.minIncl !== false, maxIncl: c.maxIncl !== false,
+      i, minTxt: c.min.trim(), maxTxt: c.max.trim(),
       min: c.min.trim() === '' ? null : parseNumber(c.min, opt.decimal),
       max: c.max.trim() === '' ? null : parseNumber(c.max, opt.decimal)
     });
-  });
-
-  const formats = [];
-  cols.forEach((c, i) => {
-    if (c.email) formats.push({ i, type: 'email', ok: isEmail, text: '“ hat kein gültiges E-Mail-Format' });
-    if (c.date) formats.push({ i, type: 'date', ok: isDate, text: '“ ist kein gültiges Datum (TT.MM.JJJJ oder JJJJ-MM-TT)' });
   });
 
   for (let ri = 0; ri < records.length; ri++) {
@@ -722,35 +547,26 @@ function* checkSteps(headers, records, cols, opt) {
         add(ri, [i], headers[i], 'missing', v === undefined ? '' : v, msg);
       }
     }
-    for (const f of formats) {
-      const v = cells[f.i];
-      if (!isMissing(v, usePh) && !f.ok(v)) add(ri, [f.i], headers[f.i], f.type, v, '„' + v.trim() + f.text);
-    }
     for (const nc of numCols) {
       const v = cells[nc.i];
       if (isMissing(v, usePh)) continue;   // fehlende Werte sind nie eine Wertebereichs- oder Zahlenverletzung
       const n = parseNumber(v, opt.decimal);
       if (n === null) { add(ri, [nc.i], headers[nc.i], 'numeric', v, '„' + v.trim() + '“ ist keine gültige Zahl'); continue; }
       nc.checked = (nc.checked || 0) + 1;
-      if ((nc.min !== null && (nc.minIncl ? n < nc.min : n <= nc.min)) || (nc.max !== null && (nc.maxIncl ? n > nc.max : n >= nc.max))) nc.out = (nc.out || 0) + 1;
-      if (nc.min !== null && (nc.minIncl ? n < nc.min : n <= nc.min)) add(ri, [nc.i], headers[nc.i], 'range', v, v.trim() + (nc.minIncl ? ' liegt unter der festgelegten Untergrenze ' : ' liegt auf oder unter der ausgeschlossenen Untergrenze ') + nc.minTxt);
-      if (nc.max !== null && (nc.maxIncl ? n > nc.max : n >= nc.max)) add(ri, [nc.i], headers[nc.i], 'range', v, v.trim() + (nc.maxIncl ? ' liegt über der festgelegten Obergrenze ' : ' liegt auf oder über der ausgeschlossenen Obergrenze ') + nc.maxTxt);
+      const low = nc.min !== null && n < nc.min, high = nc.max !== null && n > nc.max;
+      if (low || high) nc.out = (nc.out || 0) + 1;
+      if (low) add(ri, [nc.i], headers[nc.i], 'range', v, v.trim() + ' liegt unter der festgelegten Untergrenze ' + nc.minTxt);
+      if (high) add(ri, [nc.i], headers[nc.i], 'range', v, v.trim() + ' liegt über der festgelegten Obergrenze ' + nc.maxTxt);
     }
   }
 
-  const norm = v => { const t = String(v === undefined ? '' : v).trim(); return opt.ci ? t.toLowerCase() : t; };
+  const norm = v => String(v === undefined ? '' : v).trim();
   const report = (groups, fis, field, what) => {
     for (const [, g] of groups) {
       if (g.list.length < 2) continue;
       const lines = g.list.map(i => records[i].line);
       const shown = lines.slice(0, 6).join(', ') + (lines.length > 6 ? ', …' : '');
-      g.list.forEach((ri, pos) => {
-        if (opt.dupScope === 'repeat' && pos === 0) return;
-        const msg = opt.dupScope === 'repeat'
-          ? what + ' „' + g.disp + '“ wiederholt sich (erstes Vorkommen: Zeile ' + lines[0] + '; insgesamt ' + g.list.length + '×)'
-          : what + ' „' + g.disp + '“ kommt ' + g.list.length + '× vor (Zeilen ' + shown + ')';
-        add(ri, fis, field, 'duplicate', g.disp, msg);
-      });
+      g.list.forEach(ri => add(ri, fis, field, 'duplicate', g.disp, what + ' „' + g.disp + '“ kommt ' + g.list.length + '× vor (Zeilen ' + shown + ')'));
     }
   };
   const group = function* (keyFn, dispFn) {
@@ -763,19 +579,9 @@ function* checkSteps(headers, records, cols, opt) {
     }
     return m;
   };
-  if (keyIdx.length) {
-    if (opt.keyMode === 'composite') {
-      const g = yield* group(cells => {
-        if (keyIdx.some(i => isMissing(cells[i], usePh))) return null;
-        return keyIdx.map(i => norm(cells[i])).join('\u0001');
-      }, cells => keyIdx.map(i => String(cells[i]).trim()).join(' | '));
-      report(g, keyIdx, keyIdx.map(i => headers[i]).join(' + '), 'Schlüssel');
-    } else {
-      for (const i of keyIdx) {
-        const g = yield* group(cells => isMissing(cells[i], usePh) ? null : norm(cells[i]), cells => String(cells[i]).trim());
-        report(g, [i], headers[i], 'Schlüsselwert');
-      }
-    }
+  for (const i of keyIdx) {
+    const g = yield* group(cells => isMissing(cells[i], usePh) ? null : norm(cells[i]), cells => String(cells[i]).trim());
+    report(g, [i], headers[i], 'Schlüsselwert');
   }
   if (opt.rowDup) {
     const g = yield* group(cells => Array.from({ length: H }, (_, i) => norm(cells[i])).join('\u0001'),
@@ -786,7 +592,7 @@ function* checkSteps(headers, records, cols, opt) {
   yield;
   V.sort((a, b) => a.ri - b.ri || (a.fis.length ? a.fis[0] : -1) - (b.fis.length ? b.fis[0] : -1) || TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type));
 
-  const byType = Object.fromEntries(activeTypes({ cols }).map(t => [t, 0]));
+  const byType = Object.fromEntries(TYPE_ORDER.map(t => [t, 0]));
   const recViol = new Map();
   for (const v of V) {
     byType[v.type]++;
@@ -861,11 +667,11 @@ function el(tag, props, ...kids) {
 const fmtN = n => n.toLocaleString('de-DE');
 const anz = (n, one, many) => fmtN(n) + ' ' + (n === 1 ? one : many);
 
-const defaultOpt = () => ({ keyMode: 'single', dupScope: 'all', rowDup: false, placeholders: true, phList: DEFAULT_PH, ci: false, decimal: 'auto' });
+const defaultOpt = () => ({ rowDup: false, placeholders: true, phList: DEFAULT_PH, decimal: 'auto' });
 const S = {
   fileName: '', enc: '', rawText: '', delimMode: 'auto', delim: ';',
-  headers: [], records: [], fp: '', cols: [], opt: defaultOpt(),
-  result: null, ran: false, view: 'violations', f: { types: new Set(), field: '', q: '' }, page: 1, pageSize: 25, open: null
+  headers: [], records: [], cols: [], opt: defaultOpt(),
+  result: null, ran: false, f: { type: '', field: '', q: '' }, page: 1
 };
 
 function showErr(t) { const b = $('#msg-err'); b.textContent = t || ''; b.hidden = !t; }
@@ -874,8 +680,7 @@ function showWarn(t) { const b = $('#msg-warn'); b.textContent = t || ''; b.hidd
 /* ---------- Laden ---------- */
 function chooseExample(){
   importSequence++; S.demoMode=true; S.delimMode='auto'; showErr(''); busy('');
-  loadText(buildTestData(),'Beispieldaten','UTF-8',TEST_RULES);
-  closeDetails();
+  return loadText(buildTestData(),'Beispieldaten','UTF-8',TEST_RULES);
 }
 function recommendRules(headers, records) {
   const numeric=Object.create(null), key=[];
@@ -922,7 +727,7 @@ async function readLocalCSV(file){
     S.delimMode='auto';S.demoMode=false;
     await loadText(text,file.name,enc,rules,{text,delim,...parsed});
     if(!current())return;
-    closeDetails();$('#card-res').scrollIntoView({block:'start'});
+    $('#card-res').scrollIntoView({block:'start'});
   }catch(e){if(current()){busy('');showErr(e.message+' Vorherige Ergebnisse bleiben bestehen.');}}
 }
 function loadText(text, name, enc, preset, parsed) {
@@ -933,16 +738,15 @@ function loadText(text, name, enc, preset, parsed) {
 let applySeq = 0;
 async function applyParse(preset, parsed) {
   const seq = ++applySeq;
-  runSeq++; clearTimeout(runTimer); profileSeq++; clearTimeout(profileTimer);   // laufende Berechnungen verwerfen
+  runSeq++; clearTimeout(runTimer);   // laufende Berechnungen verwerfen
   showErr('');
   const { rows, warn } = parsed && parsed.text === S.rawText && parsed.delim === S.delim ? parsed : parseCSV(S.rawText, S.delim);
   if (!rows.length) { showErr('Die Datei enthält keine Daten.'); return; }
   S.headers = dedupeHeaders(rows[0].cells);
   S.records = Object.freeze(rows.slice(1).map(r => Object.freeze({ line: r.line, cells: Object.freeze(r.cells) })));
-  S.fp = checksum(S.records);
   S.opt = defaultOpt();
-  S.cols = S.headers.map(name => ({ name, required: false, key: false, numeric: false, email: false, date: false, min: '', max: '', minIncl: true, maxIncl: true }));
-  S.result = null; S.ran = false; S.f = { types: new Set(), field: '', q: '' }; S.page = 1; S.view = 'violations'; $('#f-q').value = ''; dirty = false; ruleStatus('');
+  S.cols = S.headers.map(name => ({ name, required: false, key: false, numeric: false, min: '', max: '' }));
+  S.result = null; S.ran = false; S.f = { type: '', field: '', q: '' }; S.page = 1; $('#f-q').value = ''; dirty = false; ruleStatus('');
   const warns = [];
   if (warn) warns.push(warn);
   if (!S.records.length) warns.push('Die Datei enthält nur eine Kopfzeile, aber keine Datensätze.');
@@ -960,24 +764,14 @@ async function applyParse(preset, parsed) {
   const rulesCard = $('#card-rules');
   rulesCard.inert = true;   // alte Regeltabelle nicht bedienen, solange die neue entsteht
   $('#card-res').hidden = false;
-  if (isLarge()) { busy('Spalten werden ausgewertet …'); await pause(); }
-  const prof = await drive(profileSteps(), () => seq === applySeq);
-  if (seq !== applySeq) return;
-  renderRules(); showProfile(prof);
+  renderRules();
   rulesCard.inert = false; rulesCard.hidden = false;
   if (preset) await run(); else busy('');
 }
 
 /* ---------- Anzeige: Daten ---------- */
 function renderData() {
-  $('#data-info').hidden = false; $('#data-summary').textContent='Datenvorschau anzeigen'; $('#result-source').textContent=S.demoMode===false?'Eigene Datei':'Beispieldaten';
-  $('#i-name').textContent = S.fileName;
-  $('#i-rows').textContent = fmtN(S.records.length);
-  $('#i-cols').textContent = fmtN(S.headers.length);
-  $('#i-enc').textContent = S.enc;
-  const t = $('#preview'); t.replaceChildren(
-    el('thead', null, el('tr', null, el('th', { class: 'num' }, 'Zeile'), S.headers.map(h => el('th', null, h)))),
-    el('tbody', null, S.records.slice(0, 5).map(r => el('tr', null, el('td', { class: 'ln' }, r.line), S.headers.map((_, i) => cellView(r.cells[i]))))));
+  $('#result-source').textContent = S.demoMode === false ? 'Eigene Datei: ' + S.fileName : 'Beispieldaten';
 }
 function cellView(v, cls) {
   const td = el('td', { class: 'cell' + (cls ? ' ' + cls : ''), title: v === undefined ? '' : String(v) });
@@ -986,27 +780,6 @@ function cellView(v, cls) {
   else if (v.trim() === '') td.append(el('span', { class: 'faint' }, '(Leerzeichen)'));
   else td.textContent = v;
   return td;
-}
-
-/* ---------- Anzeige: Regeln ---------- */
-function* profileSteps() {
-  const usePh = S.opt.placeholders ? parsePh(S.opt.phList) : null, mode = S.opt.decimal, records = S.records, n = records.length;
-  const out = [];
-  for (let i = 0; i < S.headers.length; i++) {
-    let filled = 0, numOk = 0; const dist = new Map();
-    for (let ri = 0; ri < n; ri++) {
-      if (ri % 10000 === 9999) yield;
-      const v = records[ri].cells[i];
-      if (isMissing(v, usePh)) continue;
-      const t = v.trim();
-      let num = dist.get(t);
-      if (num === undefined) { num = parseNumber(t, mode) !== null; dist.set(t, num); }
-      filled++; if (num) numOk++;
-    }
-    out.push({ fill: n ? filled / n : 0, num: filled ? numOk / filled : 0, dist: dist.size, filled });
-    yield;
-  }
-  return out;
 }
 
 /* ---------- Schrittweise Ausführung: hält die Oberfläche bedienbar ---------- */
@@ -1025,50 +798,35 @@ async function drive(gen, current) {
 /* sehr kleine oder fast vollständige Anteile nicht als 0 % bzw. 100 % ausgeben */
 const pct = x => x > 0 && x < 0.0005 ? '< 0,1 %' : x < 1 && x > 0.9995 ? '> 99,9 %' : (Math.round(x * 1000) / 10).toLocaleString('de-DE') + ' %';
 
+/* ---------- Anzeige: Regeln ---------- */
 function renderRules() {
-  $('#o-keymode').value = S.opt.keyMode; $('#o-scope').value = S.opt.dupScope; $('#o-dec').value = S.opt.decimal;
-  $('#o-ph').checked = S.opt.placeholders; $('#o-phlist').value = S.opt.phList; $('#o-phlist').disabled = !S.opt.placeholders; $('#o-rowdup').checked = S.opt.rowDup; $('#o-ci').checked = S.opt.ci;
+  $('#o-dec').value = S.opt.decimal;
   const head = (...cells) => el('thead', null, el('tr', null, cells.map(([text, cls]) => el('th', { scope: 'col', class: cls }, text))));
   const rowHead = c => el('th', { scope: 'row' }, c.name);
-  const rows = [], ranges = [], profiles = [], formats = [];
+  const rows = [], ranges = [];
   S.cols.forEach((c, i) => {
     const id = 'r' + i;
     const chk = (key, label) => el('td', { class: 'c' }, el('label', { class: 'hit' }, el('input', {
-      type: 'checkbox', 'aria-label': label + ': ' + c.name, id: id + key, title: RULE_HELP[key] + ' (Spalte „' + c.name + '“)',
-      onchange: e => {
-        c[key] = e.target.checked;
-        const other = { email: 'date', date: 'email' }[key];
-        if (other && c[key]) { c[other] = false; $('#r' + i + other).checked = false; }
-        syncRow(i); touch();
-      }
+      type: 'checkbox', 'aria-label': label + ': ' + c.name, id: id + key,
+      onchange: e => { c[key] = e.target.checked; syncRow(i); touch(); }
     })));
     const mm = key => el('td', null, el('input', {
-      type: 'text', inputmode: 'decimal', class: 'mm', id: id + key, placeholder: 'optional', title: RULE_HELP[key] + ' (Spalte „' + c.name + '“)', 'aria-label': (key === 'min' ? 'Minimum' : 'Maximum') + ': ' + c.name,
+      type: 'text', inputmode: 'decimal', class: 'mm', id: id + key, placeholder: 'keine', 'aria-label': (key === 'min' ? 'Minimum' : 'Maximum') + ': ' + c.name,
       oninput: e => { c[key] = e.target.value; markNegative(); touch(); }
-    }), el('label', { class: 'inl incl', title: 'Gilt der Grenzwert selbst noch als gültig?' }, el('input', {
-      type: 'checkbox', id: id + key + 'Incl', title: RULE_HELP[key + 'Incl'] + ' (Spalte „' + c.name + '“)', 'aria-label': (key === 'min' ? 'Minimum' : 'Maximum') + ' einschließen: ' + c.name,
-      onchange: e => { c[key + 'Incl'] = e.target.checked; touch(); }
-    }), 'einschl.'));
+    }));
     rows.push(el('tr', { id }, rowHead(c), chk('required', 'Pflichtfeld'), chk('key', 'Eindeutig'), chk('numeric', 'Zahlenprüfung')));
-    formats.push(el('tr', null, rowHead(c), chk('email', 'E-Mail-Format'), chk('date', 'Datum')));
     ranges.push(el('tr', { id: 'rg' + i }, rowHead(c), mm('min'), mm('max')));
-    profiles.push(el('tr', { id: 'p' + i }, rowHead(c), ['fill', 'num', 'dist'].map(k => el('td', { class: 'num', 'data-p': k }, '–'))));
   });
   $('#rules-table').replaceChildren(head(['Spalte'], ['Pflicht\u00adfeld', 'c'], ['Ein\u00addeutig', 'c'], ['Zahlen\u00adprüfung', 'c']), el('tbody', null, rows));
-  $('#format-table').replaceChildren(head(['Spalte'], ['E\u2011Mail', 'c'], ['Datum', 'c']), el('tbody', null, formats));
   $('#ranges-table').replaceChildren(head(['Spalte'], ['Minimum'], ['Maximum']), el('tbody', null, ranges));
-  $('#profile-table').replaceChildren(head(['Spalte'], ['Ausgefüllt', 'num'], ['Davon Zahlen', 'num'], ['Unterschied\u00adliche Werte', 'num']), el('tbody', null, profiles));
   S.cols.forEach((c, i) => {
     $('#r' + i + 'required').checked = c.required; $('#r' + i + 'key').checked = c.key; $('#r' + i + 'numeric').checked = c.numeric;
-    $('#r' + i + 'email').checked = c.email; $('#r' + i + 'date').checked = c.date;
-    $('#r' + i + 'min').value = c.min; $('#r' + i + 'max').value = c.max;
-    $('#r' + i + 'minIncl').checked = c.minIncl !== false; $('#r' + i + 'maxIncl').checked = c.maxIncl !== false; syncRow(i);
+    $('#r' + i + 'min').value = c.min; $('#r' + i + 'max').value = c.max; syncRow(i);
   });
   const own = S.demoMode === false;
   $('#suggest-note').hidden = !own;
   $('#btn-recommended').textContent = own ? 'Vorgeschlagene Prüfregeln wiederherstellen' : 'Beispielregeln wiederherstellen';
-  $('#rules-body-box').classList.toggle('many', S.cols.length > 15);
-  explainKey(); markNegative();
+  markNegative();
   $('#rule-err').hidden = true;
 }
 /* Negatives Minimum ist erlaubt, braucht aber einen fachlichen Grund: kennzeichnen, nicht verbieten */
@@ -1085,35 +843,15 @@ function markNegative() {
   $('#neg-note').textContent = list.length ? 'Negatives Minimum bei ' + list.join(', ') + ': Werte bis zu dieser Grenze werden nicht beanstandet. Nur sinnvoll, wenn negative Werte hier fachlich vorkommen dürfen.' : '';
   $('#neg-note').hidden = !list.length;
 }
-function explainKey() {
-  $('#key-explain').textContent = (S.opt.keyMode === 'composite' ? 'Die Wertekombination aller angehakten Spalten darf nur einmal vorkommen.' : 'Jeder Wert einer angehakten Spalte darf nur einmal vorkommen.') + ' Angehakte Spalten sind automatisch Pflichtfeld.';
-}
 function syncRow(i) {
   const c = S.cols[i];
-  for (const k of ['min', 'max', 'minIncl', 'maxIncl']) $('#r' + i + k).disabled = !c.numeric;
+  for (const k of ['min', 'max']) $('#r' + i + k).disabled = !c.numeric;
   const rq = $('#r' + i + 'required');
   rq.disabled = c.key; if (c.key) rq.checked = true; else rq.checked = c.required;
   $('#rg' + i).hidden = !c.numeric;
   markNegative();
   $('#ranges').hidden = !S.cols.some(x => x.numeric);
-  $('#rule-count').textContent = fmtN(S.cols.filter(x => x.required || x.key || x.numeric || x.email || x.date).length) + ' von ' + anz(S.cols.length, 'Spalte', 'Spalten') + ' mit aktiven Prüfregeln.';
-}
-let profileSeq = 0, profileTimer = null;
-function updateProfile() {
-  clearTimeout(profileTimer);
-  const seq = ++profileSeq;
-  profileTimer = setTimeout(async () => {
-    const prof = await drive(profileSteps(), () => seq === profileSeq);
-    if (prof && seq === profileSeq) showProfile(prof);
-  }, isLarge() ? 300 : 0);
-}
-function showProfile(prof) {
-  prof.forEach((p, i) => {
-    const row = $('#p' + i); if (!row) return;
-    row.querySelector('[data-p=fill]').textContent = pct(p.fill);
-    row.querySelector('[data-p=num]').textContent = pct(p.num);
-    row.querySelector('[data-p=dist]').textContent = fmtN(p.dist);
-  });
+  $('#rule-count').textContent = fmtN(S.cols.filter(x => x.required || x.key || x.numeric).length) + ' von ' + anz(S.cols.length, 'Spalte', 'Spalten') + ' mit aktiven Prüfregeln.';
 }
 let runTimer = null;
 let dirty = false;   // Einstellungen geändert oder Prüfung ausdrücklich gestartet
@@ -1121,7 +859,7 @@ function ruleStatus(state) {
   const text = {
     pending: 'Prüfeinstellungen geändert. Die Ergebnisse werden aktualisiert …',
     done: 'Prüfung ausgeführt. Die Ergebnisse entsprechen den aktuellen Einstellungen.',
-    invalid: 'Prüfeinstellungen geändert. Die Ergebnisse beruhen noch auf der vorherigen Prüfung. Korrigieren Sie die markierten Eingaben unter „Zulässige Wertebereiche“.',
+    invalid: 'Prüfeinstellungen geändert. Die Ergebnisse beruhen noch auf der vorherigen Prüfung. Korrigieren Sie die markierten Eingaben unter „Grenzwerte“.',
     aborted: 'Die Prüfung wurde abgebrochen. Einzelheiten stehen unter „Ergebnis der Prüfung“.'
   }[state] || '';
   $('#rule-status').textContent = text;
@@ -1153,7 +891,6 @@ async function run() {
   const seq = ++runSeq, current = () => seq === runSeq;
   const snap = JSON.parse(JSON.stringify({ cols: S.cols, opt: S.opt })), headers = S.headers.slice(), records = S.records;   // Stand der angewendeten Regeln
   if (isLarge()) { busy('Prüfung läuft …'); await pause(); if (!current()) return; }
-  const t0 = performance.now();
   let res;
   try { res = await drive(checkSteps(headers, records, snap.cols, snap.opt), current); }
   catch (e) {
@@ -1163,15 +900,7 @@ async function run() {
     return;
   }
   if (!res || !current()) return;
-  res.ms = Math.round(performance.now() - t0);
-  res.fpAfter = checksum(records);
-  res.snap = snap; res.headers = headers;
-  res.rules = {
-    req: snap.cols.filter(c => c.required || c.key).length, key: snap.cols.filter(c => c.key).length,
-    num: snap.cols.filter(c => c.numeric).length,
-    rng: snap.cols.filter(c => c.numeric && (c.min.trim() || c.max.trim())).length, rowDup: snap.opt.rowDup,
-    fmt: snap.cols.filter(c => c.email || c.date).length
-  };
+  res.snap = snap;
   S.result = res; S.ran = true; S.page = 1;
   if (S.f.field !== '' && S.f.field !== '-1' && !S.headers[+S.f.field]) S.f.field = '';
   if (isLarge()) { busy('Ergebnisse werden dargestellt …'); await pause(); if (!current()) return; }
@@ -1188,65 +917,59 @@ const ICONS = {
   'circle-x': '<circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" />',
   'triangle-alert': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" />'
 };
-function chevron() {
-  const s = el('span');
-  s.innerHTML = '<svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>';
-  return s.firstChild;
-}
 function ic(name) {
   const s = el('span');
   s.innerHTML = '<svg class="icon icon-16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ICONS[name] + '</svg>';
   return s.firstChild;
 }
 
-const PLURAL = { missing: 'Fehlende Werte', duplicate: 'Duplikate', numeric: 'Ungültige Zahlenwerte', range: 'Außerhalb des Wertebereichs', email: 'Ungültige E-Mail-Adressen', date: 'Ungültige Datumswerte', structure: 'Falsche Spaltenanzahl' };
-
-function setRecords(open) {
-  $('#sec-records').hidden = !open;
-  const b = $('#btn-records');
-  b.setAttribute('aria-expanded', String(open));
-  b.textContent = 'Auffällige Datensätze ' + (open ? 'ausblenden' : 'anzeigen');
-}
-function closeDetails() {
-  setRecords(false);
-  for (const id of ['#filterbox', '#sec-more', '#sec-rules', '#sec-tech']) $(id).open = false;
-}
+const PLURAL = { missing: 'Fehlende Werte', duplicate: 'Duplikate', numeric: 'Ungültige Zahlenwerte', range: 'Außerhalb des Wertebereichs', structure: 'Falsche Spaltenanzahl' };
 
 /* Zusammenfassung aus festen Textbausteinen (keine KI) */
 function summaryText(r) {
   if (!r.total) return 'Es wurden keine Datensätze geprüft.';
-  const columnRules = r.snap.cols.some(c => c.required || c.key || c.numeric || c.email || c.date) || r.snap.opt.rowDup;
+  const columnRules = r.snap.cols.some(c => c.required || c.key || c.numeric) || r.snap.opt.rowDup;
   if (!r.bad && !columnRules) return 'Alle Zeilen haben die richtige Anzahl an Feldern. Spaltenregeln waren nicht aktiv.';
   if (r.total === 1) return 'Der geprüfte Datensatz weist ' + (r.bad ? '' : 'keine ') + 'Auffälligkeiten auf.';
   if (!r.bad) return 'Keiner der ' + fmtN(r.total) + ' Datensätze weist Auffälligkeiten auf.';
   return fmtN(r.bad) + ' von ' + fmtN(r.total) + ' Datensätzen ' + (r.bad === 1 ? 'weist' : 'weisen') + ' Auffälligkeiten auf.';
 }
 
-/* Achse ab 0 mit runden Schritten (1, 2, 5 × Zehnerpotenz) und höchstens 5 Intervallen (4 bei großen Zahlen) */
-function niceAxis(max, minStep) {
-  const n = max >= 10000 ? 4 : 5;
-  const raw = Math.max(max / n, minStep || 0) || 1, p = 10 ** Math.floor(Math.log10(raw));
-  const step = [1, 2, 5, 10].map(f => f * p).find(x => x >= raw * (1 - 1e-9));
-  const count = Math.max(1, Math.ceil(max / step - 1e-9));
-  return { max: count * step, step, ticks: Array.from({ length: count + 1 }, (_, i) => i * step) };
-}
-function axisRow(axis, label) {
-  return el('div', { class: 'scale', 'aria-hidden': 'true' }, el('span'),
-    el('span', { class: 'ticks' }, axis.ticks.map(t => el('span', { style: 'left:' + (t / axis.max * 100) + '%' }, label(t)))), el('span'));
+/* Ein Satz je Art: beschreibt die Regel der letzten Prüfung */
+function ruleText(type, r) {
+  const cols = r.snap.cols, dec = r.snap.opt.decimal;
+  if (type === 'missing') return 'Ein Pflichtfeld ist leer oder enthält einen Platzhalter wie „N/A“.';
+  if (type === 'structure') return 'Die Zeile hat mehr oder weniger Felder als die Kopfzeile.';
+  if (type === 'numeric') {
+    const v = r.viol.find(x => x.type === 'numeric').value.trim();
+    return 'In einer Zahlenspalte steht keine gültige Zahl, zum Beispiel „' + (v.length > 30 ? v.slice(0, 30) + '…' : v) + '“.';
+  }
+  if (type === 'duplicate') {
+    const keys = cols.filter(c => c.key).map(c => '„' + c.name + '“');
+    const parts = [keys.length ? 'ein Wert in ' + (keys.length <= 2 ? keys.join(' oder ') : 'einer eindeutigen Spalte') : '', r.snap.opt.rowDup ? 'eine ganze Zeile' : ''].filter(Boolean);
+    const t = parts.join(' oder ') + ' kommt mehrfach vor. Jedes Vorkommen zählt.';
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  const num = t => { const n = parseNumber(t, dec); return n === null ? t.trim() : n.toLocaleString('de-DE', { maximumFractionDigits: 20 }); };
+  const bounded = cols.filter(c => c.numeric && (c.min.trim() || c.max.trim()));
+  if (bounded.length > 3) return 'Eine Zahl liegt außerhalb der festgelegten Grenzen.';
+  return 'Erlaubt: ' + bounded.map(c => {
+    const mn = c.min.trim(), mx = c.max.trim();
+    return c.name + ' ' + (mn && mx ? num(mn) + ' bis ' + num(mx) : mn ? 'mindestens ' + num(mn) : 'höchstens ' + num(mx));
+  }).join('; ') + '.';
 }
 
 function renderFindings(r) {
   const items = TYPE_ORDER.filter(t => r.byType[t] > 0).sort((a, b) => r.byType[b] - r.byType[a]);
   if (!items.length) { $('#findings').replaceChildren(); return; }
-  const axis = niceAxis(r.byType[items[0]], 1);
   $('#findings').replaceChildren(
     el('h3', null, 'Auffälligkeiten nach Art'),
-    el('p', { class: 'caption' }, 'Anzahl der Prüfbefunde'),
-    el('div', { class: 'bars counts' }, items.map(t => el('div', { class: 'brow' },
-      el('span', { class: 'blabel' }, el('button', { type: 'button', class: 'linkbtn', title: 'Zeigt die betroffenen Prüfbefunde.', onclick: () => goFilter(t, null) }, PLURAL[t])),
-      el('span', { class: 'btrack', 'aria-hidden': 'true' }, el('span', { class: 'bfill', style: 'width:' + Math.max(r.byType[t] / axis.max * 100, 1) + '%' })),
-      el('span', { class: 'bval' }, fmtN(r.byType[t])))),
-      axisRow(axis, fmtN)));
+    el('ul', { class: 'type-bars' }, items.map(t => el('li', null,
+      el('div', { class: 'bar-head' },
+        el('button', { type: 'button', class: 'linkbtn', title: 'Zeigt die betroffenen Prüfbefunde.', onclick: () => showList(t) }, PLURAL[t]),
+        el('span', { class: 'count' }, fmtN(r.byType[t]) + ' von ' + anz(r.vTotal, 'Befund', 'Befunden'))),
+      el('span', { class: 'btrack', 'aria-hidden': 'true' }, el('span', { class: 'bfill', style: 'width:' + Math.max(r.byType[t] / r.vTotal * 100, 1) + '%' })),
+      el('p', { class: 'plain' }, ruleText(t, r))))));
 }
 
 function showSuspect(r) {
@@ -1260,7 +983,7 @@ function showAmbiguous(r) {
   if (list.length) {
     const raw = list[0].example, read = parseNumber(raw, 'auto').toLocaleString('de-DE', { maximumFractionDigits: 3 });
     const where = list.map(x => x.field + ' (' + [x.count ? fmtN(x.count) + (x.count === 1 ? ' Wert' : ' Werte') : '', x.limit ? 'Grenze' : ''].filter(Boolean).join(', ') + ')').join(', ');
-    text = 'Bitte prüfen: „' + raw + '“ wurde als ' + read + ' gelesen, nicht als ' + raw.replace('.', '') + '. Betroffen: ' + where + '. Trennt der Punkt Tausender, wählen Sie unter „Prüfeinstellungen“, „Weitere Einstellungen“ beim Dezimaltrennzeichen „Komma“. Ist er das Dezimalzeichen, wählen Sie „Punkt“.';
+    text = 'Bitte prüfen: „' + raw + '“ wurde als ' + read + ' gelesen, nicht als ' + raw.replace('.', '') + '. Betroffen: ' + where + '. Trennt der Punkt Tausender, wählen Sie unter „Prüfeinstellungen“ beim Dezimaltrennzeichen „Komma“. Ist er das Dezimalzeichen, wählen Sie „Punkt“.';
   }
   $('#res-format').textContent = text; $('#res-format').hidden = !text;
 }
@@ -1269,8 +992,8 @@ function renderResults() {
   showAmbiguous(S.result);
   const r = S.result;
   $('#auto-note').hidden = S.demoMode !== false;
-  $('#res-empty').textContent = 'Noch keine Prüfung durchgeführt. Regeln festlegen und „Prüfung starten“ wählen.'; $('#res-empty').hidden = !!r; $('#res-body').hidden = !r;
-  if (!r) { renderExtras(); return; }
+  $('#res-empty').hidden = !!r; $('#res-body').hidden = !r; $('#card-list').hidden = !r;
+  if (!r) { $('#res-empty').textContent = 'Die Prüfung läuft …'; return; }
 
   const rate = r.total ? r.ok / r.total : 0;
   const kpi = (id, label, icon, val, note, mark) => el('div', { class: 'kpi', id, style: '--mark:' + mark }, el('div', { class: 'lbl' }, el('span', null, icon), label), el('div', { class: 'val' }, fmtN(val)), el('div', { class: 'note' }, note));
@@ -1293,89 +1016,49 @@ function renderResults() {
   $('#res-note').textContent = 'Auffälligkeiten sind Abweichungen von Prüfregeln und nicht zwangsläufig fachliche Fehler.' + (S.demoMode !== false ? ' Die Grenzwerte im Beispiel sind frei gewählt.' : '');
   renderFindings(r);
   $('#btn-records').hidden = !r.vTotal;
-  if (!r.vTotal) setRecords(false);
 
-  renderChips(); renderFieldSelect(); renderTable(); renderExtras();
-
-  /* Fehlgeschlagene Kontrollen bleiben ohne Aufklappen sichtbar */
-  const problems = [];
-  if (r.fpAfter !== S.fp) problems.push('Die Eingangsdaten wurden während der Prüfung verändert.');
-  if (S.model.recon.some(c => !c.ok)) problems.push('Die Kontrollsummen der Kennzahlen stimmen nicht überein.');
-  $('#res-alert').textContent = problems.length ? problems.join(' ') + ' Einzelheiten unter „Kontrolle der Zahlen“.' : '';
-  $('#res-alert').hidden = !problems.length;
+  renderFilters(); renderTable();
 }
-function renderChips() {
-  const r = S.result;
-  $('#chips').replaceChildren(el('span', { class: 'lab' }, 'Nach Art filtern:'),
-    ...activeTypes(r.snap).map(t => el('button', {
-      type: 'button', class: 'chip', 'aria-pressed': S.f.types.has(t) ? 'true' : 'false', disabled: r.byType[t] === 0, title: 'Filter: zeigt nur Befunde der Art „' + TYPES[t].label + '“. Erneuter Klick hebt den Filter auf; mehrere Arten sind kombinierbar.',
-      'data-type': t,
-      onclick: () => { S.f.types.has(t) ? S.f.types.delete(t) : S.f.types.add(t); S.page = 1; renderChips(); renderTable(); $('#chips [data-type=' + t + ']').focus(); }
-    }, TYPES[t].label, ' ', el('b', null, fmtN(r.byType[t])))));
-}
-function renderFieldSelect() {
-  const s = $('#f-field');
+function renderFilters() {
+  const r = S.result, t = $('#f-type'), s = $('#f-field');
+  if (S.f.type && !r.byType[S.f.type]) S.f.type = '';
+  t.replaceChildren(el('option', { value: '' }, 'Alle Arten'), ...TYPE_ORDER.filter(k => r.byType[k]).map(k => el('option', { value: k }, TYPES[k].label + ' (' + fmtN(r.byType[k]) + ')')));
+  t.value = S.f.type;
   s.replaceChildren(el('option', { value: '' }, 'Alle Spalten'), ...S.headers.map((h, i) => el('option', { value: String(i) }, h)), el('option', { value: '-1' }, '(ganze Zeile)'));
   s.value = S.f.field;
 }
+/* Sprung zur Liste, auf Wunsch nur eine Art */
+function showList(type) {
+  S.f = { type, field: '', q: '' }; S.page = 1; $('#f-q').value = '';
+  renderFilters(); renderTable();
+  $('#card-list').scrollIntoView({ block: 'start' });
+  $('#rec-title').focus({ preventScroll: true });
+}
 
-/* Gefilterte Prüfbefunde gemäß aktueller Ansicht */
+/* Gefilterte Prüfbefunde */
 function currentViolations() {
-  const r = S.result, { types, field, q } = S.f, ql = q.trim().toLowerCase();
-  let list = r.viol.filter(v => (!types.size || types.has(v.type)) &&
-    (field === '' || (field === '-1' ? v.fis.length === 0 : v.fis.includes(+field))));
-  if (ql) {
-    if (S.view === 'records') {
-      const okRec = new Map();
-      const recMatch = ri => { let m = okRec.get(ri); if (m === undefined) { m = S.records[ri].cells.some(c => c.toLowerCase().includes(ql)) || r.recViol.get(ri).some(v => v.msg.toLowerCase().includes(ql)); okRec.set(ri, m); } return m; };
-      list = list.filter(v => recMatch(v.ri));
-    } else list = list.filter(v => (v.value + ' ' + v.msg + ' ' + v.field).toLowerCase().includes(ql));
-  }
-  return list;
+  const { type, field, q } = S.f, ql = q.trim().toLowerCase();
+  return S.result.viol.filter(v => (!type || v.type === type) &&
+    (field === '' || (field === '-1' ? v.fis.length === 0 : v.fis.includes(+field))) &&
+    (!ql || (v.value + ' ' + v.msg + ' ' + v.field).toLowerCase().includes(ql)));
 }
-function recordKey(ri) {
-  const idx = S.cols.map((c, i) => c.key ? i : -1).filter(i => i >= 0);
-  return idx.map(i => (S.records[ri].cells[i] ?? '').trim()).join(' | ');
-}
+const PAGE_SIZE = 10;
 function renderTable() {
-  const list = currentViolations(), t = $('#res-table'), size = S.pageSize;
-  $('#v-rec').setAttribute('aria-pressed', S.view === 'records'); $('#v-vio').setAttribute('aria-pressed', S.view === 'violations');
-  const active = S.f.types.size + (S.f.field !== '' ? 1 : 0) + (S.f.q.trim() ? 1 : 0);
-  $('#filter-label').textContent = 'Filtern und suchen' + (active ? ' (' + active + ' aktiv)' : '');
-  $('#view-note').textContent = S.view === 'records' ? 'Eine Zeile je auffälligem Datensatz. Betroffene Zellen sind markiert.' : 'Eine Zeile je Prüfbefund; ein Datensatz kann mehrfach vorkommen. Die Zeilennummer öffnet den vollständigen Datensatz.';
-  let items, unit;
-  if (S.view === 'records') {
-    const seen = new Set(); items = [];
-    for (const v of list) if (!seen.has(v.ri)) { seen.add(v.ri); items.push(v.ri); }
-    unit = 'auffällige Datensätze';
-  } else { items = list; unit = 'Prüfbefunde'; }
-  const pages = Math.max(1, Math.ceil(items.length / size));
+  const list = currentViolations(), t = $('#res-table');
+  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
   S.page = Math.min(Math.max(1, S.page), pages);
-  const from = (S.page - 1) * size, slice = items.slice(from, from + size);
-  const totalUnits = S.view === 'records' ? S.result.bad : S.result.vTotal;
-
-  if (!items.length) {
-    t.replaceChildren(el('tbody', null, el('tr', null, el('td', { class: 'empty', style: 'text-align:center;padding:30px' },
+  const from = (S.page - 1) * PAGE_SIZE, slice = list.slice(from, from + PAGE_SIZE);
+  if (!list.length) {
+    t.replaceChildren(el('tbody', null, el('tr', null, el('td', { class: 'empty' },
       S.result.vTotal === 0 ? 'Keine Auffälligkeiten anhand der festgelegten Prüfregeln.' : 'Keine Treffer für die aktuellen Filter.'))));
-  } else if (S.view === 'records') {
-    t.replaceChildren(
-      el('thead', null, el('tr', null, el('th', { class: 'num', title: 'Zeilennummer in der Datei (Kopfzeile = 1)' }, 'Zeile'), S.headers.map(h => el('th', null, h)), el('th', null, 'Prüfbefunde'))),
-      el('tbody', null, slice.map(ri => {
-        const rec = S.records[ri], vs = S.result.recViol.get(ri), cellV = new Map();
-        for (const v of vs) for (const i of v.fis) { (cellV.get(i) || cellV.set(i, []).get(i)).push(v.msg); }
-        return el('tr', null, el('td', { class: 'ln' }, rec.line),
-          S.headers.map((_, i) => { const td = cellView(rec.cells[i], cellV.has(i) ? 'bad' : ''); if (cellV.has(i)) td.title = cellV.get(i).join('\n'); return td; }),
-          el('td', { class: 'wrap' }, vs.map(v => el('span', { class: 'tag', title: v.msg }, TYPES[v.type].label + ': ' + v.field))));
-      })));
   } else {
     t.replaceChildren(
       el('thead', null, el('tr', null, el('th', { class: 'num', scope: 'col' }, 'Zeile'), el('th', { scope: 'col' }, 'Spalte'), el('th', { scope: 'col' }, 'Auffälliger Wert'), el('th', { scope: 'col' }, 'Auffälligkeit'))),
       el('tbody', null, slice.map(findingRow)));
   }
-  t.className = S.view === 'records' ? '' : 'compact';
-  const filtered = items.length !== totalUnits;
-  $('#pg-info').textContent = items.length ? (unit.charAt(0).toUpperCase() + unit.slice(1) + ': ' + fmtN(from + 1) + '–' + fmtN(from + slice.length) + ' von ' + fmtN(items.length) + (filtered ? ' (gefiltert, gesamt ' + fmtN(totalUnits) + ')' : '')) : '0 ' + unit;
-  $('#pg-num').textContent = 'Seite ' + S.page + ' / ' + pages;
+  $('#pg-info').textContent = list.length
+    ? 'Seite ' + S.page + ' von ' + pages + ' · ' + fmtN(from + 1) + '–' + fmtN(from + slice.length) + ' von ' + anz(list.length, 'Befund', 'Befunden') + (list.length !== S.result.vTotal ? ' (gefiltert)' : '')
+    : '0 Befunde';
   $('#pg-prev').disabled = S.page <= 1; $('#pg-next').disabled = S.page >= pages;
 }
 
@@ -1409,214 +1092,18 @@ function init() {
   $('#csv-file').addEventListener('change', e => {const f=e.target.files[0];e.target.value='';readLocalCSV(f);});
   $('#pick-file').addEventListener('click',()=>$('#csv-file').click());
   $('#btn-recommended').addEventListener('click',async e=>{const b=e.currentTarget;await applyParse(S.demoMode===false?recommendRules(S.headers,S.records):TEST_RULES);dirty=false;ruleStatus('done');b.focus({preventScroll:true});});
-  $('#btn-test').addEventListener('click',()=>chooseExample());
+  $('#btn-test').addEventListener('click',async()=>{await chooseExample();$('#card-res').scrollIntoView({block:'start'});$('#h3').focus({preventScroll:true});});
 
-  const optBind = (id, key, isChk) => $(id).addEventListener('change', e => { S.opt[key] = isChk ? e.target.checked : e.target.value; if (key === 'placeholders' || key === 'decimal') updateProfile(); touch(); });
-  optBind('#o-keymode', 'keyMode'); optBind('#o-scope', 'dupScope'); optBind('#o-dec', 'decimal');
-  optBind('#o-ph', 'placeholders', true); $('#o-ph').addEventListener('change', e => { $('#o-phlist').disabled = !e.target.checked; });
-  $('#o-phlist').addEventListener('input', e => { S.opt.phList = e.target.value; updateProfile(); touch(); }); optBind('#o-rowdup', 'rowDup', true); optBind('#o-ci', 'ci', true); $('#o-dec').addEventListener('change', markNegative);
-  $('#btn-allreq').addEventListener('click', () => { S.cols.forEach((c, i) => { c.required = true; syncRow(i); }); touch(); });
-  $('#btn-reset').addEventListener('click', () => { S.cols.forEach(c => Object.assign(c, { required: false, key: false, numeric: false, email: false, date: false, min: '', max: '', minIncl: true, maxIncl: true })); S.opt = defaultOpt(); renderRules(); updateProfile(); touch(); });
-  $('#btn-run').addEventListener('click', () => { dirty = true; clearTimeout(runTimer); run(); });
+  $('#o-dec').addEventListener('change', e => { S.opt.decimal = e.target.value; markNegative(); touch(); });
   $('#to-result').addEventListener('click', () => { $('#card-res').scrollIntoView({ block: 'start' }); $('#h3').focus({ preventScroll: true }); });
-  $('#o-keymode').addEventListener('change', explainKey);
-  $('#btn-records').addEventListener('click', () => setRecords($('#sec-records').hidden));
-  $('#v-rec').addEventListener('click', () => { S.view = 'records'; S.page = 1; renderTable(); });
-  $('#v-vio').addEventListener('click', () => { S.view = 'violations'; S.page = 1; renderTable(); });
+  $('#btn-records').addEventListener('click', () => showList(''));
+  $('#f-type').addEventListener('change', e => { S.f.type = e.target.value; S.page = 1; renderTable(); });
   $('#f-field').addEventListener('change', e => { S.f.field = e.target.value; S.page = 1; renderTable(); });
   let qt; $('#f-q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { S.f.q = e.target.value; S.page = 1; renderTable(); }, 200); });
-  $('#f-reset').addEventListener('click', () => { S.f = { types: new Set(), field: '', q: '' }; $('#f-q').value = ''; $('#f-field').value = ''; S.page = 1; renderChips(); renderTable(); });
-  $('#pg-size').addEventListener('change', e => { S.pageSize = +e.target.value; S.page = 1; renderTable(); });
+  $('#f-reset').addEventListener('click', () => showList(''));
   $('#pg-prev').addEventListener('click', () => { S.page--; renderTable(); if ($('#pg-prev').disabled) $('#pg-next').focus(); });
   $('#pg-next').addEventListener('click', () => { S.page++; renderTable(); if ($('#pg-next').disabled) $('#pg-prev').focus(); });
-
 }
-/* ===================== ERWEITERUNGEN ===================== */
-/* ============================================================
-   ERWEITERUNG 1 · Kurze Erklärungen zu den Prüfregeln
-   ============================================================ */
-const RULE_HELP = {
-  required: 'Pflichtfeld: Ist der Wert leer oder ein Platzhalter, gilt der Datensatz als auffällig („Fehlender Wert“).',
-  key: 'Eindeutig: Der Wert darf nur einmal vorkommen und nicht fehlen. Kommt er mehrfach vor, werden die betroffenen Datensätze gemäß Einstellung „Bei Doppelten markieren“ als auffällig gezählt.',
-  email: 'E-Mail-Format: Der Wert muss wie name@domain.endung aufgebaut sein. Ob das Postfach existiert, wird nicht geprüft. Fehlende Werte werden hier nicht geprüft.',
-  date: 'Datum: Der Wert muss ein existierendes Datum im Format TT.MM.JJJJ oder JJJJ-MM-TT sein. Vergangenheit oder Zukunft wird nicht bewertet. Fehlende Werte werden hier nicht geprüft.',
-  numeric: 'Zahlenprüfung: Der Wert muss eine Zahl sein. Mit Minimum und/oder Maximum wird zusätzlich der Wertebereich geprüft. Fehlende Werte werden hier nicht geprüft.',
-  min: 'Minimum (optional): kleinster erlaubter Wert. Zahl mit Komma oder Punkt als Dezimaltrennzeichen.',
-  max: 'Maximum (optional): größter erlaubter Wert. Zahl mit Komma oder Punkt als Dezimaltrennzeichen.',
-  minIncl: 'Minimum einschließen: Ist das Häkchen gesetzt, gilt der Grenzwert selbst noch als gültig (Wert ≥ Minimum). Sonst muss der Wert größer sein.',
-  maxIncl: 'Maximum einschließen: Ist das Häkchen gesetzt, gilt der Grenzwert selbst noch als gültig (Wert ≤ Maximum). Sonst muss der Wert kleiner sein.'
-};
-const GLOSSARY = [
-  ['Datensatz', 'Eine Datenzeile unterhalb der Kopfzeile.'],
-  ['Prüfbefund', 'Eine einzelne Abweichung von einer Prüfregel. Das muss kein fachlicher Fehler sein.'],
-  ['Auffälliger Datensatz', 'Ein Datensatz mit mindestens einem Prüfbefund.']
-];
-
-/* ============================================================
-   ERWEITERUNG 2 · Auswertung (deterministisch, liest nur S.result)
-   ============================================================ */
-const ROW_LABEL = '(ganze Zeile)';
-const frac = (n, d) => d ? n / d : 0;
-function analyze(r, snap, headers, records) {
-  const total = r.total, V = r.viol, seen = new Set(V.map(v => v.field));
-  const labels = headers.filter(h => seen.has(h));
-  for (const l of seen) if (!labels.includes(l) && l !== ROW_LABEL) labels.push(l);
-  if (seen.has(ROW_LABEL) && !labels.includes(ROW_LABEL)) labels.push(ROW_LABEL);
-  const mat = new Map(), recs = new Map(), recsByType = Object.fromEntries(TYPE_ORDER.map(t => [t, new Set()]));
-  for (const l of labels) { mat.set(l, Object.fromEntries(TYPE_ORDER.map(t => [t, 0]))); recs.set(l, new Set()); }
-  for (const v of V) { mat.get(v.field)[v.type]++; recs.get(v.field).add(v.ri); recsByType[v.type].add(v.ri); }
-  const rows = labels.map(l => {
-    const c = mat.get(l), n = TYPE_ORDER.reduce((a, t) => a + c[t], 0), rs = recs.get(l).size;
-    return { label: l, idx: headers.indexOf(l), counts: c, n, recs: rs, recRate: frac(rs, total), shareOfViol: frac(n, r.vTotal) };
-  });
-  const byType = activeTypes(snap).map(t => ({ type: t, label: TYPES[t].label, n: r.byType[t], shareOfViol: frac(r.byType[t], r.vTotal), recs: recsByType[t].size, recRate: frac(recsByType[t].size, total) }));
-  const multi = { one: 0, two: 0, three: 0, max: 0 };
-  for (const [, a] of r.recViol) { const k = a.length; if (k === 1) multi.one++; else if (k === 2) multi.two++; else multi.three++; if (k > multi.max) multi.max = k; }
-  const sum = a => a.reduce((x, y) => x + y, 0);
-  /* Kontrollen: Die Zahlen müssen aus verschiedenen Richtungen zusammenpassen */
-  const recon = [
-    [r.total, r.ok + r.bad],
-    [r.vTotal, sum(byType.map(x => x.n))],
-    [r.vTotal, sum(rows.map(x => x.n))],
-    [r.bad, multi.one + multi.two + multi.three]
-  ].map(([expected, actual]) => ({ ok: expected === actual }));
-  return { rows, byType, multi, recon, mat };
-}
-
-/* ---------- Anzeige: Auswertungen ---------- */
-function goFilter(type, label) {
-  const m = S.model; if (!m) return;
-  const row = m.rows.find(x => x.label === label);
-  S.f = { types: new Set(type ? [type] : []), field: row ? (row.idx >= 0 ? String(row.idx) : (label === ROW_LABEL ? '-1' : '')) : '', q: '' };
-  S.view = 'violations'; S.page = 1; $('#f-q').value = '';
-  renderFieldSelect(); renderChips(); setRecords(true); $('#filterbox').open = true; renderTable();
-  $('#sec-records').scrollIntoView({ block: 'start' });
-  $('#rec-title').focus({ preventScroll: true });
-}
-const shade = (share, max) => 'background:color-mix(in srgb, var(--c1) ' + (share && max ? Math.round(10 + 45 * share / max) : 0) + '%, var(--surface))';
-function tbl(head, body, foot, label) {
-  return el('div', { class: 'tablewrap' }, el('table', { 'aria-label': label },
-    el('thead', null, el('tr', null, head.map((h, i) => el('th', { class: i ? 'num' : '', scope: 'col' }, h)))),
-    el('tbody', null, body), foot ? el('tfoot', null, foot) : null));
-}
-function section(title, ...kids) { return el('div', { class: 'sect' }, el('h3', null, title), ...kids); }
-
-function renderGroupTab() {
-  const m = S.model, r = S.result, root = $('#more-body');
-  if (!m) { root.replaceChildren(); return; }
-  const maxShare = Math.max(0, ...m.rows.flatMap(x => TYPE_ORDER.map(t => frac(x.counts[t], r.total))));
-  // Spalte × Befundart
-  const head2 = ['Spalte'].concat(m.byType.map(x => TYPES[x.type].label), ['Gesamt']);
-  const body2 = m.rows.map(x => el('tr', null,
-    el('td', null, el('button', { type: 'button', class: 'linkbtn', title: 'Zeigt die Befunde der Spalte „' + x.label + '“.', onclick: () => goFilter(null, x.label) }, x.label)),
-    m.byType.map(x => x.type).map(t => el('td', { class: 'num hm', style: shade(frac(x.counts[t], r.total), maxShare) },
-      x.counts[t] ? el('button', { type: 'button', class: 'hmbtn', 'data-type': t, 'data-label': x.label, title: x.label + ' · ' + TYPES[t].label + ': ' + fmtN(x.counts[t]), onclick: () => goFilter(t, x.label) }, fmtN(x.counts[t])) : el('span', { class: 'faint', 'aria-label': '0' }, '–'))),
-    el('td', { class: 'num' }, fmtN(x.n))));
-  const foot2 = el('tr', null, el('td', null, 'Gesamt'), m.byType.map(x => el('td', { class: 'num' }, fmtN(x.n))), el('td', { class: 'num' }, fmtN(r.vTotal)));
-  const t2 = m.rows.length ? tbl(head2, body2, foot2, 'Befunde je Spalte und Art') : el('div', { class: 'empty' }, 'Keine Prüfbefunde.');
-  const colsWithout = S.headers.length - m.rows.filter(x => x.idx >= 0).length;
-  /* Besonders betroffene Spalten: gemeinsame Skala ab 0, auf den nächsten runden Wert */
-  const colItems = m.rows.filter(x => x.idx >= 0).slice().sort((a, b) => b.recRate - a.recRate || a.idx - b.idx);
-  const shown = colItems.slice(0, 12);
-  const axis = niceAxis(shown.length ? shown[0].recRate * 100 : 0);
-  const tick = t => t.toLocaleString('de-DE', { maximumFractionDigits: Math.max(0, -Math.floor(Math.log10(axis.step))) }) + ' %';
-  const chart = shown.length ? el('div', null,
-    el('p', { class: 'caption' }, 'Anteil aller Datensätze mit mindestens einem Befund in der Spalte'),
-    el('div', { class: 'bars' }, shown.map(x => el('div', { class: 'brow' },
-      el('span', { class: 'blabel' }, x.label),
-      el('span', { class: 'btrack', 'aria-hidden': 'true' }, el('span', { class: 'bfill', style: 'width:' + Math.max(x.recRate * 100 / axis.max * 100, 1) + '%' })),
-      el('span', { class: 'bval' }, pct(x.recRate) + ' (' + anz(x.recs, 'Datensatz', 'Datensätze') + ')')))),
-    axisRow(axis, tick),
-    colItems.length > shown.length ? el('div', { class: 'foot' }, 'Weitere Spalten in der Tabelle darunter.') : null) : el('div', { class: 'empty' }, 'Keine Spalten mit Befunden.');
-  /* Erklärt, warum es mehr Prüfbefunde als auffällige Datensätze geben kann */
-  const several = m.multi.two + m.multi.three;
-  root.replaceChildren(
-    section('Besonders betroffene Spalten', chart),
-    section('Befunde je Spalte und Art', t2,
-      el('div', { class: 'foot' }, 'Wählen Sie eine Zahl oder einen Spaltennamen, um die Befunde zu sehen.' + (several ? ' ' + anz(several, 'Datensatz hat', 'Datensätze haben') + ' mehr als einen Prüfbefund.' : ''))));
-}
-
-/* Anforderungen je Spalte, aus dem Stand der letzten Prüfung */
-function requirementRows(r, m) {
-  const o = r.snap.opt, sum = l => { const c = m.mat.get(l); return c ? TYPE_ORDER.reduce((a, t) => a + c[t], 0) : 0; };
-  const num = t => { const n = parseNumber(t, o.decimal); return n === null ? t.trim() : n.toLocaleString('de-DE', { maximumFractionDigits: 20 }); };
-  const rows = [];
-  for (const c of r.snap.cols) {
-    const parts = [];
-    if (c.key && o.keyMode === 'single') parts.push('vorhanden und eindeutig');
-    else if (c.key || c.required) parts.push('Pflichtfeld');
-    if (c.numeric) {
-      const mn = c.min.trim(), mx = c.max.trim(), a = c.minIncl !== false, b = c.maxIncl !== false;
-      if (mn && mx && a && b) parts.push(num(mn) + ' bis ' + num(mx));
-      else if (mn || mx) parts.push([mn ? (a ? 'mindestens ' : 'größer als ') + num(mn) : '', mx ? (b ? 'höchstens ' : 'kleiner als ') + num(mx) : ''].filter(Boolean).join(', '));
-      else parts.push('Zahl');
-    }
-    if (c.email) parts.push('gültiges E-Mail-Format');
-    if (c.date) parts.push('gültiges Datum');
-    if (parts.length) { const t = parts.join('; '); rows.push([c.name, t.charAt(0).toUpperCase() + t.slice(1), sum(c.name)]); }
-  }
-  const keys = r.snap.cols.filter(c => c.key).map(c => c.name);
-  if (keys.length && o.keyMode === 'composite') rows.push([keys.join(' + '), 'Kombination eindeutig', sum(keys.join(' + '))]);
-  const whole = m.mat.get(ROW_LABEL) || {};
-  if (o.rowDup) rows.push(['Gesamte Zeile', 'Keine identischen Zeilen', whole.duplicate || 0]);
-  rows.push(['Jede Zeile', 'Genau ' + r.headers.length + ' Felder je Zeile', whole.structure || 0]);
-  return rows;
-}
-function renderRulesSection() {
-  const m = S.model, r = S.result, root = $('#rules-body');
-  if (!m) { root.replaceChildren(); return; }
-  const o = r.snap.opt, cols = r.snap.cols;
-  const active = cols.some(c => c.required || c.key || c.numeric || c.email || c.date) || o.rowDup;
-  const bounds = cols.filter(c => c.numeric && (c.min.trim() || c.max.trim()));
-  const notes = [];
-  if (bounds.length && bounds.every(c => (!c.min.trim() || c.minIncl !== false) && (!c.max.trim() || c.maxIncl !== false))) notes.push('Grenzwerte sind eingeschlossen.');
-  else if (bounds.length) notes.push('„Größer als“ und „kleiner als“ schließen den Grenzwert selbst aus, „mindestens“ und „höchstens“ schließen ihn ein.');
-  const neg = negativeMins(cols, o.decimal);
-  if (shareText(cols, o.decimal)) notes.push(shareText(cols, o.decimal));
-  if (neg.length) notes.push('Negatives Minimum bei ' + neg.join(', ') + ': Minuswerte bis dahin wurden nicht beanstandet.');
-  if (cols.some(c => c.numeric)) notes.push('Fehlende Werte werden bei Zahlen- und Wertebereichsprüfungen nicht zusätzlich beanstandet.');
-  if (o.placeholders && cols.some(c => c.required || c.key)) notes.push('Platzhalter wie „N/A“ gelten als fehlend.');
-  if (cols.some(c => c.key) || o.rowDup) notes.push(o.dupScope === 'all' ? 'Bei Duplikaten zählt jeder betroffene Datensatz, auch das erste Vorkommen.' : 'Bei Duplikaten bleibt das erste Vorkommen gültig.');
-  if (o.ci && cols.some(c => c.key)) notes.push('Bei Kennungen wird Groß- und Kleinschreibung nicht beachtet.');
-  root.replaceChildren(...[
-    active ? null : el('div', { class: 'msg warn' }, 'Es sind keine Spaltenregeln aktiv. Geprüft wurde nur die Anzahl der Felder je Zeile. Regeln können unter „Prüfeinstellungen“ festgelegt werden.'),
-    el('div', { class: 'sect', style: 'margin:0' },
-      el('div', { class: 'tablewrap' }, el('table', { class: 'compact', 'aria-label': 'Angewendete Prüfregeln' },
-        el('thead', null, el('tr', null, el('th', { scope: 'col' }, 'Spalte'), el('th', { scope: 'col' }, 'Anforderung'), el('th', { scope: 'col', class: 'num' }, 'Befunde'))),
-        el('tbody', null, requirementRows(r, m).map(([a, b, n]) => el('tr', null, el('td', null, a), el('td', null, b), el('td', { class: 'num' }, fmtN(n))))))),
-      el('div', { class: 'foot' }, notes.join(' ')),
-      el('div', { class: 'foot' }, 'Stand der letzten Prüfung. Änderbar unter „Prüfeinstellungen“.'))
-  ].filter(Boolean));
-}
-function renderTechSection() {
-  const m = S.model, r = S.result, root = $('#tech-body');
-  if (!m) { root.replaceChildren(); return; }
-  const line = (ok, text) => el('li', null, ic(ok ? 'circle-check' : 'circle-x'), el('span', { class: 'sr' }, ok ? 'Stimmt: ' : 'Abweichung: '), text);
-  const parts = m.byType.filter(x => x.n).map(x => x.n), total = parts.reduce((a, n) => a + n, 0);
-  root.replaceChildren(
-    el('ul', { class: 'recon' },
-      line(r.ok + r.bad === r.total, 'Datensätze ohne und mit Auffälligkeiten ergeben zusammen alle: ' + fmtN(r.ok) + ' + ' + fmtN(r.bad) + ' = ' + fmtN(r.total)),
-      parts.length > 1 ? line(total === r.vTotal, 'Die Befunde je Art ergeben zusammen alle Prüfbefunde: ' + parts.map(fmtN).join(' + ') + ' = ' + fmtN(r.vTotal)) : null,
-      line(r.fpAfter === S.fp, r.fpAfter === S.fp ? 'Ihre Daten wurden bei der Prüfung nicht verändert.' : 'Die Daten wurden bei der Prüfung verändert.')),
-    el('div', { class: 'foot' }, 'Die Kontrolle zeigt, dass die Zahlen zueinander passen. Ob die Prüfregeln fachlich passen, entscheiden Sie.'));
-}
-function renderExtras() {
-  S.model = S.result ? analyze(S.result, S.result.snap, S.result.headers, S.records) : null;
-  renderGroupTab(); renderRulesSection(); renderTechSection();
-}
-
-/* ---------- Hilfe-Karte ---------- */
-function renderHelpCard() {
-  const steps = [
-    ['Daten auswählen', 'Ein Beispiel ist bereits geladen. Sie können auch eine eigene CSV-Datei öffnen.'],
-    ['Regeln festlegen', 'Unter „Prüfeinstellungen“ bestimmen Sie, was geprüft wird.'],
-    ['Ergebnis ansehen', '„Auffällige Datensätze anzeigen“ listet jede Abweichung mit Zeile und Spalte.']
-  ];
-  $('#help-body').replaceChildren(
-    el('div', { class: 'sect' }, el('h3', null, 'So funktioniert die Prüfung'), el('ol', { class: 'steps' }, steps.map(([a, b]) => el('li', null, el('b', null, a + ': '), b)))),
-    el('div', { class: 'sect' }, el('h3', null, 'Begriffe'), el('dl', { class: 'gloss' }, GLOSSARY.flatMap(([t, d]) => [el('dt', null, t), el('dd', null, d)]))));
-}
-
 /* ---------- Hinweis bei breiten Tabellen ---------- */
 function swipeHints() {
   for (const w of document.querySelectorAll('.tablewrap')) {
@@ -1628,14 +1115,9 @@ function swipeHints() {
   }
 }
 
-/* ---------- Verdrahtung der Erweiterungen ---------- */
-function initExtras() {
-  renderHelpCard();
-  let frame;
-  new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(swipeHints); }).observe($('#inhalt'));
-}
+let hintFrame;
+new ResizeObserver(() => { cancelAnimationFrame(hintFrame); hintFrame = requestAnimationFrame(swipeHints); }).observe($('#inhalt'));
 init();
-initExtras();
 chooseExample();
 </script>
 </body>

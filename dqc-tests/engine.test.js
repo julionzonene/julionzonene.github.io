@@ -37,10 +37,10 @@ test('Umlaute, Trennzeichen, Umbrüche, leere Felder und führende Nullen bleibe
   }
 });
 
-test('Rechnungspositionen: zusammengesetzter Schlüssel ist bereits möglich', () => {
+test('Zwei eindeutige Spalten werden einzeln geprüft', () => {
   const text = 'rechnung;position;artikel\nR1;1;A\nR1;2;B\nR2;1;A\nR2;1;C\n';
-  const regeln = { required: [], key: ['rechnung', 'position'], numeric: {}, opt: { keyMode: 'composite' } };
-  assert.strictEqual(pruefe(neu, text, regeln).result.byType.duplicate, 2);
+  const regeln = { required: [], key: ['rechnung', 'position'], numeric: {} };
+  assert.strictEqual(pruefe(neu, text, regeln).result.byType.duplicate, 7);   // 4 × Rechnung, 3 × Position
 });
 
 test('Befundgrenze bricht ab, statt Ergebnisse zu kürzen', () => {
@@ -52,20 +52,8 @@ const ALT = 'sicherung/Data_Quality_Checker-vor-kapazitaet-001.html';
 test('gleiche Befunde wie die Fassung vor der Optimierung', { skip: !fs.existsSync(path.join(__dirname, '..', ALT)) }, () => {
   const alt = lade(ALT);
   for (const [text, regeln] of [[alt.buildTestData(), alt.TEST_RULES], [makeCSV(1000, 30)], [makeCSV(10000, 30)]])
-    for (const extra of [{}, { dupScope: 'repeat' }, { keyMode: 'composite' }, { placeholders: false, decimal: 'comma', ci: true }])
+    for (const extra of [{}, { placeholders: false, decimal: 'comma' }])
       assert.deepStrictEqual(pruefe(neu, text, regeln, extra).result.viol, pruefe(alt, text, regeln, extra).result.viol);
-});
-
-test('E-Mail- und Datumsformat: Sollwerte, nur wenn aktiviert', () => {
-  const rows = neu.parseCSV('Mail;Tag\na@b.de;29.02.2024\nabc;31.02.2026\na@b;2026-13-01\nx y@b.de;1.3.2026\n;\nN/A;2026-12-24\nn@sub.domain.org;24/12/2026\n', ';').rows;
-  const headers = neu.dedupeHeaders(rows[0].cells), records = rows.slice(1);
-  const col = (name, extra) => ({ name, required: false, key: false, numeric: false, min: '', max: '', ...extra });
-  const opt = { keyMode: 'single', dupScope: 'all', rowDup: false, placeholders: true, phList: neu.DEFAULT_PH, ci: false, decimal: 'auto' };
-  const r = neu.runChecks(headers, records, [col('Mail', { email: true }), col('Tag', { date: true })], opt);
-  assert.strictEqual(r.byType.email, 3);   // abc, a@b, "x y@b.de"; leer und N/A zählen hier nicht
-  assert.strictEqual(r.byType.date, 3);    // 31.02.2026, 2026-13-01, 24/12/2026
-  assert.strictEqual(r.vTotal, 6);
-  assert.strictEqual(neu.runChecks(headers, records, [col('Mail'), col('Tag')], opt).vTotal, 0);
 });
 
 test('Grenzen, die fast alle Werte verwerfen, werden gemeldet', () => {
